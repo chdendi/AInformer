@@ -1,9 +1,9 @@
 {
-  "label": "2026-10",
-  "title": "2026 年 10 月 AI 月度回顾",
-  "tagline": "智能体失控风险与万亿参数开源竞赛并行",
-  "total_items": 623,
-  "generated_at": "2026-11-01T17:00:01.347657+08:00",
-  "data_url": "https://chdendi.github.io/AInformer/data/monthly/202610.json",
-  "html_url": "https://chdendi.github.io/AInformer/monthly/202610.html"
+  "label": "2026-11",
+  "title": "2026 年 11 月 AI 月度回顾",
+  "tagline": "资本退潮与智能体跃进：AI 在估值震荡中重构",
+  "total_items": 609,
+  "generated_at": "2026-12-02T03:00:42.222965+08:00",
+  "data_url": "https://chdendi.github.io/AInformer/data/monthly/202611.json",
+  "html_url": "https://chdendi.github.io/AInformer/monthly/202611.html"
 }

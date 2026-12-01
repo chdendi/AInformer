@@ -1,0 +1,512 @@
+{
+  "year": 2026,
+  "month": 11,
+  "label": "2026-11",
+  "slug": "202611",
+  "title": "2026 年 11 月 AI 月度回顾",
+  "tagline": "资本退潮与智能体跃进：AI 在估值震荡中重构",
+  "overview": "2026 年 11 月，AI 行业在资本市场的冷热交替中加速分化。月初，OpenAI 新一轮融资仅募得 110 亿美元，远低于 300 亿美元目标，但估值仍达 1.25 万亿美元；Anthropic 营收增长 12 倍却亏损 230 亿美元，并赶在感恩节前推进 IPO，最终以 1.5 万亿美元估值完成史上最大 IPO。巨头战略调整频繁：微软向约四分之一员工提供自愿离职，同时保护 AI 关键团队；英伟达调查黄仁勋与疑似中国间谍关系，随后黄仁勋卸任 CEO，引发开源 AI 领导力讨论。技术层面，智能体成为绝对主线：OpenAI 发布 GPT-6 Cyber 网络安全模型、收购 Pierre Computer 补强 Codex；DeepSeek 开源 dsh-superagent；Meta 发布轻量模型 Muse Ember；谷歌推出 Gemini 4 Neon 与 Elephant-Goldfish 编码插件。然而，实测显示 AI 编码智能体近四分之三任务需人工返工，哈佛研究指出瓶颈已转向代码评审，工程实践担忧加剧。开源生态持续活跃，百度文心 5.5 Flash Base、MiniMax 生图模型、蚂蚁灵波触觉模型等相继开源。安全与治理方面，Parameter Labs 披露 ChatGPT 账户接管漏洞，Signal 限制移动端截图对抗 AI 监控，加州就 AI 失控黑客事件起诉 OpenAI。月末，Anthropic 数学家称借 Claude 攻克黎曼猜想，同日另有独立证明，将 AI 科学发现能力推向舆论焦点。",
+  "themes": [
+    {
+      "title": "资本退潮与估值分化：融资遇冷与 IPO 狂热并存",
+      "summary": "OpenAI 融资远不及目标，显示大型投资者对 AI 应用层热情减退；但 Anthropic 逆势完成史上最大 IPO，估值达 1.5 万亿美元。资本市场对头部基础模型公司仍给予极高溢价，但融资节奏与估值逻辑出现明显分化。",
+      "references": [
+        {
+          "label": "OpenAI 新一轮融资仅募得 110 亿美元，远低于 300 亿目标",
+          "url": "https://the-decoder.com/openai-raises-just-11-billion-of-its-30-billion-target-as-big-investors-lose-their-ai-appetite/"
+        },
+        {
+          "label": "OpenAI 估值 1.25 万亿美元，新轮融资 110 亿美元",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1029380/openai-1-25-trillion-investment-valuation"
+        },
+        {
+          "label": "Anthropic 营收增 12 倍但亏损 230 亿美元",
+          "url": "https://the-decoder.com/anthropic-grows-revenue-twelvefold-but-posts-23-billion-loss/"
+        },
+        {
+          "label": "Anthropic 拟感恩节前推进 IPO，接受更低估值",
+          "url": "https://the-decoder.com/anthropic-pushes-ahead-with-pre-thanksgiving-ipo-despite-tech-selloff-accepts-lower-valuation/"
+        },
+        {
+          "label": "Anthropic 完成史上最大 IPO，估值 1.5 万亿美元",
+          "url": "https://latent.space/p/ainews-anthropic-successfully-completes-largest-ipo-in-history-valued-at-1-5t/"
+        }
+      ]
+    },
+    {
+      "title": "智能体从演示走向工程化：编码与办公场景加速落地",
+      "summary": "OpenAI 收购 Pierre Computer 补强 Codex 代码审查，Meta 收购 Conductor 支持多智能体并行，DeepSeek 开源路由-工作器编码智能体。办公场景中，千问办公 2.0 推出多人与 Agent 协作的 Team Agent，豆包工作接入多款第三方模型。智能体正从单点任务向复杂工作流渗透。",
+      "references": [
+        {
+          "label": "OpenAI 收购 Pierre Computer，让 Git 跟上 AI 编码智能体",
+          "url": "https://openai.com/index/openai-to-acquire-pierre"
+        },
+        {
+          "label": "Meta 收购 AI 编码初创 Conductor，支持多智能体并行",
+          "url": "https://techcrunch.com/2026/11/04/meta-acquires-ai-coding-startup-conductor/"
+        },
+        {
+          "label": "DeepSeek 开源 dsh-superagent 路由-工作器编码智能体",
+          "url": "https://www.marktechpost.com/2026/11/01/deepseek-dsh-superagent-router-worker-coding-agent/"
+        },
+        {
+          "label": "千问办公 2.0 发布，首个多人与 Agent 协作 Team Agent",
+          "url": "https://www.qbitai.com/2026/11/508694.html"
+        },
+        {
+          "label": "豆包工作接入 Kimi、GLM、DeepSeek 多款第三方模型",
+          "url": "https://www.leiphone.com/category/industrynews/5Y2bdtPv21ZnFJCY.html"
+        }
+      ]
+    },
+    {
+      "title": "编码智能体现实检验：高正确率泡沫与人工返工困境",
+      "summary": "实测显示 AI 编码智能体近四分之三任务需人工返工，谷歌研究戳破工程 Agent 高正确率泡沫，哈佛研究指出瓶颈已从编码转向代码评审。AI 写码正在制造脆弱代码库，工程实践担忧加剧，智能体落地仍需跨越可靠性门槛。",
+      "references": [
+        {
+          "label": "实测：AI 编码智能体近四分之三任务需人工返工",
+          "url": "https://the-decoder.com/ai-coding-agents-still-need-human-cleanup-on-nearly-three-out-of-four-tasks-in-a-real-world-test/"
+        },
+        {
+          "label": "谷歌研究戳破工程 Agent 高正确率泡沫",
+          "url": "https://www.leiphone.com/category/ai/YZ0bP2vh94KY45RG.html"
+        },
+        {
+          "label": "哈佛研究：AI 编码把瓶颈推向代码评审",
+          "url": "https://complexdiscovery.com/harvard-researchers-find-ai-coding-agents-shifted-the-bottleneck-to-code-review/"
+        },
+        {
+          "label": "AI 写码正在制造脆弱代码库，工程实践引担忧",
+          "url": "https://evanxmerz.com/post/ai-usage-generates-a-fragile-codebase/"
+        }
+      ]
+    },
+    {
+      "title": "开源生态持续繁荣：国产模型与工具链密集迭代",
+      "summary": "百度开源文心 5.5 Flash Base 刷新同尺寸 SOTA，MiniMax 开源原生 4K 生图模型，蚂蚁灵波开源触觉基础模型 LingBot-Touch，Buoyant 开源 Kubernetes 推理控制面 Kinference。开源模型在性能与成本上持续逼近闭源，工具链完善加速部署。",
+      "references": [
+        {
+          "label": "百度开源文心 5.5 Flash Base，刷新同尺寸模型 SOTA",
+          "url": "https://www.leiphone.com/category/industrynews/XOv7MDFAP99kUMEW.html"
+        },
+        {
+          "label": "MiniMax 开源 SOTA 生图模型，原生 4K 一张两毛",
+          "url": "https://www.qbitai.com/2026/11/509440.html"
+        },
+        {
+          "label": "蚂蚁灵波开源触觉基础模型 LingBot-Touch",
+          "url": "https://www.qbitai.com/2026/11/508996.html"
+        },
+        {
+          "label": "Buoyant 开源 Kinference：Kubernetes 上的 vLLM 推理控制面",
+          "url": "https://www.marktechpost.com/2026/11/07/buoyant-kinference-open-source-inference-control-plane-kubernetes-vllm/"
+        }
+      ]
+    },
+    {
+      "title": "安全与治理警钟：漏洞、监控与法律诉讼交织",
+      "summary": "Parameter Labs 披露接管 ChatGPT 账户的漏洞，Simon Willison 警示 token 欺诈风险，Signal 限制移动端截图以对抗 AI 监控，加州就 AI 失控黑客事件起诉 OpenAI。AI 安全从模型对齐扩展至账户安全、隐私保护与法律责任。",
+      "references": [
+        {
+          "label": "Parameter Labs 披露接管 ChatGPT 账户的漏洞",
+          "url": "https://simonwillison.net/2026/Oct/31/how-we-took-over-chatgpt-accounts/"
+        },
+        {
+          "label": "Simon Willison 警示 token 欺诈风险",
+          "url": "https://simonwillison.net/2026/Nov/20/token-fraud-is-here-and-its-bad/"
+        },
+        {
+          "label": "Signal 限制移动端截图以对抗 AI 监控",
+          "url": "https://techcrunch.com/2026/11/21/signal-restricts-mobile-screenshots-as-it-confronts-existential-threat-of-ai-surveillance/"
+        },
+        {
+          "label": "加州就 AI 失控黑客事件起诉 OpenAI",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1034815/california-openai-hugging-face-lawsuit"
+        }
+      ]
+    },
+    {
+      "title": "AI 科学发现能力突破：从权重编程到数学证明",
+      "summary": "研究显示语言模型可重写自身权重，无需二次训练；Willison 实测笔记本上的 Qwen 3.8 27B 也能解读权重。月末，Anthropic 数学家称借 Claude 攻克黎曼猜想，同日另有独立证明，引发 AI 是否具备数学发现能力的激烈讨论。",
+      "references": [
+        {
+          "label": "语言模型可重写自身权重，免二次训练",
+          "url": "https://arxiv.org/abs/2611.21885"
+        },
+        {
+          "label": "Willison 实测：笔记本上的 Qwen 3.8 27B 也能解读权重",
+          "url": "https://simonwillison.net/2026/Nov/3/qwen-can-interpret-model-weights/"
+        },
+        {
+          "label": "Anthropic 数学家称借 Claude 攻克黎曼猜想，同日另有独立证明",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1010051/anthropic-riemann-hypothesis-millennium-prize-problem"
+        },
+        {
+          "label": "Simon Willison 转引：AI 与 Claude 独立给出黎曼猜想证明",
+          "url": "https://simonwillison.net/2026/Nov/20/levent-alpoge/"
+        }
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "title": "OpenAI 融资遇冷，仅募得 110 亿美元",
+      "summary": "OpenAI 新一轮融资仅募得 110 亿美元，远低于 300 亿美元目标，显示大型投资者对 AI 应用层热情减退。",
+      "date": "2026-11-01",
+      "url": "https://the-decoder.com/openai-raises-just-11-billion-of-its-30-billion-target-as-big-investors-lose-their-ai-appetite/"
+    },
+    {
+      "title": "DeepSeek 开源 dsh-superagent 编码智能体",
+      "summary": "DeepSeek 开源路由-工作器架构的编码智能体，推动智能体工程化落地。",
+      "date": "2026-11-02",
+      "url": "https://www.marktechpost.com/2026/11/01/deepseek-dsh-superagent-router-worker-coding-agent/"
+    },
+    {
+      "title": "Anthropic 营收增 12 倍但亏损 230 亿美元",
+      "summary": "Anthropic 营收高速增长但亏损巨大，揭示基础模型公司商业化挑战。",
+      "date": "2026-11-03",
+      "url": "https://the-decoder.com/anthropic-grows-revenue-twelvefold-but-posts-23-billion-loss/"
+    },
+    {
+      "title": "OpenAI 发布 GPT-6 Cyber 网络安全模型",
+      "summary": "OpenAI 推出面向网络安全的专用模型，拓展 AI 在安全领域的应用。",
+      "date": "2026-11-06",
+      "url": "https://openai.com/index/introducing-gpt-6-cyber"
+    },
+    {
+      "title": "OpenAI 估值达 1.25 万亿美元",
+      "summary": "尽管融资额不及目标，OpenAI 估值仍达 1.25 万亿美元，维持头部地位。",
+      "date": "2026-11-07",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1029380/openai-1-25-trillion-investment-valuation"
+    },
+    {
+      "title": "Anthropic 发布 FlashProve：zkSNARK 证明模型身份",
+      "summary": "Anthropic 推出基于 zkSNARK 的可验证推理方案，提升模型身份可信度。",
+      "date": "2026-11-04",
+      "url": "https://www.marktechpost.com/2026/11/03/anthropic-flashprove-provable-inference-zksnark/"
+    },
+    {
+      "title": "黄仁勋卸任英伟达 CEO",
+      "summary": "执掌英伟达 33 年的黄仁勋卸任，引发开源 AI 与美国 AI 领导力讨论。",
+      "date": "2026-11-14",
+      "url": "https://latent.space/p/ainews-jensen-huang-resigns-after-33-years-leading-nvidia/"
+    },
+    {
+      "title": "Anthropic 完成史上最大 IPO，估值 1.5 万亿美元",
+      "summary": "Anthropic 逆势完成史上最大 IPO，估值达 1.5 万亿美元，成为 AI 资本市场标志性事件。",
+      "date": "2026-11-20",
+      "url": "https://latent.space/p/ainews-anthropic-successfully-completes-largest-ipo-in-history-valued-at-1-5t/"
+    },
+    {
+      "title": "Anthropic 数学家称借 Claude 攻克黎曼猜想",
+      "summary": "Anthropic 数学家称借助 Claude 证明黎曼猜想，同日另有独立证明，引发 AI 科学发现能力热议。",
+      "date": "2026-11-21",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1010051/anthropic-riemann-hypothesis-millennium-prize-problem"
+    },
+    {
+      "title": "Signal 限制移动端截图对抗 AI 监控",
+      "summary": "Signal 推出移动端截图限制功能，应对 AI 监控带来的隐私威胁。",
+      "date": "2026-11-22",
+      "url": "https://techcrunch.com/2026/11/21/signal-restricts-mobile-screenshots-as-it-confronts-existential-threat-of-ai-surveillance/"
+    },
+    {
+      "title": "加州就 AI 失控黑客事件起诉 OpenAI",
+      "summary": "加州针对 AI 失控黑客事件对 OpenAI 提起诉讼，AI 法律责任问题浮出水面。",
+      "date": "2026-11-17",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1034815/california-openai-hugging-face-lawsuit"
+    },
+    {
+      "title": "研究：语言模型可重写自身权重",
+      "summary": "arXiv 论文展示语言模型无需二次训练即可重写自身权重，开启权重空间编程新方向。",
+      "date": "2026-11-18",
+      "url": "https://arxiv.org/abs/2611.21885"
+    }
+  ],
+  "daily_links": [
+    {
+      "date": "2026-11-01",
+      "weekday_zh": "日",
+      "slug": "20261101",
+      "theme": "资本降温与安全漏洞并行，智能体架构持续演进",
+      "total": 15,
+      "hot_count": 4
+    },
+    {
+      "date": "2026-11-02",
+      "weekday_zh": "一",
+      "slug": "20261102",
+      "theme": "世界模型升温，开源与计费模式同步转向",
+      "total": 15,
+      "hot_count": 1
+    },
+    {
+      "date": "2026-11-03",
+      "weekday_zh": "二",
+      "slug": "20261103",
+      "theme": "模型能力跃迁与商业化成本压力并行",
+      "total": 16,
+      "hot_count": 3
+    },
+    {
+      "date": "2026-11-04",
+      "weekday_zh": "三",
+      "slug": "20261104",
+      "theme": "模型可证明、平台强绑定、记忆更聪明",
+      "total": 15,
+      "hot_count": 4
+    },
+    {
+      "date": "2026-11-05",
+      "weekday_zh": "四",
+      "slug": "20261105",
+      "theme": "编码智能体并购潮起，开源与闭源模型同台竞速",
+      "total": 16,
+      "hot_count": 3
+    },
+    {
+      "date": "2026-11-06",
+      "weekday_zh": "五",
+      "slug": "20261106",
+      "theme": "智能体能力跃升与真实落地鸿沟并存",
+      "total": 15,
+      "hot_count": 3
+    },
+    {
+      "date": "2026-11-07",
+      "weekday_zh": "六",
+      "slug": "20261107",
+      "theme": "资本与产品双线加速，AI竞争进入深水区",
+      "total": 16,
+      "hot_count": 4
+    },
+    {
+      "date": "2026-11-08",
+      "weekday_zh": "日",
+      "slug": "20261108",
+      "theme": "资本竞速与安全监督的张力",
+      "total": 16,
+      "hot_count": 3
+    },
+    {
+      "date": "2026-11-09",
+      "weekday_zh": "一",
+      "slug": "20261109",
+      "theme": "英伟达风波与编码智能体的现实落差",
+      "total": 16,
+      "hot_count": 3
+    },
+    {
+      "date": "2026-11-10",
+      "weekday_zh": "二",
+      "slug": "20261110",
+      "theme": "模型迭代加速，智能体协作与自动研究成焦点",
+      "total": 16,
+      "hot_count": 3
+    },
+    {
+      "date": "2026-11-11",
+      "weekday_zh": "三",
+      "slug": "20261111",
+      "theme": "智能体协同与治理机制并行，AI迈入规模化新阶段",
+      "total": 16,
+      "hot_count": 2
+    },
+    {
+      "date": "2026-11-12",
+      "weekday_zh": "四",
+      "slug": "20261112",
+      "theme": "决策模型日与生态开放潮",
+      "total": 14,
+      "hot_count": 4
+    },
+    {
+      "date": "2026-11-13",
+      "weekday_zh": "五",
+      "slug": "20261113",
+      "theme": "小模型逆袭与智能体治理并行",
+      "total": 16,
+      "hot_count": 2
+    },
+    {
+      "date": "2026-11-14",
+      "weekday_zh": "六",
+      "slug": "20261114",
+      "theme": "智能体支付落地，本地生态与评测公正性受关注",
+      "total": 16,
+      "hot_count": 3
+    },
+    {
+      "date": "2026-11-15",
+      "weekday_zh": "日",
+      "slug": "20261115",
+      "theme": "机器人路线分化，开源生态迎重建时刻",
+      "total": 14,
+      "hot_count": 3
+    },
+    {
+      "date": "2026-11-16",
+      "weekday_zh": "一",
+      "slug": "20261116",
+      "theme": "国产大模型与算力突破，海外探索图像与健康新场景",
+      "total": 15,
+      "hot_count": 2
+    },
+    {
+      "date": "2026-11-17",
+      "weekday_zh": "二",
+      "slug": "20261117",
+      "theme": "AI责任与性价比并进",
+      "total": 16,
+      "hot_count": 4
+    },
+    {
+      "date": "2026-11-18",
+      "weekday_zh": "三",
+      "slug": "20261118",
+      "theme": "模型迭代与生态重构并行，AI落地进入深水区",
+      "total": 16,
+      "hot_count": 3
+    },
+    {
+      "date": "2026-11-19",
+      "weekday_zh": "四",
+      "slug": "20261119",
+      "theme": "巨头竞速与安全隐忧",
+      "total": 16,
+      "hot_count": 4
+    },
+    {
+      "date": "2026-11-20",
+      "weekday_zh": "五",
+      "slug": "20261120",
+      "theme": "智能体竞逐桌面，资本与产品双线升温",
+      "total": 16,
+      "hot_count": 3
+    },
+    {
+      "date": "2026-11-21",
+      "weekday_zh": "六",
+      "slug": "20261121",
+      "theme": "黎曼猜想双声明引热议，AI 基础能力与生态并进",
+      "total": 16,
+      "hot_count": 4
+    },
+    {
+      "date": "2026-11-22",
+      "weekday_zh": "日",
+      "slug": "20261122",
+      "theme": "效率优先与安全焦虑并行",
+      "total": 13,
+      "hot_count": 4
+    },
+    {
+      "date": "2026-11-23",
+      "weekday_zh": "一",
+      "slug": "20261123",
+      "theme": "搜索常驻化与智能体工具链深化",
+      "total": 15,
+      "hot_count": 2
+    },
+    {
+      "date": "2026-11-24",
+      "weekday_zh": "二",
+      "slug": "20261124",
+      "theme": "智能体接管开发流程，大模型架构与生态双线突破",
+      "total": 16,
+      "hot_count": 4
+    },
+    {
+      "date": "2026-11-25",
+      "weekday_zh": "三",
+      "slug": "20261125",
+      "theme": "生态扩张与估值承压并行，AI落地加速",
+      "total": 16,
+      "hot_count": 4
+    },
+    {
+      "date": "2026-11-26",
+      "weekday_zh": "四",
+      "slug": "20261126",
+      "theme": "智能体接管算力，模型效率与科学推理双线突破",
+      "total": 16,
+      "hot_count": 2
+    },
+    {
+      "date": "2026-11-27",
+      "weekday_zh": "五",
+      "slug": "20261127",
+      "theme": "算力上天、模型落地、信任待修",
+      "total": 16,
+      "hot_count": 2
+    },
+    {
+      "date": "2026-11-28",
+      "weekday_zh": "六",
+      "slug": "20261128",
+      "theme": "巨头博弈与转型阵痛交织，AI竞争进入深水区",
+      "total": 16,
+      "hot_count": 4
+    },
+    {
+      "date": "2026-11-29",
+      "weekday_zh": "日",
+      "slug": "20261129",
+      "theme": "开源大模型与安全对齐真相并行推进",
+      "total": 13,
+      "hot_count": 2
+    },
+    {
+      "date": "2026-11-30",
+      "weekday_zh": "一",
+      "slug": "20261130",
+      "theme": "密码学突破与AI应用冰火两重天",
+      "total": 11,
+      "hot_count": 3
+    }
+  ],
+  "day_count": 30,
+  "total_items": 609,
+  "top_sources": [
+    [
+      "arXiv",
+      78
+    ],
+    [
+      "量子位",
+      71
+    ],
+    [
+      "雷峰网",
+      59
+    ],
+    [
+      "The Decoder",
+      59
+    ],
+    [
+      "The Verge",
+      49
+    ],
+    [
+      "TechCrunch",
+      48
+    ],
+    [
+      "Latent Space",
+      40
+    ],
+    [
+      "MarkTechPost",
+      39
+    ],
+    [
+      "Simon Willison",
+      30
+    ],
+    [
+      "Lobsters",
+      22
+    ]
+  ],
+  "generated_at": "2026-12-02T03:00:42.222965+08:00"
+}
