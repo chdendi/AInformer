@@ -1,15 +1,23 @@
 {
-  "updated_at": "2026-12-04T09:38:48.530351+08:00",
-  "total_days": 210,
+  "updated_at": "2026-12-05T16:40:47.399689+08:00",
+  "total_days": 211,
   "latest": {
-    "date": "2026-12-04",
-    "theme": "开源模型向边缘与千亿级突破，评测与安全挑战并行",
-    "generated_at": "2026-12-04T09:38:48.357416+08:00",
+    "date": "2026-12-05",
+    "theme": "收入预期承压，开源与协作AI加速落地",
+    "generated_at": "2026-12-05T16:40:47.294445+08:00",
     "total_items": 16,
-    "data_url": "https://chdendi.github.io/AInformer/data/daily/20261204.json",
-    "html_url": "https://chdendi.github.io/AInformer/daily/20261204.html"
+    "data_url": "https://chdendi.github.io/AInformer/data/daily/20261205.json",
+    "html_url": "https://chdendi.github.io/AInformer/daily/20261205.html"
   },
   "dates": [
+    {
+      "date": "2026-12-05",
+      "theme": "收入预期承压，开源与协作AI加速落地",
+      "generated_at": "2026-12-05T16:40:47.294445+08:00",
+      "total_items": 16,
+      "data_url": "https://chdendi.github.io/AInformer/data/daily/20261205.json",
+      "html_url": "https://chdendi.github.io/AInformer/daily/20261205.html"
+    },
     {
       "date": "2026-12-04",
       "theme": "开源模型向边缘与千亿级突破，评测与安全挑战并行",
