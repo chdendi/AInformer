@@ -1,15 +1,23 @@
 {
-  "updated_at": "2026-12-05T16:40:47.399689+08:00",
-  "total_days": 211,
+  "updated_at": "2026-12-06T16:26:40.681088+08:00",
+  "total_days": 212,
   "latest": {
-    "date": "2026-12-05",
-    "theme": "收入预期承压，开源与协作AI加速落地",
-    "generated_at": "2026-12-05T16:40:47.294445+08:00",
-    "total_items": 16,
-    "data_url": "https://chdendi.github.io/AInformer/data/daily/20261205.json",
-    "html_url": "https://chdendi.github.io/AInformer/daily/20261205.html"
+    "date": "2026-12-06",
+    "theme": "巨头联手预警模型风险，开源框架与低成本推理并进",
+    "generated_at": "2026-12-06T16:26:40.493351+08:00",
+    "total_items": 14,
+    "data_url": "https://chdendi.github.io/AInformer/data/daily/20261206.json",
+    "html_url": "https://chdendi.github.io/AInformer/daily/20261206.html"
   },
   "dates": [
+    {
+      "date": "2026-12-06",
+      "theme": "巨头联手预警模型风险，开源框架与低成本推理并进",
+      "generated_at": "2026-12-06T16:26:40.493351+08:00",
+      "total_items": 14,
+      "data_url": "https://chdendi.github.io/AInformer/data/daily/20261206.json",
+      "html_url": "https://chdendi.github.io/AInformer/daily/20261206.html"
+    },
     {
       "date": "2026-12-05",
       "theme": "收入预期承压，开源与协作AI加速落地",
