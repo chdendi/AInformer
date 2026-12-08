@@ -482,13 +482,15 @@ async def run_agent(
     today: str,
     client: AsyncOpenAI,
     cfg: LLMConfig,
+    *,
+    rss_only: bool = False,
 ) -> dict[str, Any]:
     log.info("[agent:%s] starting", spec.key)
     excluded_titles = excluded_by_cat.get(spec.key, []) + excluded_by_cat.get("_headlines", [])
     diagnostics = _base_diagnostics(spec.key)
     diagnostics["excluded_titles_count"] = len(excluded_titles)
 
-    search_items: list[dict[str, Any]] = await unified_search(spec.queries, max_results=6, days=2)
+    search_items = [] if rss_only else await unified_search(spec.queries, max_results=6, days=2)
     log.info("[agent:%s] search=%d", spec.key, len(search_items))
     diagnostics["search_count"] = len(search_items)
 
@@ -823,7 +825,9 @@ async def run_all_agents(
     today: str,
     client: AsyncOpenAI,
     cfg: LLMConfig,
+    *,
+    rss_only: bool = False,
 ) -> list[dict[str, Any]]:
     return await asyncio.gather(
-        *[run_agent(s, rss_pool, excluded_by_cat, today, client, cfg) for s in specs]
+        *(run_agent(spec, rss_pool, excluded_by_cat, today, client, cfg, rss_only=rss_only) for spec in specs)
     )

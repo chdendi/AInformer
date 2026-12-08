@@ -2,15 +2,16 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import json
 import logging
 import os
-from datetime import date, datetime
+from datetime import date, datetime, time, timedelta
 
 from .agents.definitions import build_agent_specs
 from .agents.runner import run_all_agents
 from .agents.trending_filter import filter_trending_with_llm
 from .build_api import build_api
-from .config import LLMConfig, ensure_dirs, tz
+from .config import DAILY_DATA_DIR, DAILY_HTML_DIR, LLMConfig, ensure_dirs, tz
 from .dedupe import collect_excluded, dedupe_within, filter_new, load_recent_reports, normalize_title
 from .llm.client import get_usage_summary, make_client, reset_usage
 from .render.daily import write_daily_html, write_daily_json
@@ -40,6 +41,11 @@ SECTION_PRIORITY = {
 SECTION_CARD_CAP = 4
 TRENDING_FETCH_LIMIT = 20
 TRENDING_KEEP = 4
+EDITION_TIME = time(9)
+
+
+class InsufficientDailyMaterial(RuntimeError):
+    """The report has no publishable material for its target date."""
 
 
 def dedupe_across_sections(
@@ -143,19 +149,64 @@ def _mark_empty_reason(meta: dict, reason: str) -> None:
 
 def _parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser()
-    p.add_argument("--date", type=str, default="", help="YYYY-MM-DD; defaults to today in TZ")
+    p.add_argument("--date", type=date.fromisoformat, help="Target issue date (YYYY-MM-DD)")
+    p.add_argument(
+        "--check-missing",
+        action="store_true",
+        help="Fill missing issues only. With no --date, check the last two due issues.",
+    )
     p.add_argument("--dedupe-days", type=int, default=7)
     p.add_argument("--dry-run", action="store_true", help="Skip LLM call, write empty placeholder")
     return p.parse_args()
 
 
+def _record_issue_status(target: date, status: str) -> None:
+    log.info("Daily issue %s: %s", target, status)
+    if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(summary, "a", encoding="utf-8") as f:
+            f.write(f"- Daily issue **{target}**: {status}\n")
+
+
+async def check_missing_reports(now: datetime, target: date | None, dedupe_days: int) -> None:
+    last_due = now.date()
+    if now.time() < EDITION_TIME:
+        last_due -= timedelta(days=1)
+    dates = (target,) if target else (last_due - timedelta(days=1), last_due)
+
+    for issue_date in dates:
+        slug = issue_date.strftime("%Y%m%d")
+        json_path = DAILY_DATA_DIR / f"{slug}.json"
+        html_path = DAILY_HTML_DIR / f"{slug}.html"
+        try:
+            report = json.loads(json_path.read_text(encoding="utf-8"))
+        except (FileNotFoundError, json.JSONDecodeError, UnicodeDecodeError):
+            report = None
+        if isinstance(report, dict) and report.get("date") == issue_date.isoformat():
+            if html_path.is_file() and html_path.stat().st_size:
+                _record_issue_status(issue_date, "already archived")
+            else:
+                write_daily_html(report)
+                write_index()
+                build_api()
+                _record_issue_status(issue_date, "restored HTML from archived JSON")
+            continue
+
+        try:
+            await main_async(issue_date, dedupe_days, dry=False)
+        except InsufficientDailyMaterial:
+            _record_issue_status(issue_date, "missing, no publishable material found")
+            if target is not None or issue_date == now.date():
+                raise
+        else:
+            _record_issue_status(issue_date, "generated")
+
+
 async def main_async(target_date: date, dedupe_days: int, dry: bool) -> None:
     await reset_usage()
     ensure_dirs()
-    cfg = LLMConfig.from_env()
-    client = make_client(cfg)
 
     today_str = target_date.isoformat()
+    backfill = target_date < datetime.now(tz()).date()
     log.info("=== Building daily report for %s ===", today_str)
 
     log.info("Loading last %d daily reports for dedupe...", dedupe_days)
@@ -167,11 +218,6 @@ async def main_async(target_date: date, dedupe_days: int, dry: bool) -> None:
         len(excluded_titles),
         {k: len(v) for k, v in excluded_by_cat.items()},
     )
-
-    log.info("Collecting RSS pool...")
-    rss_pool = await collect_rss(within_days=2)
-    rss_pool = filter_new(rss_pool, excluded_urls, excluded_titles)
-    log.info("RSS pool after dedup: %d items", len(rss_pool))
 
     month_token = target_date.strftime("%Y-%m")
     specs = build_agent_specs(month_token)
@@ -192,17 +238,37 @@ async def main_async(target_date: date, dedupe_days: int, dry: bool) -> None:
         }
         synth = {"lede": "（dry-run）", "today_theme": "占位", "headlines": []}
     else:
-        log.info("Running %d agents + GitHub trending in parallel...", len(specs))
-        agent_results, trending_raw = await asyncio.gather(
-            run_all_agents(specs, rss_pool, excluded_by_cat, today_str, client, cfg),
-            fetch_trending(limit=TRENDING_FETCH_LIMIT),
-        )
+        cfg = LLMConfig.from_env()
+        log.info("Collecting RSS pool for %s...", today_str)
+        rss_pool = await collect_rss(target_date, published_only=backfill)
+        rss_pool = filter_new(rss_pool, excluded_urls, excluded_titles)
+        log.info("RSS pool after dedup: %d items", len(rss_pool))
+        if backfill and not rss_pool:
+            raise InsufficientDailyMaterial(f"No dated RSS material for {today_str}")
+
+        client = make_client(cfg)
+        agents = run_all_agents(specs, rss_pool, excluded_by_cat, today_str, client, cfg, rss_only=backfill)
+        if backfill:
+            agent_results = await agents
+            trending_raw = []
+        else:
+            log.info("Running %d agents + GitHub trending in parallel...", len(specs))
+            agent_results, trending_raw = await asyncio.gather(agents, fetch_trending(limit=TRENDING_FETCH_LIMIT))
+
+        source_dates = {item["url"]: item["published_at"] for item in rss_pool if item.get("published_at")}
 
         sections: dict[str, list] = {}
         for r in agent_results:
             meta = dict(r.get("diagnostics") or {"section": r["key"]})
-            agent_n = len(r["items"])
-            items = filter_new(r["items"], excluded_urls, excluded_titles)
+            items = r["items"]
+            if backfill:
+                items = [
+                    {**item, "published_at": source_dates[url]}
+                    for item in items
+                    if isinstance(url := item.get("url"), str) and url in source_dates
+                ]
+            agent_n = len(items)
+            items = filter_new(items, excluded_urls, excluded_titles)
             after_hist = len(items)
             items = dedupe_within(items)
             after_within = len(items)
@@ -256,11 +322,22 @@ async def main_async(target_date: date, dedupe_days: int, dry: bool) -> None:
             trending = await filter_trending_with_llm(client, cfg, trending_raw, keep=TRENDING_KEEP)
             if not trending:
                 log.warning("Trending LLM filter returned 0 even though fetch had %d repos", len(trending_raw))
-        else:
+        elif not backfill:
             log.warning("Trending fetch returned empty — skipping trending section (check github_trending logs above)")
+
+        if not any(sections.values()) and not trending:
+            raise InsufficientDailyMaterial(f"No publishable items for {today_str}")
 
         log.info("Synthesizing overview...")
         synth = await synthesize_overview(client, cfg, today_str, sections)
+        if backfill:
+            included_urls = {item["url"] for items in sections.values() for item in items}
+            synth["headlines"] = [
+                headline for headline in synth.get("headlines") or []
+                if isinstance(headline, dict)
+                and isinstance(url := headline.get("url"), str)
+                and url in included_urls
+            ]
 
     report = {
         "date": today_str,
@@ -303,11 +380,19 @@ def main() -> None:
         format="%(asctime)s %(levelname)s %(name)s: %(message)s",
     )
     args = _parse_args()
-    if args.date:
-        target = date.fromisoformat(args.date)
-    else:
-        target = datetime.now(tz()).date()
-    asyncio.run(main_async(target, args.dedupe_days, args.dry_run))
+    now = datetime.now(tz())
+    target = args.date
+    if target is not None and target > now.date():
+        raise SystemExit(f"Cannot generate a future issue: {target}")
+    if args.check_missing and args.dry_run:
+        raise SystemExit("--check-missing and --dry-run cannot be combined")
+    try:
+        if args.check_missing:
+            asyncio.run(check_missing_reports(now, target, args.dedupe_days))
+        else:
+            asyncio.run(main_async(target or now.date(), args.dedupe_days, args.dry_run))
+    except InsufficientDailyMaterial as exc:
+        raise SystemExit(str(exc)) from None
 
 
 if __name__ == "__main__":

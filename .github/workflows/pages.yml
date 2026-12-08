@@ -13,4 +13,3 @@ jobs:
     uses: ./.github/workflows/publish.yml
     with:
       report: existing
-    secrets: inherit

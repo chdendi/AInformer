@@ -244,6 +244,28 @@ class PublishGhPagesTests(unittest.TestCase):
                 self.assertEqual(self.remote_head("main"), main_before)
                 self.assertEqual(self.source_state(), source_before)
 
+    def test_restore_can_allow_missing_daily_html_for_repair(self):
+        write_report(self.repo, "20260101", "valid-index")
+        self.publish()
+
+        archive_checkout = self.tmp / "archive"
+        git(self.tmp, "clone", "--branch", "gh-pages", str(self.bare), str(archive_checkout))
+        git(archive_checkout, "rm", "daily/20260101.html")
+        git(archive_checkout, "-c", "user.name=test", "-c", "user.email=test@example.com",
+            "commit", "-m", "Create incomplete archive")
+        git(archive_checkout, "push", "origin", "gh-pages")
+        incomplete_head = self.remote_head()
+        shutil.rmtree(self.repo / "docs")
+
+        self.assertNotEqual(self.restore(check=False).returncode, 0)
+        run(["bash", str(SCRIPT), "restore", "--allow-missing-daily-html"], self.repo)
+        self.assertNotEqual(self.publish(check=False).returncode, 0)
+        self.assertEqual(self.remote_head(), incomplete_head)
+
+        write_report(self.repo, "20260101", "valid-index")
+        self.publish()
+        self.assertEqual(self.remote_file("daily/20260101.html"), "<p>20260101</p>")
+
     def test_restore_fails_on_fetch_error_even_with_local_history(self):
         write_report(self.repo, "20260101", "local-index")
         source_before = self.source_state()
