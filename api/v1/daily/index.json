@@ -1,15 +1,23 @@
 {
-  "updated_at": "2026-12-08T19:33:20.438969+08:00",
-  "total_days": 214,
+  "updated_at": "2026-12-09T20:14:02.839194+08:00",
+  "total_days": 215,
   "latest": {
-    "date": "2026-12-08",
-    "theme": "开源突破与智能体互联并进",
-    "generated_at": "2026-12-08T19:33:20.274054+08:00",
+    "date": "2026-12-09",
+    "theme": "智能体安全立法呼声起，模型能力与版权争议并行",
+    "generated_at": "2026-12-09T20:14:02.689576+08:00",
     "total_items": 16,
-    "data_url": "https://chdendi.github.io/AInformer/data/daily/20261208.json",
-    "html_url": "https://chdendi.github.io/AInformer/daily/20261208.html"
+    "data_url": "https://chdendi.github.io/AInformer/data/daily/20261209.json",
+    "html_url": "https://chdendi.github.io/AInformer/daily/20261209.html"
   },
   "dates": [
+    {
+      "date": "2026-12-09",
+      "theme": "智能体安全立法呼声起，模型能力与版权争议并行",
+      "generated_at": "2026-12-09T20:14:02.689576+08:00",
+      "total_items": 16,
+      "data_url": "https://chdendi.github.io/AInformer/data/daily/20261209.json",
+      "html_url": "https://chdendi.github.io/AInformer/daily/20261209.html"
+    },
     {
       "date": "2026-12-08",
       "theme": "开源突破与智能体互联并进",
