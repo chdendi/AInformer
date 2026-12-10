@@ -1,15 +1,23 @@
 {
-  "updated_at": "2026-12-09T20:14:02.839194+08:00",
-  "total_days": 215,
+  "updated_at": "2026-12-10T22:58:21.164392+08:00",
+  "total_days": 216,
   "latest": {
-    "date": "2026-12-09",
-    "theme": "智能体安全立法呼声起，模型能力与版权争议并行",
-    "generated_at": "2026-12-09T20:14:02.689576+08:00",
+    "date": "2026-12-10",
+    "theme": "企业智能体开放多模型，AI 向物理世界与垂直场景加速落地",
+    "generated_at": "2026-12-10T22:58:21.018979+08:00",
     "total_items": 16,
-    "data_url": "https://chdendi.github.io/AInformer/data/daily/20261209.json",
-    "html_url": "https://chdendi.github.io/AInformer/daily/20261209.html"
+    "data_url": "https://chdendi.github.io/AInformer/data/daily/20261210.json",
+    "html_url": "https://chdendi.github.io/AInformer/daily/20261210.html"
   },
   "dates": [
+    {
+      "date": "2026-12-10",
+      "theme": "企业智能体开放多模型，AI 向物理世界与垂直场景加速落地",
+      "generated_at": "2026-12-10T22:58:21.018979+08:00",
+      "total_items": 16,
+      "data_url": "https://chdendi.github.io/AInformer/data/daily/20261210.json",
+      "html_url": "https://chdendi.github.io/AInformer/daily/20261210.html"
+    },
     {
       "date": "2026-12-09",
       "theme": "智能体安全立法呼声起，模型能力与版权争议并行",
