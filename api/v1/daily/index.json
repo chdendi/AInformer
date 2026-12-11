@@ -1,15 +1,23 @@
 {
-  "updated_at": "2026-12-10T22:58:21.164392+08:00",
-  "total_days": 216,
+  "updated_at": "2026-12-11T23:59:13.178968+08:00",
+  "total_days": 217,
   "latest": {
-    "date": "2026-12-10",
-    "theme": "企业智能体开放多模型，AI 向物理世界与垂直场景加速落地",
-    "generated_at": "2026-12-10T22:58:21.018979+08:00",
+    "date": "2026-12-11",
+    "theme": "前沿模型风险与开源生态并进",
+    "generated_at": "2026-12-11T23:59:13.025204+08:00",
     "total_items": 16,
-    "data_url": "https://chdendi.github.io/AInformer/data/daily/20261210.json",
-    "html_url": "https://chdendi.github.io/AInformer/daily/20261210.html"
+    "data_url": "https://chdendi.github.io/AInformer/data/daily/20261211.json",
+    "html_url": "https://chdendi.github.io/AInformer/daily/20261211.html"
   },
   "dates": [
+    {
+      "date": "2026-12-11",
+      "theme": "前沿模型风险与开源生态并进",
+      "generated_at": "2026-12-11T23:59:13.025204+08:00",
+      "total_items": 16,
+      "data_url": "https://chdendi.github.io/AInformer/data/daily/20261211.json",
+      "html_url": "https://chdendi.github.io/AInformer/daily/20261211.html"
+    },
     {
       "date": "2026-12-10",
       "theme": "企业智能体开放多模型，AI 向物理世界与垂直场景加速落地",
