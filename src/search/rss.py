@@ -2,11 +2,13 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from typing import Any
 
 import feedparser
 import httpx
+
+from ..config import tz
 
 log = logging.getLogger(__name__)
 
@@ -113,8 +115,9 @@ async def _fetch(client: httpx.AsyncClient, name: str, meta: dict[str, Any]):
         return name, None
 
 
-def _entry_dt(entry: Any) -> datetime | None:
-    for key in ("published_parsed", "updated_parsed"):
+def _entry_dt(entry: Any, *, published_only: bool) -> datetime | None:
+    keys = ("published_parsed",) if published_only else ("published_parsed", "updated_parsed")
+    for key in keys:
         val = entry.get(key)
         if val:
             try:
@@ -124,8 +127,14 @@ def _entry_dt(entry: Any) -> datetime | None:
     return None
 
 
-async def collect_rss(within_days: int = 2) -> list[dict[str, Any]]:
-    cutoff = datetime.now(timezone.utc) - timedelta(days=within_days)
+async def collect_rss(
+    target_date: date,
+    *,
+    published_only: bool = False,
+) -> list[dict[str, Any]]:
+    """Collect articles from the issue date and the preceding local calendar day."""
+    local_tz = tz()
+    first_day = target_date - timedelta(days=1)
     out: list[dict[str, Any]] = []
     async with httpx.AsyncClient(timeout=20) as client:
         results = await asyncio.gather(
@@ -136,9 +145,16 @@ async def collect_rss(within_days: int = 2) -> list[dict[str, Any]]:
         if not parsed:
             continue
         meta = RSS_FEEDS[name]
-        for e in parsed.entries[:25]:
-            dt = _entry_dt(e)
-            if dt and dt < cutoff:
+        # Newer posts may have pushed the target issue's material past the
+        # usual per-feed limit. Check the full feed when filling a gap.
+        entries = parsed.entries if published_only else parsed.entries[:25]
+        for e in entries:
+            dt = _entry_dt(e, published_only=published_only)
+            if dt is not None:
+                dt = dt.astimezone(local_tz)
+                if not first_day <= dt.date() <= target_date:
+                    continue
+            elif published_only:
                 continue
             title = (e.get("title") or "").strip()
             link = (e.get("link") or "").strip()

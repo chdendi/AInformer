@@ -82,7 +82,7 @@ def fetch_site(root: Path, remote: str, branch: str) -> str | None:
     return git(root, "rev-parse", ref).stdout.decode().strip()
 
 
-def validate_site(site: Path) -> None:
+def validate_site(site: Path, *, allow_missing_daily_html: bool = False) -> None:
     if not (site / "index.html").is_file() or not (site / "index.html").stat().st_size:
         raise ValueError("Refusing to publish an empty site: index.html is required")
     reports = list((site / "data" / "daily").glob("*.json"))
@@ -92,7 +92,8 @@ def validate_site(site: Path) -> None:
         data = json.loads(report.read_text(encoding="utf-8"))
         if not isinstance(data, dict) or not data.get("date"):
             raise ValueError(f"Invalid daily report: {report.name}")
-        if not (site / "daily" / f"{report.stem}.html").is_file():
+        html = site / "daily" / f"{report.stem}.html"
+        if not allow_missing_daily_html and (not html.is_file() or not html.stat().st_size):
             raise ValueError(f"Missing HTML for daily report: {report.name}")
 
 
@@ -116,7 +117,15 @@ def legacy_revision(root: Path, remote: str, site_revision: str | None) -> str |
     return None
 
 
-def restore(root: Path, site: Path, remote: str, branch: str, baseline: Path) -> None:
+def restore(
+    root: Path,
+    site: Path,
+    remote: str,
+    branch: str,
+    baseline: Path,
+    *,
+    allow_missing_daily_html: bool = False,
+) -> None:
     revision = fetch_site(root, remote, branch)
     legacy = legacy_revision(root, remote, revision)
     with tempfile.TemporaryDirectory(prefix="ainformer-restore-") as temp:
@@ -129,7 +138,7 @@ def restore(root: Path, site: Path, remote: str, branch: str, baseline: Path) ->
             extract(root, revision, staged)
         copy_config(root, staged)
         copy_site(staged, site)
-    validate_site(site)
+    validate_site(site, allow_missing_daily_html=allow_missing_daily_html)
     baseline.write_text(json.dumps({"revision": revision}), encoding="utf-8")
     print(f"Restored {branch} history into {site}")
 
@@ -172,7 +181,14 @@ def main() -> None:
     parser.add_argument("action", choices=("restore", "publish"))
     parser.add_argument("site_dir", nargs="?", default="docs")
     parser.add_argument("message", nargs="?", default="chore: publish site to gh-pages")
+    parser.add_argument(
+        "--allow-missing-daily-html",
+        action="store_true",
+        help="Restore archived JSON for daily HTML repair before publishing",
+    )
     args = parser.parse_args()
+    if args.allow_missing_daily_html and args.action != "restore":
+        parser.error("--allow-missing-daily-html applies only to restore")
     os.environ["GIT_TERMINAL_PROMPT"] = "0"
     root = Path(git(Path.cwd(), "rev-parse", "--show-toplevel").stdout.decode().strip())
     remote = os.environ.get("GH_PAGES_REMOTE", "origin")
@@ -188,7 +204,7 @@ def main() -> None:
     key = hashlib.sha256(f"{site}:{remote}:{branch}".encode()).hexdigest()[:16]
     baseline = gitdir / f"ainformer-site-{key}.json"
     if args.action == "restore":
-        restore(root, site, remote, branch, baseline)
+        restore(root, site, remote, branch, baseline, allow_missing_daily_html=args.allow_missing_daily_html)
     else:
         publish(root, site, remote, branch, baseline, args.message)
 

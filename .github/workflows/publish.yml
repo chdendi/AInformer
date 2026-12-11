@@ -20,11 +20,6 @@ on:
       DEEPSEEK_API_KEY:
         required: false
 
-permissions:
-  contents: write
-  pages: write
-  id-token: write
-
 # Lock restoration, generation, archival and deployment together across callers.
 # queue:max also preserves multiple waiting report types instead of replacing one.
 concurrency:
@@ -33,12 +28,14 @@ concurrency:
   queue: max
 
 jobs:
-  publish:
+  archive:
+    name: Generate and archive reports
+    if: ${{ inputs.report != 'existing' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: write
+    environment: github-pages
     env:
       DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
       DEEPSEEK_MODEL: ${{ vars.DEEPSEEK_MODEL || 'deepseek-v4-flash' }}
@@ -61,7 +58,14 @@ jobs:
         run: python -m pip install -r requirements.txt
 
       - name: Restore complete site history
-        run: bash scripts/publish_gh_pages.sh restore
+        env:
+          REPORT_KIND: ${{ inputs.report }}
+        run: |
+          args=(restore)
+          if [[ "$REPORT_KIND" == daily ]]; then
+            args+=(--allow-missing-daily-html)
+          fi
+          bash scripts/publish_gh_pages.sh "${args[@]}"
 
       - name: Generate report and refresh indexes
         env:
@@ -72,7 +76,7 @@ jobs:
         run: |
           case "$REPORT_KIND" in
             daily)
-              args=()
+              args=(--check-missing)
               if [ -n "$REPORT_DATE" ]; then args+=(--date "$REPORT_DATE"); fi
               python -m src.main_daily "${args[@]}"
               ;;
@@ -92,9 +96,6 @@ jobs:
               if [ -n "$REPORT_YEAR" ]; then args+=(--year "$REPORT_YEAR"); fi
               python -m src.main_yearly "${args[@]}"
               ;;
-            existing)
-              python -m src.build_index
-              ;;
             *)
               echo "Unknown report kind: $REPORT_KIND" >&2
               exit 2
@@ -107,14 +108,62 @@ jobs:
         run: |
           bash scripts/publish_gh_pages.sh publish docs "chore($REPORT_KIND): update report archive"
 
+  deploy:
+    name: Deploy GitHub Pages
+    needs: archive
+    if: ${{ !cancelled() && (needs.archive.result == 'success' || (inputs.report == 'existing' && needs.archive.result == 'skipped')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.retry_deployment.outputs.page_url || steps.deployment.outputs.page_url }}
+    env:
+      PAGES_ARTIFACT: github-pages-${{ github.run_attempt }}
+    steps:
+      - name: Check out the latest report archive
+        uses: actions/checkout@v4
+        with:
+          ref: refs/heads/gh-pages
+          path: published-site
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Validate the deployment snapshot
+        run: |
+          test -s published-site/index.html
+          if [[ -n "$(find published-site -type l -print -quit)" ]]; then
+            echo 'Site archives must not contain symbolic links' >&2
+            exit 1
+          fi
+          git -C published-site rev-parse HEAD
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
       - name: Upload complete site artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: docs
+          path: published-site
+          name: ${{ env.PAGES_ARTIFACT }}
 
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT }}
+
+      - name: Back off after failed deployment
+        if: ${{ steps.deployment.outcome == 'failure' }}
+        run: sleep 20
+
+      - name: Retry GitHub Pages deployment
+        if: ${{ steps.deployment.outcome == 'failure' }}
+        id: retry_deployment
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT }}
