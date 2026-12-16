@@ -1,15 +1,23 @@
 {
-  "updated_at": "2026-12-16T03:56:53.318249+08:00",
-  "total_days": 221,
+  "updated_at": "2026-12-16T20:00:32.999020+08:00",
+  "total_days": 222,
   "latest": {
-    "date": "2026-12-15",
-    "theme": "实时操控与智能体接入成为竞争焦点",
-    "generated_at": "2026-12-16T03:56:53.207997+08:00",
+    "date": "2026-12-16",
+    "theme": "决策模型成新战场，生成能力持续拉长",
+    "generated_at": "2026-12-16T20:00:32.877934+08:00",
     "total_items": 16,
-    "data_url": "https://chdendi.github.io/AInformer/data/daily/20261215.json",
-    "html_url": "https://chdendi.github.io/AInformer/daily/20261215.html"
+    "data_url": "https://chdendi.github.io/AInformer/data/daily/20261216.json",
+    "html_url": "https://chdendi.github.io/AInformer/daily/20261216.html"
   },
   "dates": [
+    {
+      "date": "2026-12-16",
+      "theme": "决策模型成新战场，生成能力持续拉长",
+      "generated_at": "2026-12-16T20:00:32.877934+08:00",
+      "total_items": 16,
+      "data_url": "https://chdendi.github.io/AInformer/data/daily/20261216.json",
+      "html_url": "https://chdendi.github.io/AInformer/daily/20261216.html"
+    },
     {
       "date": "2026-12-15",
       "theme": "实时操控与智能体接入成为竞争焦点",
