@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import os
+from types import SimpleNamespace
 from datetime import date, datetime, timedelta, timezone
 from typing import Any
 
@@ -9,6 +11,7 @@ import feedparser
 import httpx
 
 from ..config import tz
+from . import official
 
 log = logging.getLogger(__name__)
 
@@ -16,7 +19,18 @@ log = logging.getLogger(__name__)
 RSS_FEEDS: dict[str, dict[str, Any]] = {
     # 厂商官方
     "openai": {"url": "https://openai.com/news/rss.xml", "category": "industry"},
-    # Anthropic 已下线官方 RSS（2026-05 实测全部 404），由新闻源与直连抓取覆盖
+    "anthropic": {"url": "https://www.anthropic.com/news", "category": "industry", "parse": official.anthropic},
+    "deepseek_updates": {"url": "https://api-docs.deepseek.com/updates/", "category": "chinese", "parse": official.deepseek},
+    "cursor": {"url": "https://cursor.com/changelog/rss.xml", "category": "industry"},
+    "google_ai": {"url": "https://blog.google/technology/ai/rss/", "category": "industry"},
+    **{
+        f"release/{repo}": {
+            "url": f"https://api.github.com/repos/{repo}/releases?per_page=30",
+            "alternate": f"https://github.com/{repo}/releases/latest",
+            "alternate_parse": official.latest_release,
+            "category": "industry", "parse": official.releases, "source": "github_release",
+        } for repo in official.REPOSITORIES
+    },
     "deepmind": {"url": "https://deepmind.google/blog/rss.xml", "category": "industry"},
     "huggingface_blog": {"url": "https://huggingface.co/blog/feed.xml", "category": "industry"},
     # ai.meta.com 已下线 RSS，改用 Meta 工程博客 AI Research 分类
@@ -68,9 +82,13 @@ RSS_FEEDS: dict[str, dict[str, Any]] = {
     "lobsters_ai": {"url": "https://lobste.rs/t/ai.rss", "category": "opinion"},
     # Dwarkesh 暂无可用公开 RSS（dwarkesh.com /feed 超时、Substack ID 未公开）
     # 学术
-    "arxiv_ai": {"url": "https://export.arxiv.org/rss/cs.AI", "category": "academic"},
-    "arxiv_cl": {"url": "https://export.arxiv.org/rss/cs.CL", "category": "academic"},
-    "arxiv_lg": {"url": "https://export.arxiv.org/rss/cs.LG", "category": "academic"},
+    "hf_papers": {"url": "https://huggingface.co/api/daily_papers", "category": "academic", "parse": official.papers},
+    **{
+        f"arxiv_{subject.lower()}": {
+            "url": f"https://rss.arxiv.org/rss/cs.{subject}",
+            "alternate": f"https://export.arxiv.org/rss/cs.{subject}", "category": "academic",
+        } for subject in ("AI", "CL", "LG")
+    },
     "bair": {"url": "https://bair.berkeley.edu/blog/feed.xml", "category": "academic"},
     # 中文
     # 机器之心已下线 RSS（站点全部返回 HTML 而非 RSS），暂依赖 qbitai/36kr/direct scrape
@@ -95,24 +113,40 @@ RSS_HEADERS = {
 
 
 async def _fetch(client: httpx.AsyncClient, name: str, meta: dict[str, Any]):
-    try:
-        r = await client.get(meta["url"], timeout=20, follow_redirects=True, headers=RSS_HEADERS)
-        if r.status_code != 200:
-            log.warning("RSS %s -> HTTP %s", name, r.status_code)
-            return name, None
-        parsed = feedparser.parse(r.text)
-        if not parsed.entries:
-            log.warning(
-                "RSS %s returned no parseable entries (content-type=%s, bozo=%s)",
-                name,
-                r.headers.get("content-type", "unknown"),
-                bool(getattr(parsed, "bozo", False)),
-            )
-            return name, None
-        return name, parsed
-    except Exception as e:
-        log.warning("RSS %s failed: %r", name, e)
-        return name, None
+    for key in ("url", "alternate"):
+        if not (url := meta.get(key)):
+            continue
+        parser = meta.get("parse" if key == "url" else "alternate_parse")
+        headers = RSS_HEADERS if not parser else {}
+        if parser is official.releases:
+            headers = official.release_headers()
+        for attempt in range(2):
+            try:
+                r = await client.get(url, timeout=12, follow_redirects=True, headers=headers)
+                if r.status_code in {429, 500, 502, 503, 504} and attempt == 0:
+                    delay = r.headers.get("retry-after", "1")
+                    if delay.isdigit() and int(delay) <= 5:
+                        await asyncio.sleep(int(delay))
+                        continue
+                if r.status_code != 200:
+                    log.warning("Feed %s -> HTTP %s", name, r.status_code)
+                    break
+                if parser:
+                    parsed = SimpleNamespace(entries=list(parser(r)))
+                else:
+                    parsed = await asyncio.to_thread(feedparser.parse, r.text)
+                if parsed.entries:
+                    return name, parsed
+                log.warning("Feed %s returned no usable entries", name)
+            except httpx.TransportError as exc:
+                log.warning("Feed %s transport failure: %s", name, exc)
+                if attempt == 0:
+                    await asyncio.sleep(1)
+                    continue
+            except Exception as exc:
+                log.warning("Feed %s failed: %r", name, exc)
+            break
+    return name, None
 
 
 def _entry_dt(entry: Any, *, published_only: bool) -> datetime | None:
@@ -141,6 +175,11 @@ async def collect_rss(
             *[_fetch(client, n, m) for n, m in RSS_FEEDS.items()],
             return_exceptions=False,
         )
+    failed = [name for name, parsed in results if not parsed]
+    if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(summary, "a", encoding="utf-8") as stream:
+            stream.write(f"- {target_date} feeds without usable entries: {len(failed)}/{len(results)}"
+                         f" ({', '.join(failed) or 'none'})\n")
     for name, parsed in results:
         if not parsed:
             continue
@@ -158,14 +197,14 @@ async def collect_rss(
                 continue
             title = (e.get("title") or "").strip()
             link = (e.get("link") or "").strip()
-            if not title or not link:
+            if not title or not link.startswith(("http://", "https://")):
                 continue
             summary = (e.get("summary") or e.get("description") or "").strip()
             out.append({
                 "title": title,
                 "url": link,
                 "snippet": summary[:600],
-                "source": name,
+                "source": meta.get("source", name),
                 "published_at": dt.isoformat() if dt else "",
                 "category_hint": meta["category"],
             })

@@ -1,6 +1,13 @@
 # AInformer
 
-由 DeepSeek 生成的中文 AI 日报、月报和年报。网页搜索采用 `DuckDuckGo → news_direct` 免费回退链路：DuckDuckGo 无结果时直接抓取新闻源，并结合 RSS 和 GitHub Trending 收集素材。搜索无需 API Key，内容生成需要 DeepSeek API Key。
+由 DeepSeek 生成的中文 AI 日报、月报和年报。日报结合分类搜索、RSS、厂商公告、GitHub Releases 和 Trending。内容生成需要 DeepSeek API Key。
+
+### 采集与降级
+
+- DuckDuckGo 无有效结果时，行业和中文栏目按各自关键词查询 Google News RSS，再分别回退到 TechCrunch / The Verge 和 36Kr / 机器之心。观点栏目使用自己的订阅源。学术搜索只接受论文站点链接，配合 arXiv 双地址、BAIR 和 Hugging Face Daily Papers，允许缺栏。
+- 厂商渠道包括 Anthropic News、DeepSeek API 更新、Cursor Changelog 和 Google AI。带日期的网页、API 和 RSS 统一按出刊日与前一日筛选。
+- 在 `src/search/official.py` 的 `REPOSITORIES` 编辑跟踪列表。默认读取每个仓库最近 30 个 Release，跳过草稿和预发布。Actions 自动使用内置令牌，API 不可用时尝试公开的最新稳定版页面，该路径可能遗漏旧版本。版本更新参与行业栏目选稿，Trending 继续独立展示。
+- 订阅源遇到网络异常、部分 5xx 或短期限流时最多重试一次。Actions 摘要列出最终未取得可解析条目的源，日报 JSON 的 `section_meta` 记录各栏目搜索渠道和候选数量。
 
 **🌐 站点**：https://chdendi.github.io/AInformer
 
@@ -62,7 +69,7 @@ Push / PR 到 `main` 时，CI 使用 Python 3.11 自动运行测试。测试模�
 - Pages：部署来源选择 **GitHub Actions**。
 - Actions：允许工作流写入仓库，以便更新 `gh-pages`。
 
-日报每天 09:00 检查出刊，12:17 再检查一次，均为北京时间。每次检查最近两个应出刊日，09:00 前以昨天为最近一期。JSON 和 HTML 都已归档的日期会跳过。补刊使用目标日和前一日有原始发布时间的 RSS 素材。过往缺期找不到可用素材时会在 Actions 摘要里列出。也可在日报工作流里手动指定要检查的日期。
+日报由 GitHub Actions 每天北京时间 08:57 提前启动，若提前就绪则等到 09:00，09:23 和 12:17 补查。GitHub 排队可能延迟执行，检查时最近一期已到期 30 分钟仍缺失会记录警告。每次检查最近两个应出刊日，09:00 前以昨天为最近一期。JSON 和 HTML 都已归档的日期会跳过。补刊使用目标日和前一日有原始发布时间的订阅素材。过往缺期找不到可用素材时会在 Actions 摘要里列出。也可在日报工作流里手动指定要检查的日期。
 
 月报每月 1 日 10:00、年报每年 1 月 2 日 11:00 自动运行，均为北京时间。
 

@@ -97,7 +97,7 @@ async def ddg_search(
                 break
             url = _decode_ddg_url(link_el.get("href", "").strip())
             title = link_el.get_text(strip=True)
-            if not url or not title:
+            if not url.startswith(("https://", "http://")) or not title:
                 continue
             if _is_noise_url(url):
                 log.debug("DDG dropped noise result: %s", url[:120])
