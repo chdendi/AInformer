@@ -2,8 +2,9 @@ name: Daily AI Report
 
 on:
   schedule:
-    # 北京时间 09:00 = UTC 01:00
-    - cron: '0 1 * * *'
+    # Avoid the top-of-hour queue. Check again before noon if a run is delayed.
+    - cron: '57 0 * * *'
+    - cron: '23 1 * * *'
     # 北京时间 12:17 再检查一次缺期
     - cron: '17 4 * * *'
   workflow_dispatch:

@@ -173,6 +173,11 @@ async def check_missing_reports(now: datetime, target: date | None, dedupe_days:
         last_due -= timedelta(days=1)
     dates = (target,) if target else (last_due - timedelta(days=1), last_due)
 
+    if target is None:
+        due = datetime.combine(last_due, EDITION_TIME, tzinfo=now.tzinfo)
+        minutes = int((now - due).total_seconds() // 60)
+        log.info("Checking %s at %s (%d min after issue time)", last_due, now, minutes)
+
     for issue_date in dates:
         slug = issue_date.strftime("%Y%m%d")
         json_path = DAILY_DATA_DIR / f"{slug}.json"
@@ -191,6 +196,10 @@ async def check_missing_reports(now: datetime, target: date | None, dedupe_days:
                 _record_issue_status(issue_date, "restored HTML from archived JSON")
             continue
 
+        if target is None and issue_date == last_due and minutes >= 30:
+            _record_issue_status(issue_date, f"late start by {minutes} minutes")
+            if os.getenv("GITHUB_ACTIONS"):
+                print(f"::warning::Missing {issue_date} at {now.isoformat()} ({minutes} min late)")
         try:
             await main_async(issue_date, dedupe_days, dry=False)
         except InsufficientDailyMaterial:
@@ -381,6 +390,13 @@ def main() -> None:
     )
     args = _parse_args()
     now = datetime.now(tz())
+    # Only the early scheduled run can arrive before today's publication window.
+    if args.check_missing and not args.date and os.getenv("DAILY_CRON") == "57 0 * * *":
+        wait = (datetime.combine(now.date(), EDITION_TIME, tzinfo=now.tzinfo) - now).total_seconds()
+        if 0 < wait <= 180:
+            log.info("Waiting %.1fs for the 09:00 issue", wait)
+            asyncio.run(asyncio.sleep(wait))
+            now = datetime.now(tz())
     target = args.date
     if target is not None and target > now.date():
         raise SystemExit(f"Cannot generate a future issue: {target}")

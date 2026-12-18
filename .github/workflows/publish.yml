@@ -70,6 +70,8 @@ jobs:
       - name: Generate report and refresh indexes
         env:
           REPORT_KIND: ${{ inputs.report }}
+          RELEASES_GITHUB_TOKEN: ${{ github.token }}
+          DAILY_CRON: ${{ github.event.schedule }}
           REPORT_DATE: ${{ inputs.date }}
           REPORT_YEAR: ${{ inputs.year }}
           REPORT_MONTH: ${{ inputs.month }}

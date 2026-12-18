@@ -67,6 +67,12 @@ _RELAXED_MATERIAL_LIMITS = {
 _RELAXED_EXCLUDED_LIMIT = 20
 
 _SOURCE_RANK = {
+    "anthropic": 35,
+    "deepseek_updates": 35,
+    "google_ai": 30,
+    "cursor": 32,
+    "github_release": 32,
+    "hf_papers": 28,
     "openai": 35,
     "deepmind": 32,
     "huggingface_blog": 28,
@@ -119,6 +125,12 @@ _SOURCE_DISPLAY = {
     "techcrunch_ai": "TechCrunch",
     "marktechpost": "MarkTechPost",
     "arstechnica_ai": "Ars Technica",
+    "anthropic": "Anthropic",
+    "deepseek_updates": "DeepSeek",
+    "google_ai": "Google AI",
+    "cursor": "Cursor",
+    "github_release": "GitHub Releases",
+    "hf_papers": "Hugging Face Papers",
     "openai": "OpenAI",
     "deepmind": "Google DeepMind",
     "nvidia_blog": "NVIDIA Blog",
@@ -186,8 +198,9 @@ _OPINION_SOURCE_PEOPLE = {
     "jay_alammar": ("community", "Jay Alammar"),
 }
 
-_ACADEMIC_FALLBACK_SOURCES = {"arxiv_ai", "arxiv_cl", "arxiv_lg", "bair"}
+_ACADEMIC_FALLBACK_SOURCES = {"arxiv_ai", "arxiv_cl", "arxiv_lg", "bair", "hf_papers"}
 _CHINESE_FALLBACK_SOURCES = {
+    "deepseek_updates",
     "qbitai",
     "36kr_newsflash",
     "36kr_ai",
@@ -490,9 +503,10 @@ async def run_agent(
     diagnostics = _base_diagnostics(spec.key)
     diagnostics["excluded_titles_count"] = len(excluded_titles)
 
-    search_items = [] if rss_only else await unified_search(spec.queries, max_results=6, days=2)
+    search_items = [] if rss_only else await unified_search(spec.queries, section=spec.key, max_results=6, days=2)
     log.info("[agent:%s] search=%d", spec.key, len(search_items))
     diagnostics["search_count"] = len(search_items)
+    diagnostics["search_sources"] = sorted({m["source"] for m in search_items})
 
     rss_items = [m for m in rss_pool if m.get("category_hint") in spec.rss_categories] if spec.rss_categories else []
     log.info("[agent:%s] rss=%d", spec.key, len(rss_items))
@@ -723,8 +737,8 @@ def _validate_items(
     for it in raw_items:
         if not isinstance(it, dict):
             continue
-        if it.get("url") and it["url"] not in valid_urls:
-            log.debug("[agent:%s][%s] dropping fabricated url: %s", spec_key, mode, it["url"])
+        if not isinstance(it.get("url"), str) or it["url"] not in valid_urls:
+            log.debug("[agent:%s][%s] dropping fabricated url: %s", spec_key, mode, it.get("url"))
             fabricated += 1
             continue
         it["category"] = spec_key
