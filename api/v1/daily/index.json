@@ -1,15 +1,23 @@
 {
-  "updated_at": "2026-12-18T10:54:44.446980+08:00",
-  "total_days": 224,
+  "updated_at": "2026-12-19T13:47:48.931850+08:00",
+  "total_days": 225,
   "latest": {
-    "date": "2026-12-18",
-    "theme": "开源模型竞速与基准可信度之辩",
-    "generated_at": "2026-12-18T10:54:44.316962+08:00",
+    "date": "2026-12-19",
+    "theme": "全双工交互与快速模型竞速，智能体评测补位",
+    "generated_at": "2026-12-19T13:47:48.679770+08:00",
     "total_items": 16,
-    "data_url": "https://chdendi.github.io/AInformer/data/daily/20261218.json",
-    "html_url": "https://chdendi.github.io/AInformer/daily/20261218.html"
+    "data_url": "https://chdendi.github.io/AInformer/data/daily/20261219.json",
+    "html_url": "https://chdendi.github.io/AInformer/daily/20261219.html"
   },
   "dates": [
+    {
+      "date": "2026-12-19",
+      "theme": "全双工交互与快速模型竞速，智能体评测补位",
+      "generated_at": "2026-12-19T13:47:48.679770+08:00",
+      "total_items": 16,
+      "data_url": "https://chdendi.github.io/AInformer/data/daily/20261219.json",
+      "html_url": "https://chdendi.github.io/AInformer/daily/20261219.html"
+    },
     {
       "date": "2026-12-18",
       "theme": "开源模型竞速与基准可信度之辩",
