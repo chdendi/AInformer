@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Daily · 2026-12-22 | AInformer</title>
+<meta name="description" content="模型迭代提速与成本下探，国产算力同步跟进 · 共 16 条精选">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff;
+  --surface:#faf8fe;
+  --surface-low:#f4f3f8;
+  --surface-mid:#eeedf3;
+  --surface-high:#e9e7ed;
+  --border:#c7c6ca;
+  --border-soft:#e3e2e7;
+
+  --primary:#030304;
+  --on-surface:#1a1b1f;
+  --secondary:#5d5e60;
+  --tertiary:#77767b;
+  --muted:#9a999d;
+
+  --accent:#ba1a1a;
+  --accent-soft:#fff0ef;
+  --positive:#2e7d32;
+  --positive-soft:#e8f5e9;
+  --highlight:#a05a00;
+  --highlight-soft:#fff5e1;
+  --info:#1f4a82;
+  --info-soft:#eaf0f9;
+
+  --container:1200px;
+  --gutter:24px;
+
+  --font-sans:'Inter','Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);
+  color:var(--on-surface);
+  font-family:var(--font-sans);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  font-feature-settings:"ss01","cv11";
+}
+::selection{background:#1a1b1f;color:#fff}
+img{max-width:100%;display:block}
+
+h1,h2,h3,h4,h5{font-family:var(--font-sans);color:var(--primary);font-weight:600;letter-spacing:-0.01em}
+p{margin:0}
+
+a{color:var(--primary);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s ease,color .2s ease,opacity .2s ease}
+a:hover{opacity:.7}
+
+code{
+  background:var(--surface-mid);
+  padding:1px 6px;
+  border-radius:3px;
+  font-family:var(--font-mono);
+  font-size:.86em;
+  color:var(--primary);
+  border:1px solid var(--border-soft);
+}
+pre.code{
+  background:var(--surface-mid);
+  border:1px solid var(--border-soft);
+  border-radius:6px;
+  padding:14px 16px;
+  overflow:auto;
+  margin:10px 0;
+  font-size:.84rem;
+  line-height:1.65;
+  font-family:var(--font-mono);
+}
+pre.code code{background:transparent;padding:0;border:none}
+
+.material-symbols-outlined{
+  font-family:'Material Symbols Outlined';
+  font-weight:400;
+  font-style:normal;
+  font-size:24px;
+  line-height:1;
+  letter-spacing:normal;
+  text-transform:none;
+  display:inline-block;
+  white-space:nowrap;
+  word-wrap:normal;
+  direction:ltr;
+  vertical-align:middle;
+  font-feature-settings:'liga';
+  -webkit-font-feature-settings:'liga';
+  -webkit-font-smoothing:antialiased;
+}
+
+.container{max-width:var(--container);margin:0 auto;padding:0 24px}
+@media(min-width:1024px){.container{padding:0 64px}}
+
+/* ===== Top app bar (sticky nav) ===== */
+.sticky-nav{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(255,255,255,0.85);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);
+  backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--border-soft);
+}
+.nav-inner{
+  max-width:var(--container);
+  margin:0 auto;
+  padding:0 24px;
+  height:64px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+}
+@media(min-width:1024px){.nav-inner{padding:0 64px}}
+.nav-left{display:flex;align-items:center;gap:32px;min-width:0}
+.nav-right{display:flex;align-items:center;gap:16px}
+.nav-inner .home{
+  font-size:20px;
+  font-weight:800;
+  color:var(--primary);
+  letter-spacing:-0.02em;
+  border:none;
+  white-space:nowrap;
+}
+.nav-inner .home:hover{opacity:1;color:var(--primary)}
+.nav-inner .home .dot{color:var(--accent)}
+.nav-links{display:none;gap:24px;align-items:center}
+@media(min-width:768px){.nav-links{display:flex}}
+.nav-inner a:not(.home):not(.cta){
+  font-size:13px;
+  font-weight:500;
+  letter-spacing:.02em;
+  color:var(--secondary);
+  border:none;
+  padding:6px 0;
+  white-space:nowrap;
+}
+.nav-inner a:not(.home):not(.cta):hover{color:var(--primary);opacity:1}
+.nav-inner .cta{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:8px 14px;
+  background:var(--primary);
+  color:#fff;
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.02em;
+  border-radius:6px;
+  border:none;
+  transition:transform .15s ease,opacity .2s ease;
+}
+.nav-inner .cta:hover{opacity:.9;color:#fff}
+.nav-inner .cta:active{transform:scale(.96)}
+
+/* ===== Hero ===== */
+.hero{
+  padding:96px 24px 80px;
+  text-align:center;
+  background:var(--bg);
+}
+@media(min-width:1024px){.hero{padding:120px 64px 96px}}
+.hero .date{
+  display:inline-block;
+  font-size:13px;
+  font-weight:600;
+  font-family:var(--font-mono);
+  letter-spacing:.06em;
+  color:#fff;
+  background:var(--primary);
+  padding:6px 12px;
+  border-radius:4px;
+  margin-bottom:24px;
+}
+.hero h1{
+  font-size:clamp(40px,7vw,72px);
+  line-height:1.05;
+  letter-spacing:-0.035em;
+  font-weight:700;
+  color:var(--primary);
+  margin-bottom:18px;
+}
+.hero .theme{
+  max-width:640px;
+  margin:0 auto;
+  font-size:18px;
+  line-height:1.6;
+  color:var(--secondary);
+  font-weight:400;
+}
+.hero .meta{
+  margin-top:28px;
+  display:inline-flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+  font-size:12px;
+  font-weight:500;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--tertiary);
+}
+.hero .meta span{
+  padding:5px 10px;
+  border:1px solid var(--border);
+  border-radius:3px;
+  background:transparent;
+}
+
+/* ===== Lede ===== */
+.lede{
+  max-width:780px;
+  margin:0 auto 96px;
+  padding:0;
+  background:transparent;
+  border:none;
+  border-radius:0;
+}
+.lede::before{
+  content:"今日速读 · Editorial";
+  display:flex;
+  align-items:center;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--accent);
+  border:1px solid var(--accent);
+  padding:4px 10px;
+  border-radius:3px;
+  width:fit-content;
+  margin-bottom:28px;
+}
+.lede{
+  font-size:19px;
+  line-height:1.75;
+  color:var(--primary);
+  font-weight:400;
+}
+.lede::first-letter{
+  font-size:64px;
+  font-weight:700;
+  float:left;
+  line-height:.9;
+  margin:6px 12px 0 0;
+  color:var(--primary);
+  letter-spacing:-0.03em;
+}
+
+/* ===== Section ===== */
+.section{margin:0 0 96px}
+.section-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:40px;
+  padding-bottom:0;
+  border-bottom:none;
+}
+.section-head h2{
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--secondary);
+}
+.section-head .count{
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--tertiary);
+  font-family:var(--font-mono);
+}
+.subhead{
+  margin:32px 0 16px;
+  font-size:18px;
+  font-weight:600;
+  color:var(--secondary);
+  letter-spacing:.02em;
+  display:flex;align-items:baseline;gap:12px;
+}
+.subhead:first-child{margin-top:8px}
+.subhead .subcount{
+  font-size:11px;font-weight:600;letter-spacing:.12em;
+  color:var(--tertiary);font-family:var(--font-mono);
+}
+.quote-card.analyst::before{content:"✎"}
+.section-divider{
+  height:1px;
+  background:var(--border-soft);
+  margin:0 0 96px;
+}
+
+/* ===== Headlines ===== */
+.headlines{display:grid;gap:32px}
+@media(min-width:768px){.headlines{grid-template-columns:1fr 1fr;gap:40px}}
+.headline-card{
+  position:relative;
+  padding:4px 0 4px 24px;
+  border-left:3px solid var(--primary);
+  background:transparent;
+  border-radius:0;
+  transition:border-color .2s ease;
+}
+.headline-card:nth-child(1){border-left-color:var(--accent)}
+.headline-card:hover{border-left-color:var(--accent)}
+.headline-card::before{content:none}
+.headline-card h3{
+  font-size:24px;
+  line-height:1.25;
+  letter-spacing:-0.015em;
+  font-weight:600;
+  color:var(--primary);
+  margin-bottom:14px;
+}
+.headline-card p{
+  font-size:15px;
+  line-height:1.65;
+  color:var(--secondary);
+  margin-bottom:18px;
+}
+.headline-card .meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+  font-size:12px;
+  color:var(--tertiary);
+}
+
+/* ===== News cards ===== */
+.cards{display:grid;gap:24px}
+@media(min-width:768px){.cards{grid-template-columns:1fr 1fr}}
+@media(min-width:1280px){.cards.three-col{grid-template-columns:repeat(3,1fr)}}
+.news-card{
+  position:relative;
+  background:var(--bg);
+  border:1px solid var(--border-soft);
+  border-radius:6px;
+  padding:28px 28px 24px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  transition:border-color .2s ease,box-shadow .25s ease,transform .2s ease;
+}
+.news-card::before{content:none}
+.news-card:hover{
+  border-color:var(--border);
+  box-shadow:0 12px 32px rgba(15,15,20,0.05);
+  transform:translateY(-2px);
+}
+.news-card h3{
+  font-size:18px;
+  line-height:1.35;
+  font-weight:600;
+  letter-spacing:-0.005em;
+  color:var(--primary);
+}
+.news-card .summary{
+  font-size:14.5px;
+  line-height:1.65;
+  color:var(--secondary);
+  flex-grow:1;
+}
+.news-card .value{
+  font-size:13px;
+  line-height:1.6;
+  color:var(--primary);
+  background:var(--positive-soft);
+  border-left:none;
+  border-radius:4px;
+  padding:10px 12px;
+  position:relative;
+}
+.news-card .value::before{
+  content:"VALUE";
+  display:block;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.2em;
+  color:var(--positive);
+  margin-bottom:4px;
+}
+.news-card .meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+  font-size:12px;
+  color:var(--tertiary);
+  margin-top:auto;
+  padding-top:8px;
+  border-top:1px dashed var(--border-soft);
+}
+
+/* ===== Quote (opinion) ===== */
+.quote-card{
+  position:relative;
+  background:var(--surface-low);
+  border:none;
+  border-left:none;
+  border-radius:8px;
+  padding:48px 40px 36px;
+  transition:background .2s ease;
+}
+.quote-card::before{
+  content:"format_quote";
+  font-family:'Material Symbols Outlined';
+  position:absolute;
+  top:24px;
+  left:32px;
+  font-size:36px;
+  color:var(--primary);
+  opacity:.85;
+  line-height:1;
+  pointer-events:none;
+}
+.quote-card:hover{background:var(--surface-mid)}
+.quote-card .quote-en{
+  font-style:italic;
+  color:var(--tertiary);
+  line-height:1.6;
+  font-size:14px;
+  margin:64px 0 12px;
+}
+.quote-card .quote-zh{
+  font-family:var(--font-sans);
+  color:var(--primary);
+  line-height:1.4;
+  margin:0 0 18px;
+  font-size:24px;
+  font-weight:600;
+  letter-spacing:-0.015em;
+}
+.quote-card .quote-en + .quote-zh{margin-top:0}
+.quote-card:not(:has(.quote-en)) .quote-zh{margin-top:64px}
+.quote-title{
+  font-size:13px;
+  color:var(--tertiary);
+  margin-bottom:12px;
+  letter-spacing:.02em;
+}
+.quote-card .person{
+  font-family:var(--font-sans);
+  color:var(--primary);
+  font-size:14px;
+  font-weight:700;
+  text-align:left;
+  margin-top:20px;
+  letter-spacing:.02em;
+}
+.quote-card .meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+  font-size:12px;
+  color:var(--tertiary);
+  margin-top:18px;
+  padding-top:14px;
+  border-top:1px solid var(--border-soft);
+}
+
+/* ===== Tags ===== */
+.tag{
+  display:inline-flex;
+  align-items:center;
+  padding:3px 8px;
+  border-radius:3px;
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  border:1px solid transparent;
+  background:transparent;
+}
+.tag-hot{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.tag-star{color:var(--highlight);border-color:var(--highlight);background:var(--highlight-soft)}
+.tag-pin{color:var(--positive);border-color:var(--positive);background:var(--positive-soft)}
+.tag-industry{color:var(--info);border-color:var(--info);background:var(--info-soft)}
+.tag-opinion{color:var(--primary);border-color:var(--primary);background:var(--surface-mid)}
+.tag-chinese{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.tag-academic{color:var(--positive);border-color:var(--positive);background:var(--positive-soft)}
+.tag-benchmark{color:var(--highlight);border-color:var(--highlight);background:var(--highlight-soft)}
+.tag-headline{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+
+/* ===== Link button ===== */
+.link-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:5px 10px;
+  background:transparent;
+  border:1px solid var(--border);
+  border-radius:3px;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.04em;
+  color:var(--primary);
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.link-btn:hover{
+  background:var(--primary);
+  border-color:var(--primary);
+  color:#fff;
+  opacity:1;
+}
+
+/* ===== Empty state ===== */
+.empty{
+  padding:32px;
+  text-align:center;
+  color:var(--tertiary);
+  background:var(--surface-low);
+  border:1px dashed var(--border);
+  border-radius:6px;
+  font-size:14px;
+}
+
+/* ===== Footer ===== */
+.footer{
+  margin-top:96px;
+  background:var(--surface-low);
+  color:var(--secondary);
+  border-top:1px solid var(--border-soft);
+}
+.footer .footer-grid{
+  max-width:var(--container);
+  margin:0 auto;
+  padding:80px 24px 32px;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:48px;
+}
+@media(min-width:768px){
+  .footer .footer-grid{grid-template-columns:2fr 1fr 1fr 1fr;padding:96px 24px 32px}
+}
+@media(min-width:1024px){.footer .footer-grid{padding:96px 64px 32px}}
+.footer .brand{display:flex;flex-direction:column;gap:12px}
+.footer .brand .name{font-size:20px;font-weight:800;color:var(--primary);letter-spacing:-0.02em}
+.footer .brand p{font-size:14px;line-height:1.6;color:var(--secondary);max-width:320px}
+.footer h4{
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--primary);
+  margin-bottom:18px;
+}
+.footer ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.footer ul a,.footer p a{
+  color:var(--secondary);
+  font-size:13px;
+  border:none;
+  transition:color .2s ease;
+}
+.footer ul a:hover,.footer p a:hover{color:var(--primary);opacity:1}
+.footer .footer-bottom{
+  border-top:1px solid var(--border-soft);
+  max-width:var(--container);
+  margin:0 auto;
+  padding:24px;
+  font-size:12px;
+  color:var(--tertiary);
+  text-align:center;
+  line-height:1.7;
+}
+@media(min-width:1024px){.footer .footer-bottom{padding:24px 64px}}
+.footer .footer-bottom p{margin-bottom:6px}
+
+/* ===== Responsive ===== */
+@media(max-width:639px){
+  body{font-size:15px}
+  .hero{padding:64px 20px 56px}
+  .container{padding:0 20px}
+  .lede{margin-bottom:64px;font-size:17px}
+  .lede::first-letter{font-size:52px}
+  .section{margin-bottom:64px}
+  .quote-card{padding:40px 24px 28px}
+  .quote-card::before{top:20px;left:20px;font-size:30px}
+  .quote-card .quote-zh{font-size:20px}
+  .news-card{padding:24px 22px 22px}
+  .headline-card{padding-left:18px}
+  .headline-card h3{font-size:20px}
+}
+
+/* ===== Print ===== */
+@media print{
+  body{background:#fff;color:#000}
+  .sticky-nav,.footer{display:none}
+  .news-card,.headline-card,.quote-card,.lede{
+    break-inside:avoid;
+    background:#fff;
+    border:1px solid #ccc;
+    color:#000;
+    box-shadow:none;
+  }
+  .hero{background:#fff;color:#000;border-bottom:2px solid #000}
+  .hero h1,.hero .date,.hero .theme{color:#000}
+  .hero .date{background:#000;color:#fff}
+  a{color:#000;text-decoration:underline;border-bottom:none}
+}
+
+/* GitHub Trending cards */
+.trending-card{
+  background:var(--bg);
+  border:1px solid var(--border-soft);
+  border-radius:6px;
+  padding:24px 26px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  transition:border-color .2s ease,box-shadow .25s ease,transform .2s ease;
+}
+.trending-card:hover{
+  border-color:var(--border);
+  box-shadow:0 12px 32px rgba(15,15,20,0.05);
+  transform:translateY(-2px);
+}
+.trending-card .repo-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.trending-card .repo-name{
+  font-family:var(--font-mono);
+  font-size:15px;
+  font-weight:600;
+  color:var(--primary);
+  border:none;
+  letter-spacing:0;
+}
+.trending-card .repo-name:hover{color:var(--accent);opacity:1}
+.trending-card .ai-topic{
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  padding:3px 8px;
+  background:var(--positive-soft);
+  border:1px solid var(--positive);
+  color:var(--positive);
+  border-radius:3px;
+  white-space:nowrap;
+}
+.trending-card .desc{
+  color:var(--secondary);
+  font-size:14px;
+  line-height:1.65;
+}
+.trending-card .value{
+  color:var(--primary);
+  font-size:13px;
+  line-height:1.6;
+  padding:10px 12px;
+  background:var(--highlight-soft);
+  border-left:none;
+  border-radius:4px;
+  position:relative;
+}
+.trending-card .value::before{
+  content:"VALUE";
+  display:block;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.2em;
+  color:var(--highlight);
+  margin-bottom:4px;
+}
+.trending-card .meta{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+  font-size:12px;
+  color:var(--tertiary);
+  padding-top:10px;
+  border-top:1px solid var(--border-soft);
+  font-family:var(--font-mono);
+}
+.trending-card .meta .lang::before{content:"●";margin-right:6px;color:var(--info)}
+.trending-card .meta .stars-today{color:var(--highlight);font-weight:700}
+</style>
+</head>
+<body>
+<header class="sticky-nav">
+  <div class="nav-inner">
+    <div class="nav-left">
+      <a class="home" href="https://chdendi.github.io/AInformer/index.html">AInformer<span class="dot">.</span></a>
+      <nav class="nav-links">
+        <a href="#headlines">头条</a>
+<a href="#trending">GitHub</a>        <a href="#industry">行业</a>
+        <a href="#opinion">观点</a>
+        <a href="#chinese">中文</a>
+        <a href="#academic">学术</a>
+      </nav>
+    </div>
+    <div class="nav-right">
+      <a class="cta" href="https://chdendi.github.io/AInformer/index.html">← 回到首页</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="date">2026-12-22 · 周二</div>
+  <h1>每日 AI 简报</h1>
+  <p class="theme">模型迭代提速与成本下探，国产算力同步跟进</p>
+  <div class="meta">
+    <span>精选 16 条</span>
+    <span>头条 4 则</span>
+    <span>生成于 2026-12-22 15:08</span>
+  </div>
+</section>
+
+<main class="container">
+
+  <section class="lede">Anthropic 今日发布 Claude Opus 5.6 与 Sonnet 5.6，Opus 5.6 支持百万 token 上下文且定价大幅下调，Ethan Mollick 称其让「睡梦中造机器」成为现实；OpenAI 则双线出击，推出面向安全专业人士的 GPT-6.2 Cyber 并启动 Voyager 计划开放实验模型 GPT-Ada。国内方面，智源发布全原子生物分子生成模型 OC2.5 并实现昇腾首日适配，DeepSeek 新版 V4.1 Flash 首周调用量达 110 万亿 Token、包揽 OpenRouter 周榜前三。学术侧，伯克利 BAIR 提出从推理算力中持续学习的新思路。</section>
+
+  <section class="section" id="headlines">
+    <div class="section-head"><h2>今日头条</h2><span class="count">5 条</span></div>
+    <div class="headlines">
+      <article class="headline-card">
+        <h3>Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6</h3>
+        <p>两款新模型强化编程、分析与视觉能力，Opus 5.6 支持 100 万 token 上下文，定价为每百万 token 4/20 美元。Ethan Mollick 称其迭代速度正在改变个人生产力边界，AI 已能在他睡觉时替他完成构建工作。</p>
+        <div class="meta">
+<span class="tag tag-industry">行业新闻</span><span>Anthropic</span><a class="link-btn" href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener noreferrer">原文 ↗</a>        </div>
+      </article>
+      <article class="headline-card">
+        <h3>OpenAI 推出 GPT-6.2 Cyber 并启动 Voyager 计划</h3>
+        <p>GPT-6.2 Cyber 面向漏洞研究与二进制逆向工程，通过 Daybreak 项目提供早期访问并放宽对安全专业人士的限制。同时，实验模型 GPT-Ada 仅向精选合作伙伴开放，已用于两周内开发两款游戏并协助物理研究。</p>
+        <div class="meta">
+<span class="tag tag-industry">行业新闻</span><span>OpenAI</span><a class="link-btn" href="https://openai.com/index/introducing-gpt-6-2-cyber" target="_blank" rel="noopener noreferrer">原文 ↗</a>        </div>
+      </article>
+      <article class="headline-card">
+        <h3>智源发布 OC2.5 生物分子生成模型，昇腾首日适配</h3>
+        <p>智源研究院发布新一代全原子生物分子生成模型 OpenComplex 2.5，众智 FlagOS 社区同步推出昇腾适配代码与推理镜像，实现发布首日即在国产算力上高效运行，提速 1.27 倍。</p>
+        <div class="meta">
+<span class="tag tag-chinese">中文 / 学术</span><span>雷峰网</span><a class="link-btn" href="https://www.leiphone.com/category/industrynews/zqFnmBzePmOVp0mE.html" target="_blank" rel="noopener noreferrer">原文 ↗</a>        </div>
+      </article>
+      <article class="headline-card">
+        <h3>DeepSeek V4.1 Flash 首周调用 110 万亿 Token</h3>
+        <p>DeepSeek 新版 V4.1 Flash 上线首周调用量达 110 万亿 Token，包揽 OpenRouter 周调用榜前三，登顶全球 AI 大模型调用榜。</p>
+        <div class="meta">
+<span class="tag tag-chinese">中文 / 学术</span><span>动点科技</span><a class="link-btn" href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxPRU5JSHh4S1ltR2pHUnJ2b2VrR1AzeEtjYVNOOXlob3Nsci01MVhFNDdvekxHZGE4TWp6M2hFckNzeXB1Zi0xQTYyTnEyUzBBQ29palRSLXEzLU1vSWFySEswQi1wSWlmWEN1Rm5kdFVid0ZGYWhXdTlPM2ZTQ0E5V1RMd0syT3ZV?oc=5" target="_blank" rel="noopener noreferrer">原文 ↗</a>        </div>
+      </article>
+      <article class="headline-card">
+        <h3>伯克利 BAIR：从推理算力中持续学习</h3>
+        <p>伯克利 BAIR 提出从推理计算中持续学习的新思路，探索如何利用推理阶段算力让模型不断积累能力，而非仅在训练阶段更新参数。</p>
+        <div class="meta">
+<span class="tag tag-academic">学术与评测</span><span>BAIR</span><a class="link-btn" href="https://bair.berkeley.edu/blog/2026/12/21/population-serving/" target="_blank" rel="noopener noreferrer">原文 ↗</a>        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="trending">
+    <div class="section-head"><h2>GitHub Trending · 今日热门 AI 项目</h2><span class="count">4 个</span></div>
+    <div class="cards">
+      <article class="trending-card">
+        <div class="repo-line">
+          <a class="repo-name" href="https://github.com/sickn33/agentic-awesome-skills" target="_blank" rel="noopener noreferrer">sickn33/agentic-awesome-skills</a>
+<span class="ai-topic">Coding Agent 生态</span>        </div>
+<p class="desc">面向 Claude Code、Codex、Cursor 和 Gemini CLI 的可复用 AI agent skills 集合，提供本地目录发现、agent 自主选择与计划预览，并支持 CLI、MCP 与插件接入。</p><div class="value">为多种 coding agent 提供统一 skills 目录与 MCP 接入，降低跨工具复用成本。</div>        <div class="meta">
+<span class="lang">Python</span><span class="stars-today">+753 ⭐ 今日</span><span>53,724 ⭐ 总计</span>          <a class="link-btn" href="https://github.com/sickn33/agentic-awesome-skills" target="_blank" rel="noopener noreferrer">仓库 ↗</a>
+        </div>
+      </article>
+      <article class="trending-card">
+        <div class="repo-line">
+          <a class="repo-name" href="https://github.com/NVIDIA/garak" target="_blank" rel="noopener noreferrer">NVIDIA/garak</a>
+<span class="ai-topic">Eval / AI 安全评测</span>        </div>
+<p class="desc">NVIDIA 开源的 LLM 漏洞扫描器，用于探测模型在提示注入、越狱、数据泄露等方面的安全与对齐风险。</p><div class="value">把 LLM 安全测试工程化，适合在模型上线前做自动化红队与合规检查。</div>        <div class="meta">
+<span class="lang">Python</span><span class="stars-today">+678 ⭐ 今日</span><span>12,105 ⭐ 总计</span>          <a class="link-btn" href="https://github.com/NVIDIA/garak" target="_blank" rel="noopener noreferrer">仓库 ↗</a>
+        </div>
+      </article>
+      <article class="trending-card">
+        <div class="repo-line">
+          <a class="repo-name" href="https://github.com/fastrepl/anarlog" target="_blank" rel="noopener noreferrer">fastrepl/anarlog</a>
+<span class="ai-topic">Agent 应用 / 本地 AI 笔记</span>        </div>
+<p class="desc">本地优先的开源 AI 会议笔记工具，无需机器人入会，数据存于本地 SQLite，支持 BYOK，并以 Rust/GPUI 原生实现。</p><div class="value">面向隐私敏感场景的 Granola 替代品，展示本地优先 AI 应用与原生桌面栈的工程实践。</div>        <div class="meta">
+<span class="lang">Rust</span><span class="stars-today">+793 ⭐ 今日</span><span>12,783 ⭐ 总计</span>          <a class="link-btn" href="https://github.com/fastrepl/anarlog" target="_blank" rel="noopener noreferrer">仓库 ↗</a>
+        </div>
+      </article>
+      <article class="trending-card">
+        <div class="repo-line">
+          <a class="repo-name" href="https://github.com/HiveForensics-AI/knolo-core" target="_blank" rel="noopener noreferrer">HiveForensics-AI/knolo-core</a>
+<span class="ai-topic">Agent 记忆 / MCP 工具</span>        </div>
+<p class="desc">让 AI agent 之间共享知识的开放框架：将知识打包为可验证的 Knowledge Image，按摘要固定并通过 MCP 本地挂载，可追溯实际使用内容。</p><div class="value">用确定性、可验证的方式解决 agent 知识共享与溯源，无需向量数据库。</div>        <div class="meta">
+<span class="lang">JavaScript</span><span class="stars-today">+471 ⭐ 今日</span><span>1,272 ⭐ 总计</span>          <a class="link-btn" href="https://github.com/HiveForensics-AI/knolo-core" target="_blank" rel="noopener noreferrer">仓库 ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <section class="section" id="industry">
+    <div class="section-head"><h2>AI 行业新闻与产品动态</h2><span class="count">4 条</span></div>
+    <div class="cards">
+<article class="news-card">
+  <h3>Anthropic发布Claude Opus 5.6与Sonnet 5.6</h3>
+<p class="summary">两款新模型强化编程、分析与视觉能力，Opus 5.6支持100万token上下文，定价4/20美元每百万token。</p><p class="value">Anthropic旗舰模型迭代，直接对标OpenAI与谷歌。</p>  <div class="meta">
+<span class="tag tag-hot">🔥 头条</span><span>Anthropic</span><span>· 2026-12-21</span><a class="link-btn" href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener noreferrer">原文 ↗</a>  </div>
+</article><article class="news-card">
+  <h3>OpenAI推出GPT-6.2 Cyber网络安全模型</h3>
+<p class="summary">面向漏洞研究与二进制逆向工程，通过Daybreak项目提供早期访问，放宽对安全专业人士的限制。</p><p class="value">OpenAI加码网络安全垂直模型，回应企业需求。</p>  <div class="meta">
+<span class="tag tag-star">⭐ 重要</span><span>OpenAI</span><span>· 2026-12-21</span><a class="link-btn" href="https://openai.com/index/introducing-gpt-6-2-cyber" target="_blank" rel="noopener noreferrer">原文 ↗</a>  </div>
+</article><article class="news-card">
+  <h3>OpenAI启动Voyager计划开放GPT-Ada</h3>
+<p class="summary">实验模型GPT-Ada仅向精选合作伙伴开放，已用于两周内开发两款游戏并协助物理研究。</p><p class="value">前沿模型转向受限合作模式，探索商业化新路径。</p>  <div class="meta">
+<span class="tag tag-star">⭐ 重要</span><span>OpenAI</span><span>· 2026-12-21</span><a class="link-btn" href="https://openai.com/index/voyager" target="_blank" rel="noopener noreferrer">原文 ↗</a>  </div>
+</article><article class="news-card">
+  <h3>Earendil获2500万美元种子轮并发布Pi Roam</h3>
+<p class="summary">Pi编程工具开发商推出开源智能体操作系统Pi Roam，同时完成2500万美元种子轮融资。</p><p class="value">智能体操作系统赛道新玩家，开源策略值得关注。</p>  <div class="meta">
+<span class="tag tag-pin">📎 关注</span><span>TechCrunch</span><span>· 2026-12-22</span><a class="link-btn" href="https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/" target="_blank" rel="noopener noreferrer">原文 ↗</a>  </div>
+</article>    </div>
+  </section>
+
+  <section class="section" id="opinion">
+    <div class="section-head"><h2>AI 观点与社区声音</h2><span class="count">4 条</span></div>
+      <h3 class="subhead">深度分析 <span class="subcount">3 条</span></h3>
+      <div class="cards">
+        <article class="quote-card analyst">
+<p class="quote-en">Led by Opus 5.6, things are changing fast</p><p class="quote-zh">以 Opus 5.6 为首，变化正在加速。</p><p class="quote-title">Ethan Mollick：Opus 5.6 让「睡梦中造机器」成真</p>          <div class="person">— Ethan Mollick · 分析师</div>
+          <div class="meta">
+<span class="tag tag-hot">🔥 头条</span><span>一线教育者视角：模型能力跃迁如何重塑个人工作流</span><a class="link-btn" href="https://www.oneusefulthing.org/p/machines-i-built-in-my-sleep" target="_blank" rel="noopener noreferrer">原文 ↗</a>          </div>
+        </article>
+        <article class="quote-card analyst">
+<p class="quote-en">Nine predictions for 2027 from a generative AI realist — And a review of last year's predictions</p><p class="quote-zh">一位生成式 AI 现实主义者的 2027 年九条预测，以及对去年预测的复盘。</p><p class="quote-title">Gary Marcus：2027 年九大预测与去年复盘</p>          <div class="person">— Gary Marcus · 分析师</div>
+          <div class="meta">
+<span class="tag tag-star">⭐ 重要</span><span>可对照检验的预测清单，适合做长期跟踪基准</span><a class="link-btn" href="https://garymarcus.substack.com/p/nine-predictions-for-2027-from-a" target="_blank" rel="noopener noreferrer">原文 ↗</a>          </div>
+        </article>
+        <article class="quote-card analyst">
+<p class="quote-en">One of the readers asked me, "Is it still worth learning to code?"</p><p class="quote-zh">一位读者问我：现在还值得学编程吗？</p><p class="quote-title">Sebastian Raschka：AI 时代还值得学编程吗</p>          <div class="person">— Sebastian Raschka · 分析师</div>
+          <div class="meta">
+<span class="tag tag-star">⭐ 重要</span><span>给工程师与学生的能力取舍参考</span><a class="link-btn" href="https://magazine.sebastianraschka.com/p/is-it-still-worth-learning-to-code-60925b42" target="_blank" rel="noopener noreferrer">原文 ↗</a>          </div>
+        </article>
+      </div>
+      <h3 class="subhead">社区声音 <span class="subcount">1 条</span></h3>
+      <div class="cards">
+        <article class="quote-card analyst">
+<p class="quote-en">Opus leads on intelligence and cost efficiency as developers push back on Anthropic's pretraining safeguards.</p><p class="quote-zh">Opus 在智能与成本效率上领先，而开发者正就 Anthropic 的预训练保障措施表达反对。</p><p class="quote-title">Latent Space：Opus 5.6 降价十倍，开发者反弹护栏</p>          <div class="person">— Latent Space · 社区</div>
+          <div class="meta">
+<span class="tag tag-pin">📎 关注</span><span>同日模型发布与社区争议的完整一手脉络</span><a class="link-btn" href="https://latent.space/p/ainews-claude-opus-sonnet-5-6/" target="_blank" rel="noopener noreferrer">原文 ↗</a>          </div>
+        </article>
+      </div>
+  </section>
+
+  <section class="section" id="chinese">
+    <div class="section-head"><h2>中文 AI 生态与学术动态</h2><span class="count">4 条</span></div>
+    <div class="cards">
+<article class="news-card">
+  <h3>智源发布OC2.5全原子生物分子生成模型，昇腾首日适配提速1.27倍</h3>
+<p class="summary">智源研究院发布新一代全原子生物分子生成模型OpenComplex 2.5，众智FlagOS社区同步推出昇腾适配代码与推理镜像，实现发布首日即在国产算力上高效运行。</p><p class="value">前沿AI制药模型Day-0适配国产芯片，推理效率达1.27倍。</p>  <div class="meta">
+<span class="tag tag-hot">🔥 头条</span><span>雷峰网</span><span>· 2026-12-21</span><a class="link-btn" href="https://www.leiphone.com/category/industrynews/zqFnmBzePmOVp0mE.html" target="_blank" rel="noopener noreferrer">原文 ↗</a>  </div>
+</article><article class="news-card">
+  <h3>DeepSeek新版V4.1 Flash首周调用110万亿Token，包揽OpenRouter周榜前三</h3>
+<p class="summary">DeepSeek新版V4.1 Flash上线首周调用量达110万亿Token，包揽OpenRouter周调用榜前三，登顶全球AI大模型调用榜。</p><p class="value">国产模型以低价策略主导开放AI市场，周调用量创纪录。</p>  <div class="meta">
+<span class="tag tag-star">⭐ 重要</span><span>动点科技</span><span>· 2026-12-21</span><a class="link-btn" href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxPRU5JSHh4S1ltR2pHUnJ2b2VrR1AzeEtjYVNOOXlob3Nsci01MVhFNDdvekxHZGE4TWp6M2hFckNzeXB1Zi0xQTYyTnEyUzBBQ29palRSLXEzLU1vSWFySEswQi1wSWlmWEN1Rm5kdFVid0ZGYWhXdTlPM2ZTQ0E5V1RMd0syT3ZV?oc=5" target="_blank" rel="noopener noreferrer">原文 ↗</a>  </div>
+</article><article class="news-card">
+  <h3>月之暗面首款Flash模型将发布，体验版支持国产芯片推理</h3>
+<p class="summary">月之暗面即将推出首款Flash模型，体验版已支持国产芯片推理，延续Kimi系列向轻量高效方向演进。</p><p class="value">Kimi系列首款Flash模型落地国产芯片推理，降低部署门槛。</p>  <div class="meta">
+<span class="tag tag-star">⭐ 重要</span><span>iheima</span><span>· 2026-12-21</span><a class="link-btn" href="https://news.google.com/rss/articles/CBMiU0FVX3lxTE1wOFVxam5uZi1XM292Y2FIUG8wbWdNamlJM2dxVGlYTWlzUXA1amFWRVV4cUtaTlg2ZU1sRkdQX3lPX3NxN252bndVaVlMT1duai1J?oc=5" target="_blank" rel="noopener noreferrer">原文 ↗</a>  </div>
+</article><article class="news-card">
+  <h3>百度搭子11月月活破1200万，居AI办公智能体增速榜第一</h3>
+<p class="summary">AI产品榜2026年11月桌面榜显示，百度搭子月活达1229.79万，环比增长50.18%，位列国内AI办公智能体增速榜第一，规模仅次于腾讯WorkBuddy。</p><p class="value">AI办公智能体赛道增速分化，百度搭子环比增五成。</p>  <div class="meta">
+<span class="tag tag-pin">📎 关注</span><span>雷峰网</span><span>· 2026-12-21</span><a class="link-btn" href="https://www.leiphone.com/category/industrynews/LdBQSBtCyKapXoNk.html" target="_blank" rel="noopener noreferrer">原文 ↗</a>  </div>
+</article>    </div>
+  </section>
+
+  <section class="section" id="academic">
+    <div class="section-head"><h2>学术与评测</h2><span class="count">4 条</span></div>
+    <div class="cards">
+<article class="news-card">
+  <h3>CoSiT：构建-仿真-迁移的实到仿到实机器人操作框架</h3>
+<p class="summary">提出 CoSiT 框架，通过构建仿真环境并迁移策略，缓解真实世界试错成本高的问题，提升机器人操作学习效率。</p><p class="value">用仿真替代昂贵真机试错，打通实到仿到实闭环。</p>  <div class="meta">
+<span class="tag tag-star">⭐ 重要</span><span>arXiv</span><span>· 2026-12-21</span><a class="link-btn" href="https://arxiv.org/abs/2612.34071" target="_blank" rel="noopener noreferrer">原文 ↗</a>  </div>
+</article><article class="news-card">
+  <h3>Ichnia：从通用到医学的深度研究智能体</h3>
+<p class="summary">针对医学场景的深度研究智能体 Ichnia，迭代检索并综合多源证据生成报告，弥补通用深度研究在医学领域的不足。</p><p class="value">把深度研究智能体专门化到医学证据综合场景。</p>  <div class="meta">
+<span class="tag tag-pin">📎 关注</span><span>arXiv</span><span>· 2026-12-21</span><a class="link-btn" href="https://arxiv.org/abs/2612.34550" target="_blank" rel="noopener noreferrer">原文 ↗</a>  </div>
+</article><article class="news-card">
+  <h3>伯克利BAIR：为太空环境加固神经网络</h3>
+<p class="summary">结合太空计算平台进展，探讨如何提升神经网络在太空辐射与极端环境下的鲁棒性与可靠性。</p><p class="value">把AI可靠性研究推向太空计算这一极端部署场景。</p>  <div class="meta">
+<span class="tag tag-pin">📎 关注</span><span>BAIR</span><span>· 2026-12-22</span><a class="link-btn" href="https://bair.berkeley.edu/blog/2026/12/22/hardening-intelligence/" target="_blank" rel="noopener noreferrer">原文 ↗</a>  </div>
+</article><article class="news-card">
+  <h3>伯克利BAIR：从推理算力中持续学习</h3>
+<p class="summary">提出从推理计算中持续学习的新思路，探索如何利用推理阶段算力让模型不断积累能力。</p><p class="value">把推理算力从消耗转为持续学习的训练信号。</p>  <div class="meta">
+<span class="tag tag-hot">🔥 头条</span><span>BAIR</span><span>· 2026-12-22</span><a class="link-btn" href="https://bair.berkeley.edu/blog/2026/12/21/population-serving/" target="_blank" rel="noopener noreferrer">原文 ↗</a>  </div>
+</article>    </div>
+  </section>
+
+</main>
+<footer class="footer">
+<div class="footer-grid">
+  <div class="brand">
+    <span class="name">AInformer<span style="color:var(--accent)">.</span></span>
+    <p>每日 AI 简报：中文 AI 生态的精选信息流，聚合行业、观点、学术与中文动态。</p>
+  </div>
+  <div>
+    <h4>Navigate</h4>
+    <ul>
+      <li><a href="https://chdendi.github.io/AInformer/index.html">← 回到首页</a></li>
+      <li><a href="https://chdendi.github.io/AInformer/index.html#archive">历史日报归档</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Sources</h4>
+    <ul>
+      <li>OpenAI / Anthropic / DeepMind</li>
+      <li>The Verge · TechCrunch</li>
+      <li>机器之心 · 量子位 · 36kr</li>
+      <li>arXiv · Hacker News</li>
+    </ul>
+  </div>
+  <div>
+    <h4>Data</h4>
+    <ul>
+      <li><a href="https://chdendi.github.io/AInformer/api/v1/manifest.json" target="_blank" rel="noopener">JSON API · Manifest</a></li>
+      <li><a href="https://github.com/chdendi/AInformer" target="_blank" rel="noopener">Source on GitHub</a></li>
+    </ul>
+  </div>
+</div>
+  <div class="footer-bottom">
+    <p>本日报基于公开信息自动搜索整理生成，资讯来源包括 OpenAI / Anthropic / DeepMind 等官方博客、The Verge、TechCrunch、36kr、机器之心、量子位、ArXiv、Hacker News 等公开平台。内容可能存在时效性偏差或不完整，请以原始来源为准。</p>
+    <p>Generated at 2026-12-22 15:08 · Powered by DeepSeek + public sources · <a href="https://chdendi.github.io/AInformer/index.html">AInformer</a> · <a href="https://chdendi.github.io/AInformer/api/v1/manifest.json">JSON API</a></p>
+  </div>
+</footer>
+</body>
+</html>
