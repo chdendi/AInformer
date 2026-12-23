@@ -88,6 +88,7 @@
       <nav class="nav-links">
         <a href="#headlines">头条</a>
         {% if report.trending %}<a href="#trending">GitHub</a>{% endif %}
+        {% if report.sections.tips %}<a href="#tips">技巧</a>{% endif %}
         <a href="#industry">行业</a>
         <a href="#opinion">观点</a>
         <a href="#chinese">中文</a>
@@ -162,6 +163,26 @@
   {% endif %}
 
   <div class="section-divider"></div>
+
+  {% if sec.tips %}
+  <section class="section" id="tips">
+    <div class="section-head"><h2>AI 实战技巧</h2><span class="count">{{ sec.tips|length }} 条</span></div>
+    <div class="cards">
+      {% for tip in sec.tips %}
+      <article class="news-card tip-card">
+        <h3>{{ tip.title|e }}</h3>
+        <p class="summary">{{ tip.summary|e }}</p>
+        <ol>{% for step in tip.steps %}<li>{{ step|e }}</li>{% endfor %}</ol>
+        <p class="tip-example"><strong>示例</strong> {{ tip.example|e }}</p>
+        <div class="meta">
+          {% if loop.first %}<span class="tag tag-star">今日精选</span>{% endif %}
+          <a class="link-btn" href="{{ tip.url|e }}" target="_blank" rel="noopener noreferrer">{{ tip.source_name|e }} ↗</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
 
   <section class="section" id="industry">
     <div class="section-head"><h2>AI 行业新闻与产品动态</h2><span class="count">{{ sec.industry|length }} 条</span></div>

@@ -12,6 +12,7 @@ from openai import AsyncOpenAI
 from ..config import LLMConfig
 from ..llm.client import chat_json
 from ..search.web_search import unified_search
+from .tips import select_tips
 from .definitions import ANALYST_NAMES, COMMUNITY_VOICE_SOURCES, LEADER_PROFILES, AgentSpec
 
 log = logging.getLogger(__name__)
@@ -502,6 +503,10 @@ async def run_agent(
     excluded_titles = excluded_by_cat.get(spec.key, []) + excluded_by_cat.get("_headlines", [])
     diagnostics = _base_diagnostics(spec.key)
     diagnostics["excluded_titles_count"] = len(excluded_titles)
+
+    if spec.key == "tips":
+        items = await select_tips(rss_pool, excluded_titles, client, cfg, diagnostics)
+        return {"key": spec.key, "name": spec.name, "items": items, "diagnostics": diagnostics}
 
     search_items = [] if rss_only else await unified_search(spec.queries, section=spec.key, max_results=6, days=2)
     log.info("[agent:%s] search=%d", spec.key, len(search_items))

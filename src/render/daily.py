@@ -12,6 +12,7 @@ from .engine import render
 WEEKDAY_ZH = ["一", "二", "三", "四", "五", "六", "日"]
 
 CATEGORY_LABELS = {
+    "tips": "AI 实战技巧",
     "industry": "行业新闻",
     "opinion": "观点声音",
     "chinese": "中文 / 学术",

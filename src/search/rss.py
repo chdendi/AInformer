@@ -17,6 +17,8 @@ log = logging.getLogger(__name__)
 
 
 RSS_FEEDS: dict[str, dict[str, Any]] = {
+    "langchain_blog": {"url": "https://www.langchain.com/blog/rss.xml", "category": "tips"},
+    "github_ai": {"url": "https://github.blog/ai-and-ml/feed/", "category": "tips"},
     # 厂商官方
     "openai": {"url": "https://openai.com/news/rss.xml", "category": "industry"},
     "anthropic": {"url": "https://www.anthropic.com/news", "category": "industry", "parse": official.anthropic},
@@ -200,10 +202,12 @@ async def collect_rss(
             if not title or not link.startswith(("http://", "https://")):
                 continue
             summary = (e.get("summary") or e.get("description") or "").strip()
+            if meta["category"] == "tips" and e.get("content"):
+                summary = e["content"][0].get("value") or summary
             out.append({
                 "title": title,
                 "url": link,
-                "snippet": summary[:600],
+                "snippet": summary[:6000] if meta["category"] == "tips" else summary[:600],
                 "source": meta.get("source", name),
                 "published_at": dt.isoformat() if dt else "",
                 "category_hint": meta["category"],

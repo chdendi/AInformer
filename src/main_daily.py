@@ -29,6 +29,7 @@ log = logging.getLogger("ainformer.daily")
 # should keep the item. `industry` is the broadest catch-all and is most
 # likely to absorb stories that genuinely belong elsewhere, so it goes last.
 SECTION_PRIORITY = {
+    "tips": 0,
     "opinion": 1,    # view/quote-driven, most exclusive
     "academic": 2,   # paper + benchmark driven
     "chinese": 3,    # regional bucket
@@ -355,6 +356,7 @@ async def main_async(target_date: date, dedupe_days: int, dry: bool) -> None:
         "lede": synth.get("lede", ""),
         "headlines": synth.get("headlines", []),
 
+        "featured_tip": next(iter(sections.get("tips", [])), None),
         "sections": sections,
         "section_meta": section_meta,
         "trending": trending,
