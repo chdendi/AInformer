@@ -7,7 +7,7 @@ from typing import Any
 
 from .config import DAILY_DATA_DIR
 
-SECTION_KEYS = ("industry", "opinion", "chinese", "academic")
+SECTION_KEYS = ("industry", "opinion", "chinese", "academic", "tips")
 
 
 def _load_daily_reports(limit: int) -> list[dict[str, Any]]:
@@ -36,6 +36,8 @@ def build_health(reports: list[dict[str, Any]]) -> dict[str, Any]:
         empty_reasons: Counter[str] = Counter()
 
         for report in reports:
+            if key == "tips" and key not in (report.get("sections") or {}):
+                continue
             date = report.get("date", "")
             items = (report.get("sections") or {}).get(key) or []
             meta = (report.get("section_meta") or {}).get(key) or {}
@@ -51,7 +53,7 @@ def build_health(reports: list[dict[str, Any]]) -> dict[str, Any]:
             ):
                 fallback_dates.append(date)
 
-        total_days = len(reports)
+        total_days = len(counts)
         empty_days = len(empty_dates)
         by_section[key] = {
             "days": total_days,

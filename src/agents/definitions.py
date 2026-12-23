@@ -212,4 +212,8 @@ def build_agent_specs(month_token: str) -> list[AgentSpec]:
         ),
     )
 
-    return [industry, opinion, chinese, academic]
+    tips = AgentSpec(
+        key="tips", name="AI 实战技巧", focus="可复现的 AI 工作流",
+        queries=[], rss_categories=["tips"], extra_instructions="",
+    )
+    return [industry, opinion, chinese, academic, tips]
