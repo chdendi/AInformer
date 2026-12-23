@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>模型迭代提速与成本下探，国产算力同步跟进 · AInformer · 每日 AI 简报</title>
-<meta name="description" content="Anthropic 今日发布 Claude Opus 5.6 与 Sonnet 5.6，Opus 5.6 支持百万 token 上下文且定价大幅下调，Ethan Mollick 称其让「睡梦中造机器」成为现实；OpenAI 则双线出击，推出面向安全专业人士的 GPT-6.2 Cyber 并启动 Voyager 计划开放">
+<title>智能体接管研发，AI 深入金融与芯片设计 · AInformer · 每日 AI 简报</title>
+<meta name="description" content="OpenAI 今日将 GPT-6.3 Astra 接入 ChatGPT 金融服务版，强化金融推理与公司筛选工具，同时更新安全案例框架以规范训练启动与暂停。Anthropic 披露其 AI 智能体已承担约半数 AI 研究工作，Cognition 则把编程智能体 Devin 带上 iPhone 和 iPad，让开发者随时委">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -359,6 +359,10 @@ pre.code code{background:transparent;padding:0;border:none}
   gap:14px;
   transition:border-color .2s ease,box-shadow .25s ease,transform .2s ease;
 }
+.tip-card{overflow-wrap:anywhere}
+.tip-card ol{padding-left:1.35em;font-size:14px;line-height:1.75;list-style:decimal}
+.tip-card li+li{margin-top:5px}
+.tip-example{white-space:pre-wrap;background:var(--surface-mid);padding:12px;font-size:14px;line-height:1.65;border-radius:8px}
 .news-card::before{content:none}
 .news-card:hover{
   border-color:var(--border);
@@ -817,11 +821,11 @@ pre.code code{background:transparent;padding:0;border:none}
 </header>
 
 <section class="hero">
-  <div class="date">2026-12-22</div>
+  <div class="date">2026-12-23</div>
   <h1>AInformer</h1>
   <p class="theme">每天早上自动汇总过去 24 小时最值得关注的 AI 资讯：行业动态、观点声音、中文生态、学术与评测。</p>
   <div class="meta">
-    <span>已发布 228 期</span>
+    <span>已发布 229 期</span>
 <span>月度 7 篇</span>  </div>
 </section>
 
@@ -836,9 +840,14 @@ pre.code code{background:transparent;padding:0;border:none}
   <section class="section" id="archive">
     <div class="archive-head">
       <h2 style="font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--secondary);">日报归档 · Archive</h2>
-      <span class="view-all" style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--tertiary);font-family:var(--font-mono);">228 ISSUES</span>
+      <span class="view-all" style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--tertiary);font-family:var(--font-mono);">229 ISSUES</span>
     </div>
     <div class="archive-grid">
+      <a class="archive-card" href="daily/20261223.html">
+        <div class="date">2026-12-23 · 周三</div>
+        <h3>智能体接管研发，AI 深入金融与芯片设计</h3>
+        <div class="stats"><span>20 ITEMS</span><span>4 HEADLINES</span></div>
+      </a>
       <a class="archive-card" href="daily/20261222.html">
         <div class="date">2026-12-22 · 周二</div>
         <h3>模型迭代提速与成本下探，国产算力同步跟进</h3>
@@ -984,11 +993,6 @@ pre.code code{background:transparent;padding:0;border:none}
         <h3>搜索常驻化与智能体工具链深化</h3>
         <div class="stats"><span>15 ITEMS</span><span>2 HEADLINES</span></div>
       </a>
-      <a class="archive-card" href="daily/20261122.html">
-        <div class="date">2026-11-22 · 周日</div>
-        <h3>效率优先与安全焦虑并行</h3>
-        <div class="stats"><span>13 ITEMS</span><span>4 HEADLINES</span></div>
-      </a>
     </div>
   </section>
 
@@ -1075,7 +1079,7 @@ pre.code code{background:transparent;padding:0;border:none}
 </div>
 <script>
 (function() {
-  var slug = '20261222';
+  var slug = '20261223';
   if (!slug) return;
   var url = 'daily/' + slug + '.html';
   var container = document.getElementById('daily-content');
@@ -1110,7 +1114,7 @@ pre.code code{background:transparent;padding:0;border:none}
 </script>
   <div class="footer-bottom">
     <p>本日报基于公开信息自动搜索整理生成，资讯来源包括 OpenAI / Anthropic / DeepMind 等官方博客、The Verge、TechCrunch、36kr、机器之心、量子位、ArXiv、Hacker News 等公开平台。内容可能存在时效性偏差或不完整，请以原始来源为准。</p>
-    <p>Generated at 2026-12-22 15:08 · Powered by DeepSeek + public sources · <a href="https://chdendi.github.io/AInformer/index.html">AInformer</a> · <a href="https://chdendi.github.io/AInformer/api/v1/manifest.json">JSON API</a></p>
+    <p>Generated at 2026-12-23 13:47 · Powered by DeepSeek + public sources · <a href="https://chdendi.github.io/AInformer/index.html">AInformer</a> · <a href="https://chdendi.github.io/AInformer/api/v1/manifest.json">JSON API</a></p>
   </div>
 </footer>
 </body>
