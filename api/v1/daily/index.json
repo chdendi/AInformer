@@ -1,15 +1,23 @@
 {
-  "updated_at": "2026-12-23T13:47:07.429242+08:00",
-  "total_days": 229,
+  "updated_at": "2026-12-24T14:52:14.155281+08:00",
+  "total_days": 230,
   "latest": {
-    "date": "2026-12-23",
-    "theme": "智能体接管研发，AI 深入金融与芯片设计",
-    "generated_at": "2026-12-23T13:47:07.248316+08:00",
+    "date": "2026-12-24",
+    "theme": "AI安全警报拉响，能力与治理同步加速",
+    "generated_at": "2026-12-24T14:52:13.955931+08:00",
     "total_items": 20,
-    "data_url": "https://chdendi.github.io/AInformer/data/daily/20261223.json",
-    "html_url": "https://chdendi.github.io/AInformer/daily/20261223.html"
+    "data_url": "https://chdendi.github.io/AInformer/data/daily/20261224.json",
+    "html_url": "https://chdendi.github.io/AInformer/daily/20261224.html"
   },
   "dates": [
+    {
+      "date": "2026-12-24",
+      "theme": "AI安全警报拉响，能力与治理同步加速",
+      "generated_at": "2026-12-24T14:52:13.955931+08:00",
+      "total_items": 20,
+      "data_url": "https://chdendi.github.io/AInformer/data/daily/20261224.json",
+      "html_url": "https://chdendi.github.io/AInformer/daily/20261224.html"
+    },
     {
       "date": "2026-12-23",
       "theme": "智能体接管研发，AI 深入金融与芯片设计",
