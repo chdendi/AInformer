@@ -1,15 +1,23 @@
 {
-  "updated_at": "2026-12-25T15:09:09.219321+08:00",
-  "total_days": 231,
+  "updated_at": "2026-12-26T14:52:31.402034+08:00",
+  "total_days": 232,
   "latest": {
-    "date": "2026-12-25",
-    "theme": "智能体协作与安全边界并行推进",
-    "generated_at": "2026-12-25T15:09:08.999651+08:00",
-    "total_items": 17,
-    "data_url": "https://chdendi.github.io/AInformer/data/daily/20261225.json",
-    "html_url": "https://chdendi.github.io/AInformer/daily/20261225.html"
+    "date": "2026-12-26",
+    "theme": "隐私红线、智能体可靠性落差与国产模型提速",
+    "generated_at": "2026-12-26T14:52:31.199429+08:00",
+    "total_items": 16,
+    "data_url": "https://chdendi.github.io/AInformer/data/daily/20261226.json",
+    "html_url": "https://chdendi.github.io/AInformer/daily/20261226.html"
   },
   "dates": [
+    {
+      "date": "2026-12-26",
+      "theme": "隐私红线、智能体可靠性落差与国产模型提速",
+      "generated_at": "2026-12-26T14:52:31.199429+08:00",
+      "total_items": 16,
+      "data_url": "https://chdendi.github.io/AInformer/data/daily/20261226.json",
+      "html_url": "https://chdendi.github.io/AInformer/daily/20261226.html"
+    },
     {
       "date": "2026-12-25",
       "theme": "智能体协作与安全边界并行推进",
