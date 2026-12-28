@@ -1,18 +1,17 @@
 from __future__ import annotations
 
-import asyncio
 import logging
-from calendar import monthrange
 from datetime import date, datetime
 from typing import Any
 
 from openai import AsyncOpenAI
 
 from ..config import LLMConfig, tz
-from ..llm.client import chat_json, reset_usage
+from ..llm.client import chat_json, make_client, reset_usage
 from ..render.daily import WEEKDAY_ZH
 from ..render.summary_pages import write_monthly
-from .aggregator import flatten_items, load_daily_in_range, top_sources
+from ..links import is_web_url
+from .aggregator import balanced_sample, validate_summary, flatten_items, load_daily_in_range, top_sources
 
 log = logging.getLogger(__name__)
 
@@ -24,7 +23,7 @@ SYSTEM = (
 )
 
 
-def _format_items_for_prompt(items: list[dict[str, Any]], limit_per_cat: int = 30) -> str:
+def _format_items_for_prompt(items: list[dict[str, Any]], limit_per_cat: int = 30, *, urls: set[str] | None = None) -> str:
     by_cat: dict[str, list[dict[str, Any]]] = {}
     for it in items:
         cat = it.get("category", "other")
@@ -32,12 +31,18 @@ def _format_items_for_prompt(items: list[dict[str, Any]], limit_per_cat: int = 3
 
     blocks = []
     for cat, lst in by_cat.items():
-        lst_sorted = sorted(
-            lst,
-            key=lambda x: (0 if x.get("importance") == "hot" else (1 if x.get("importance") == "star" else 2), x.get("report_date", "")),
-        )[:limit_per_cat]
+        lst_sorted = []
+        for level in ("hot", "star", "pin"):
+            days = {}
+            for item in lst:
+                rank = item.get("importance")
+                if (rank if rank in ("hot", "star") else "pin") == level:
+                    days.setdefault(item.get("report_date", ""), []).append(item)
+            lst_sorted.extend(balanced_sample(days, limit_per_cat - len(lst_sorted)))
         lines = [f"### {cat} ({len(lst)} 条，节选 {len(lst_sorted)})"]
         for it in lst_sorted:
+            if urls is not None and is_web_url(it.get("url")):
+                urls.add(it["url"])
             lines.append(
                 f"- [{it.get('report_date','')}] [{it.get('importance','pin')}] "
                 f"{it.get('title','')} | {it.get('source_name','')} | {it.get('url','')}"
@@ -53,13 +58,14 @@ async def synthesize_monthly(
     month: int,
     items: list[dict[str, Any]],
 ) -> dict[str, Any]:
+    urls: set[str] = set()
     user = f"""
 月份：{year}-{month:02d}
 本月共有 {len(items)} 条日报资讯。
 
 数据明细：
 
-{_format_items_for_prompt(items)}
+{_format_items_for_prompt(items, urls=urls)}
 
 请输出如下 JSON：
 {{
@@ -87,7 +93,8 @@ async def synthesize_monthly(
 - milestones 输出 8-12 条本月最有标志意义的事件，按时间顺序。
 - 引用 URL 必须来自素材，不要编造。
 """.strip()
-    return await chat_json(client, cfg, SYSTEM, user, temperature=0.4, max_tokens=4000)
+    result = await chat_json(client, cfg, SYSTEM, user, temperature=0.4, max_tokens=4000)
+    return validate_summary(result, urls)
 
 
 async def build_monthly(year: int, month: int, cfg: LLMConfig) -> dict[str, Any]:
@@ -96,11 +103,10 @@ async def build_monthly(year: int, month: int, cfg: LLMConfig) -> dict[str, Any]
     items = flatten_items(daily)
     log.info("Monthly %s-%02d: %d daily reports, %d items", year, month, len(daily), len(items))
 
-    client = AsyncOpenAI(api_key=cfg.api_key, base_url=cfg.base_url)
-    if items:
+    if not items:
+        raise ValueError("No daily items, refusing to overwrite monthly report")
+    async with make_client(cfg) as client:
         synth = await synthesize_monthly(client, cfg, year, month, items)
-    else:
-        synth = {"tagline": "本月无可用日报数据", "overview": "暂无内容。", "themes": [], "milestones": []}
 
     daily_links = []
     for d in daily:
@@ -111,7 +117,7 @@ async def build_monthly(year: int, month: int, cfg: LLMConfig) -> dict[str, Any]
             wd = ""
         sections = d.get("sections") or {}
         total = sum(len(v) for v in sections.values())
-        hot = sum(1 for v in sections.values() for it in v if it.get("importance") == "hot")
+        hot = len(d.get("headlines") or [])
         daily_links.append({
             "date": date_str,
             "weekday_zh": wd,

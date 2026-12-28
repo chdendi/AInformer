@@ -20,8 +20,10 @@ def main() -> None:
         format="%(asctime)s %(levelname)s %(name)s: %(message)s",
     )
     p = argparse.ArgumentParser()
-    p.add_argument("--year", type=int, default=0)
+    p.add_argument("--year", type=int)
     args = p.parse_args()
+    if args.year is not None and not 1 <= args.year <= 9999:
+        p.error("--year must be between 1 and 9999")
 
     today = datetime.now(tz()).date()
     year = args.year if args.year else today.year - 1
