@@ -1,8 +1,9 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import unittest
-from contextlib import ExitStack
+from contextlib import ExitStack, nullcontext
 from datetime import date
 from pathlib import Path
 from types import SimpleNamespace
@@ -112,20 +113,30 @@ class UsageIsolationTests(_LlmTestCase):
         )
 
     async def test_repeated_monthly_and_yearly_batches_have_independent_usage(self):
-        reports = [{"date": "2026-10-01", "sections": {"industry": [{"title": "Example"}]}}]
+        stories = [{"title": f"Event {i}", "url": f"https://example.org/{i}", "summary": "Detail"}
+                   for i in range(10)]
+        reports = [{"date": "2026-12-02", "sections": {"industry": stories}}]
+        result = {
+            "overview": "Overview",
+            "themes": [{"title": "Theme", "summary": "Summary",
+                        "references": [{"label": "Source", "url": stories[0]["url"]}]}],
+            "milestones": stories,
+        }
+        december = {**result, "label": "2026-12", "day_count": 1, "total_items": 10,
+                    "daily_links": [{"date": "2026-12-02", "total": 10}]}
         for module, build, args in (
-            (monthly, monthly.build_monthly, (2026, 10)),
+            (monthly, monthly.build_monthly, (2026, 12)),
             (yearly, yearly.build_yearly, (2026,)),
         ):
             with self.subTest(report=module.__name__), ExitStack() as stack:
                 client, create = _client_with(
-                    _completion('{"overview": "First report"}', completion_tokens=20),
-                    _completion('{"overview": "Second report"}', completion_tokens=30),
+                    _completion(json.dumps(result), completion_tokens=20),
+                    _completion(json.dumps(result), completion_tokens=30),
                 )
-                stack.enter_context(patch.object(module, "AsyncOpenAI", return_value=client))
+                stack.enter_context(patch.object(module, "make_client", return_value=nullcontext(client)))
                 stack.enter_context(patch.object(module, "load_daily_in_range", return_value=reports))
                 if module is yearly:
-                    stack.enter_context(patch.object(module, "load_monthly_in_year", return_value=[]))
+                    stack.enter_context(patch.object(module, "load_monthly_in_year", return_value=[december]))
 
                 for tokens in (20, 30):
                     await build(*args, self.cfg)

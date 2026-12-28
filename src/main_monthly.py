@@ -4,7 +4,7 @@ import argparse
 import asyncio
 import logging
 import os
-from datetime import date
+from datetime import date, datetime
 
 from .build_api import build_api
 from .config import LLMConfig, ensure_dirs, tz
@@ -26,11 +26,16 @@ def main() -> None:
         format="%(asctime)s %(levelname)s %(name)s: %(message)s",
     )
     p = argparse.ArgumentParser()
-    p.add_argument("--year", type=int, default=0)
-    p.add_argument("--month", type=int, default=0)
+    p.add_argument("--year", type=int)
+    p.add_argument("--month", type=int)
     args = p.parse_args()
+    if args.year is not None and not 1 <= args.year <= 9999:
+        p.error("--year must be between 1 and 9999")
+    if (args.year is None) != (args.month is None):
+        p.error("--year and --month must be supplied together")
+    if args.month is not None and not 1 <= args.month <= 12:
+        p.error("--month must be between 1 and 12")
 
-    from datetime import datetime
     today = datetime.now(tz()).date()
     if args.year and args.month:
         year, month = args.year, args.month
