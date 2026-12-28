@@ -1,15 +1,23 @@
 {
-  "updated_at": "2026-12-27T14:41:57.450863+08:00",
-  "total_days": 233,
+  "updated_at": "2026-12-28T15:32:18.932774+08:00",
+  "total_days": 234,
   "latest": {
-    "date": "2026-12-27",
-    "theme": "小模型降价竞速，推理透明度成新焦点",
-    "generated_at": "2026-12-27T14:41:57.308681+08:00",
-    "total_items": 9,
-    "data_url": "https://chdendi.github.io/AInformer/data/daily/20261227.json",
-    "html_url": "https://chdendi.github.io/AInformer/daily/20261227.html"
+    "date": "2026-12-28",
+    "theme": "安全护栏与后门攻防同日上演，具身智能成新战场",
+    "generated_at": "2026-12-28T15:32:18.773566+08:00",
+    "total_items": 12,
+    "data_url": "https://chdendi.github.io/AInformer/data/daily/20261228.json",
+    "html_url": "https://chdendi.github.io/AInformer/daily/20261228.html"
   },
   "dates": [
+    {
+      "date": "2026-12-28",
+      "theme": "安全护栏与后门攻防同日上演，具身智能成新战场",
+      "generated_at": "2026-12-28T15:32:18.773566+08:00",
+      "total_items": 12,
+      "data_url": "https://chdendi.github.io/AInformer/data/daily/20261228.json",
+      "html_url": "https://chdendi.github.io/AInformer/daily/20261228.html"
+    },
     {
       "date": "2026-12-27",
       "theme": "小模型降价竞速，推理透明度成新焦点",
