@@ -1,15 +1,23 @@
 {
-  "updated_at": "2026-12-28T15:32:18.932774+08:00",
-  "total_days": 234,
+  "updated_at": "2026-12-29T15:52:53.372968+08:00",
+  "total_days": 235,
   "latest": {
-    "date": "2026-12-28",
-    "theme": "安全护栏与后门攻防同日上演，具身智能成新战场",
-    "generated_at": "2026-12-28T15:32:18.773566+08:00",
-    "total_items": 12,
-    "data_url": "https://chdendi.github.io/AInformer/data/daily/20261228.json",
-    "html_url": "https://chdendi.github.io/AInformer/daily/20261228.html"
+    "date": "2026-12-29",
+    "theme": "智能体权限收紧与降本竞赛并行",
+    "generated_at": "2026-12-29T15:52:53.248072+08:00",
+    "total_items": 14,
+    "data_url": "https://chdendi.github.io/AInformer/data/daily/20261229.json",
+    "html_url": "https://chdendi.github.io/AInformer/daily/20261229.html"
   },
   "dates": [
+    {
+      "date": "2026-12-29",
+      "theme": "智能体权限收紧与降本竞赛并行",
+      "generated_at": "2026-12-29T15:52:53.248072+08:00",
+      "total_items": 14,
+      "data_url": "https://chdendi.github.io/AInformer/data/daily/20261229.json",
+      "html_url": "https://chdendi.github.io/AInformer/daily/20261229.html"
+    },
     {
       "date": "2026-12-28",
       "theme": "安全护栏与后门攻防同日上演，具身智能成新战场",

@@ -1,0 +1,490 @@
+{
+  "date": "2026-12-29",
+  "generated_at": "2026-12-29T15:52:53.248072+08:00",
+  "today_theme": "智能体权限收紧与降本竞赛并行",
+  "lede": "今日AI圈最受关注的，是平台与生态之间的张力：AWS把OpenAI Codex智能体循环托管进Bedrock，谷歌却宣布自2027年起禁止AI智能体访问广告管理平台，一放一收之间，智能体的权限边界成为焦点。与此同时，特朗普拒签芯片出口管制法案但允许其生效，为先进AI芯片的流向留下变数。社区层面，开发者对Anthropic的情绪跌至新低，Claude应用隐藏数据收集的争议进一步发酵。中文生态则传来降本信号：openJiuwen的JiuwenRouter双榜第一，路由降本最高66.5%。",
+  "headlines": [
+    {
+      "title": "AWS把OpenAI智能体循环托管进Bedrock",
+      "summary": "Amazon Bedrock推出Managed Agents for OpenAI预览版，将OpenAI Codex的智能体循环作为托管能力运行在Bedrock上，降低企业接入智能体的工程门槛。",
+      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+      "source_name": "AWS Machine Learning Blog",
+      "category": "industry"
+    },
+    {
+      "title": "谷歌2027年起禁止AI智能体访问广告管理平台",
+      "summary": "Google宣布自2027年1月起禁止AI智能体访问其广告管理平台，以遏制自动化滥用与欺诈风险，智能体在广告生态中的权限将被显著收紧。",
+      "url": "https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027/",
+      "source_name": "The Decoder",
+      "category": "industry"
+    },
+    {
+      "title": "开发者对Anthropic情绪跌至新低",
+      "summary": "AINews指出，Gergely Orosz卸载Claude Desktop，HN前四热帖有三条关于Anthropic，社区情绪明显转向，叠加Claude应用隐藏数据收集争议，信任压力上升。",
+      "url": "https://latent.space/p/ainews-declaude/",
+      "source_name": "Latent Space AINews",
+      "category": "opinion"
+    },
+    {
+      "title": "openJiuwen路由双榜第一，降本最高66.5%",
+      "summary": "openJiuwen的JiuwenRouter在模型路由双榜登顶，在质量不降的前提下成本节省率最高达66.5%，为企业级Token治理提供新选项。",
+      "url": "https://www.qbitai.com/2026/12/519915.html",
+      "source_name": "量子位",
+      "category": "chinese"
+    },
+    {
+      "title": "ReDAPT：循环深度自适应提升大推理模型",
+      "summary": "针对循环Transformer从零训练成本高的问题，论文提出循环深度自适应方法，使大推理模型可按需复用层计算，为推理效率提供新路径。",
+      "url": "https://arxiv.org/abs/2612.44397",
+      "source_name": "arXiv",
+      "category": "academic"
+    }
+  ],
+  "featured_tip": {
+    "title": "用仓库和调用轨迹自动生成可运行的 Agent 评测任务",
+    "summary": "已有 Agent 代码库和线上调用轨迹，想快速补齐评测集，而不是从零手写测试用例",
+    "steps": [
+      "让 Eval Engineering Skill 读取 Agent 仓库与调用轨迹，梳理关键路径和失败点。",
+      "通过用户访谈确认要覆盖的场景与判定标准，生成评测方案。",
+      "把方案落成可运行的 Harbor 任务，逐条跑通并核对结果。"
+    ],
+    "example": "请检查这个 Agent 仓库和最近一周的调用轨迹，列出最值得评测的 5 个场景，每个场景给出输入、期望行为和判定标准，并输出成可运行的 Harbor 任务。",
+    "url": "https://www.langchain.com/blog/towards-automating-eval-engineering",
+    "source_name": "www.langchain.com",
+    "published_at": "2026-12-29T11:12:48+08:00",
+    "category": "tips",
+    "importance": "pin",
+    "selection_mode": "strict"
+  },
+  "sections": {
+    "industry": [
+      {
+        "title": "亚马逊Bedrock推出OpenAI托管智能体预览",
+        "summary": "AWS发布Amazon Bedrock Managed Agents for OpenAI预览版，将OpenAI Codex智能体循环作为托管能力运行在Bedrock上。",
+        "value_note": "云厂商托管OpenAI智能体，企业部署门槛降低。",
+        "source_name": "AWS Machine Learning Blog",
+        "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+        "published_at": "2026-12-29",
+        "importance": "hot",
+        "category": "industry",
+        "selection_mode": "strict"
+      },
+      {
+        "title": "谷歌将禁止AI智能体访问广告管理平台",
+        "summary": "Google宣布自2027年1月起禁止AI智能体访问其广告管理平台，以遏制自动化滥用与欺诈风险。",
+        "value_note": "平台治理转向限制智能体，广告生态规则生变。",
+        "source_name": "The Decoder",
+        "url": "https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027/",
+        "published_at": "2026-12-28",
+        "importance": "star",
+        "category": "industry",
+        "selection_mode": "strict"
+      },
+      {
+        "title": "特朗普拒签芯片出口管制法案但允许其生效",
+        "summary": "特朗普表示不会签署限制中国获取先进AI芯片的出口管制现代化法案，但将允许其自动成为法律。",
+        "value_note": "美国芯片出口管制立法落地，AI算力地缘格局再变。",
+        "source_name": "The Verge",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
+        "published_at": "2026-12-28",
+        "importance": "star",
+        "category": "industry",
+        "selection_mode": "strict"
+      },
+      {
+        "title": "Anthropic因Claude应用隐藏数据收集遭批评",
+        "summary": "Anthropic被指在Claude应用中存在未充分披露的数据收集行为，引发用户与隐私倡导者批评。",
+        "value_note": "头部模型厂商数据透明度问题再受审视。",
+        "source_name": "The Decoder",
+        "url": "https://the-decoder.com/anthropic-faces-criticism-over-hidden-data-collection-in-claude-apps/",
+        "published_at": "2026-12-28",
+        "importance": "pin",
+        "category": "industry",
+        "selection_mode": "strict"
+      }
+    ],
+    "opinion": [
+      {
+        "tier": "community",
+        "title": "AINews：开发者对 Anthropic 情绪跌至新低",
+        "summary": "Gergely Orosz 卸载 Claude Desktop，HN 前四热帖有三条关于 Anthropic，社区情绪明显转向。",
+        "value_note": "观察头部 AI 公司开发者关系与口碑拐点。",
+        "source_name": "Latent Space AINews",
+        "url": "https://latent.space/p/ainews-declaude/",
+        "published_at": "2026-12-29",
+        "importance": "hot",
+        "quote_en": "Gergely Orosz uninstalls Claude Desktop. Three of the top four stories on Hacker News were about Anthropic.",
+        "quote_zh": "Gergely Orosz 卸载 Claude Desktop，HN 前四热帖中有三条关于 Anthropic。",
+        "person": "Latent Space AINews",
+        "category": "opinion",
+        "selection_mode": "strict"
+      },
+      {
+        "tier": "community",
+        "title": "Latent Space：2026 年 AI 娱乐与互动世界崛起",
+        "summary": "AI 歌曲走红、AI 微短剧登顶收视榜，视频模型开始生成可实时探索的世界。",
+        "value_note": "AI 内容消费从工具走向娱乐与互动体验。",
+        "source_name": "Latent Space",
+        "url": "https://latent.space/p/ai-media-2026/",
+        "published_at": "2026-12-28",
+        "importance": "star",
+        "quote_en": "In 2026, AI songs went viral and AI microdramas topped viewing charts, while video models generated worlds you can explore in real time.",
+        "quote_zh": "2026 年 AI 歌曲病毒式传播、AI 微短剧登顶收视榜，视频模型生成可实时探索的世界。",
+        "person": "Latent Space",
+        "category": "opinion",
+        "selection_mode": "strict"
+      }
+    ],
+    "chinese": [
+      {
+        "title": "openJiuwen JiuwenRouter双榜第一，路由降本最高66.5%",
+        "summary": "openJiuwen 的 JiuwenRouter 在模型路由双榜登顶，质量不降前提下成本节省率最高达 66.5%。",
+        "value_note": "模型路由实现质量不降、成本最高降 66.5%，为企业级多模型调度提供可落地路径。",
+        "source_name": "量子位",
+        "url": "https://www.qbitai.com/2026/12/519915.html",
+        "published_at": "2026-12-28",
+        "importance": "hot",
+        "category": "chinese",
+        "selection_mode": "strict"
+      },
+      {
+        "title": "MiniMax公开Bunny架构：单窗口并行20项任务",
+        "summary": "MiniMax 披露 AI 管家 Bunny 底层架构，通过可持续数月的主对话同时推进最多 20 项独立任务。",
+        "value_note": "长周期主对话+20路并行任务，展示 Agent 管家从单轮问答走向长期任务编排。",
+        "source_name": "量子位",
+        "url": "https://www.qbitai.com/2026/12/519897.html",
+        "published_at": "2026-12-28",
+        "importance": "star",
+        "category": "chinese",
+        "selection_mode": "strict"
+      },
+      {
+        "title": "腾讯云发布Token治理指南：20%任务吃掉80%预算",
+        "summary": "腾讯云《企业级Token治理实践指南》拆解企业 AI 消耗来源，指出 20% 任务占用 80% Token 预算。",
+        "value_note": "按任务算账的 Token 治理框架，直击企业 AI 成本失控痛点。",
+        "source_name": "量子位",
+        "url": "https://www.qbitai.com/2026/12/519889.html",
+        "published_at": "2026-12-28",
+        "importance": "star",
+        "category": "chinese",
+        "selection_mode": "strict"
+      },
+      {
+        "title": "印度AI独角兽Sarvam推理平台8款模型中6款来自中国",
+        "summary": "印度 AI 独角兽 Sarvam 上线推理平台，8 款模型中 6 款来自中国大模型厂商。",
+        "value_note": "国产模型借海外平台出海，成为新兴市场 AI 基础设施的“安装商”供应方。",
+        "source_name": "凤凰网",
+        "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBaSW1tNkJxelFiNDVxUnZyYWFjT1BLMWxRX2ZTOE1sVzJXMFlrN3hPSlNzMUllWU5LMXp6MVhYZmN2MnFLM0JGRFgtNHl5NlMtZnc?oc=5",
+        "published_at": "2026-12-28",
+        "importance": "pin",
+        "category": "chinese",
+        "selection_mode": "strict"
+      }
+    ],
+    "academic": [
+      {
+        "title": "ReDAPT：循环深度自适应提升大推理模型",
+        "summary": "针对循环Transformer从零训练成本高的问题，提出循环深度自适应方法，使大推理模型可按需复用层计算。",
+        "value_note": "以自适应循环深度替代从零训练，降低推理模型算力开销。",
+        "source_name": "arXiv",
+        "url": "https://arxiv.org/abs/2612.44397",
+        "published_at": "2026-12-28",
+        "importance": "star",
+        "category": "academic",
+        "selection_mode": "strict"
+      },
+      {
+        "title": "TouchOrPose：审计视觉到触觉模型是否真感知力",
+        "summary": "提出审计框架，检验视觉到触觉模型究竟感知按压力度，还是仅依赖手部姿态线索。",
+        "value_note": "揭示视觉到触觉模型可能只学手姿而非力，暴露评测盲区。",
+        "source_name": "arXiv",
+        "url": "https://arxiv.org/abs/2612.44071",
+        "published_at": "2026-12-28",
+        "importance": "pin",
+        "category": "academic",
+        "selection_mode": "strict"
+      }
+    ],
+    "tips": [
+      {
+        "title": "用仓库和调用轨迹自动生成可运行的 Agent 评测任务",
+        "summary": "已有 Agent 代码库和线上调用轨迹，想快速补齐评测集，而不是从零手写测试用例",
+        "steps": [
+          "让 Eval Engineering Skill 读取 Agent 仓库与调用轨迹，梳理关键路径和失败点。",
+          "通过用户访谈确认要覆盖的场景与判定标准，生成评测方案。",
+          "把方案落成可运行的 Harbor 任务，逐条跑通并核对结果。"
+        ],
+        "example": "请检查这个 Agent 仓库和最近一周的调用轨迹，列出最值得评测的 5 个场景，每个场景给出输入、期望行为和判定标准，并输出成可运行的 Harbor 任务。",
+        "url": "https://www.langchain.com/blog/towards-automating-eval-engineering",
+        "source_name": "www.langchain.com",
+        "published_at": "2026-12-29T11:12:48+08:00",
+        "category": "tips",
+        "importance": "pin",
+        "selection_mode": "strict"
+      },
+      {
+        "title": "给 Bedrock 模型建一份按区域清单，提前准备下线切换",
+        "summary": "团队在 Amazon Bedrock 上调用基础模型，担心模型进入 Legacy 或 End-of-Life 后服务中断",
+        "steps": [
+          "按模型和区域整理当前使用的模型清单，标出生命周期状态。",
+          "把模型 ID 抽成配置项，避免硬编码在业务代码里。",
+          "准备常驻评测脚本和预选好的备用模型，下线前跑一遍对照。"
+        ],
+        "example": "列出我们在各区域使用的 Bedrock 模型及其 Active/Legacy/EOL 状态，把模型 ID 改为配置读取，并给出一个备用模型候选和切换前的评测清单。",
+        "url": "https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/",
+        "source_name": "aws.amazon.com",
+        "published_at": "2026-12-29T00:30:45+08:00",
+        "category": "tips",
+        "importance": "pin",
+        "selection_mode": "strict"
+      }
+    ]
+  },
+  "section_meta": {
+    "industry": {
+      "section": "industry",
+      "search_count": 4,
+      "rss_count": 74,
+      "materials_count": 78,
+      "prompt_materials_count": 51,
+      "top_sources": [
+        "the_decoder",
+        "the_decoder",
+        "aws_ml",
+        "aws_ml",
+        "github_release",
+        "techcrunch_ai",
+        "techcrunch_ai",
+        "the_decoder"
+      ],
+      "excluded_titles_count": 63,
+      "strict_raw_count": 5,
+      "strict_kept_count": 5,
+      "strict_fabricated_url_drops": 0,
+      "strict_tier_drops": 0,
+      "relaxed_attempted": false,
+      "relaxed_raw_count": 0,
+      "relaxed_kept_count": 0,
+      "relaxed_fabricated_url_drops": 0,
+      "relaxed_tier_drops": 0,
+      "fallback_count": 0,
+      "selection_mode": "strict",
+      "empty_reason": "",
+      "search_sources": [
+        "google_news"
+      ],
+      "agent_count": 5,
+      "after_historical_dedupe_count": 5,
+      "historical_dedupe_drops": 0,
+      "after_within_dedupe_count": 5,
+      "within_dedupe_drops": 0,
+      "cross_section_dedupe_drops": 0,
+      "after_cross_section_dedupe_count": 5,
+      "cap_drops": 1,
+      "final_count": 4
+    },
+    "opinion": {
+      "section": "opinion",
+      "search_count": 0,
+      "rss_count": 2,
+      "materials_count": 2,
+      "prompt_materials_count": 2,
+      "top_sources": [
+        "latent_space",
+        "latent_space"
+      ],
+      "excluded_titles_count": 58,
+      "strict_raw_count": 2,
+      "strict_kept_count": 2,
+      "strict_fabricated_url_drops": 0,
+      "strict_tier_drops": 0,
+      "relaxed_attempted": false,
+      "relaxed_raw_count": 0,
+      "relaxed_kept_count": 0,
+      "relaxed_fabricated_url_drops": 0,
+      "relaxed_tier_drops": 0,
+      "fallback_count": 0,
+      "selection_mode": "strict",
+      "empty_reason": "",
+      "search_sources": [],
+      "agent_count": 2,
+      "after_historical_dedupe_count": 2,
+      "historical_dedupe_drops": 0,
+      "after_within_dedupe_count": 2,
+      "within_dedupe_drops": 0,
+      "cross_section_dedupe_drops": 0,
+      "after_cross_section_dedupe_count": 2,
+      "cap_drops": 0,
+      "final_count": 2
+    },
+    "chinese": {
+      "section": "chinese",
+      "search_count": 6,
+      "rss_count": 13,
+      "materials_count": 19,
+      "prompt_materials_count": 19,
+      "top_sources": [
+        "qbitai",
+        "qbitai",
+        "qbitai",
+        "qbitai",
+        "qbitai",
+        "qbitai",
+        "google_news",
+        "sspai"
+      ],
+      "excluded_titles_count": 63,
+      "strict_raw_count": 5,
+      "strict_kept_count": 5,
+      "strict_fabricated_url_drops": 0,
+      "strict_tier_drops": 0,
+      "relaxed_attempted": false,
+      "relaxed_raw_count": 0,
+      "relaxed_kept_count": 0,
+      "relaxed_fabricated_url_drops": 0,
+      "relaxed_tier_drops": 0,
+      "fallback_count": 0,
+      "selection_mode": "strict",
+      "empty_reason": "",
+      "search_sources": [
+        "google_news"
+      ],
+      "agent_count": 5,
+      "after_historical_dedupe_count": 5,
+      "historical_dedupe_drops": 0,
+      "after_within_dedupe_count": 5,
+      "within_dedupe_drops": 0,
+      "cross_section_dedupe_drops": 0,
+      "after_cross_section_dedupe_count": 5,
+      "cap_drops": 1,
+      "final_count": 4
+    },
+    "academic": {
+      "section": "academic",
+      "search_count": 0,
+      "rss_count": 2,
+      "materials_count": 2,
+      "prompt_materials_count": 2,
+      "top_sources": [
+        "hf_papers",
+        "hf_papers"
+      ],
+      "excluded_titles_count": 55,
+      "strict_raw_count": 2,
+      "strict_kept_count": 2,
+      "strict_fabricated_url_drops": 0,
+      "strict_tier_drops": 0,
+      "relaxed_attempted": false,
+      "relaxed_raw_count": 0,
+      "relaxed_kept_count": 0,
+      "relaxed_fabricated_url_drops": 0,
+      "relaxed_tier_drops": 0,
+      "fallback_count": 0,
+      "selection_mode": "strict",
+      "empty_reason": "",
+      "search_sources": [],
+      "agent_count": 2,
+      "after_historical_dedupe_count": 2,
+      "historical_dedupe_drops": 0,
+      "after_within_dedupe_count": 2,
+      "within_dedupe_drops": 0,
+      "cross_section_dedupe_drops": 0,
+      "after_cross_section_dedupe_count": 2,
+      "cap_drops": 0,
+      "final_count": 2
+    },
+    "tips": {
+      "section": "tips",
+      "search_count": 0,
+      "rss_count": 10,
+      "materials_count": 10,
+      "prompt_materials_count": 10,
+      "top_sources": [
+        "langchain_blog",
+        "langchain_blog",
+        "github_ai",
+        "github_release",
+        "aws_ml",
+        "aws_ml",
+        "aws_ml",
+        "sspai"
+      ],
+      "excluded_titles_count": 46,
+      "strict_raw_count": 0,
+      "strict_kept_count": 2,
+      "strict_fabricated_url_drops": 0,
+      "strict_tier_drops": 0,
+      "relaxed_attempted": false,
+      "relaxed_raw_count": 0,
+      "relaxed_kept_count": 0,
+      "relaxed_fabricated_url_drops": 0,
+      "relaxed_tier_drops": 0,
+      "fallback_count": 0,
+      "selection_mode": "strict",
+      "empty_reason": "",
+      "agent_count": 2,
+      "after_historical_dedupe_count": 2,
+      "historical_dedupe_drops": 0,
+      "after_within_dedupe_count": 2,
+      "within_dedupe_drops": 0,
+      "cross_section_dedupe_drops": 0,
+      "after_cross_section_dedupe_count": 2,
+      "cap_drops": 0,
+      "final_count": 2
+    }
+  },
+  "trending": [
+    {
+      "owner": "Panniantong",
+      "repo": "Agent-Reach",
+      "full_name": "Panniantong/Agent-Reach",
+      "url": "https://github.com/Panniantong/Agent-Reach",
+      "description": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
+      "language": "Python",
+      "stars_total": "129,238",
+      "stars_today": 2232,
+      "ai_topic": "Agent 工具 / 数据获取",
+      "summary_zh": "为 AI agent 提供访问整个互联网的“眼睛”：用一个 CLI 读取和搜索 Twitter、Reddit、YouTube、GitHub、Bilibili、小红书，且不收取 API 费用。",
+      "value_note": "它把多个平台的抓取能力统一成一个 CLI，显著降低 agent 获取外部信息的成本，适合作为 agent 的数据源层。"
+    },
+    {
+      "owner": "opendatalab",
+      "repo": "MinerU",
+      "full_name": "opendatalab/MinerU",
+      "url": "https://github.com/opendatalab/MinerU",
+      "description": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.",
+      "language": "Python",
+      "stars_total": "88,695",
+      "stars_today": 1071,
+      "ai_topic": "RAG / 文档解析",
+      "summary_zh": "将 PDF、Office 等复杂文档转换为 LLM 可直接使用的 markdown 或 JSON，服务于 agentic workflow 中的文档理解与检索。",
+      "value_note": "文档解析是 RAG 和 agent 流程中最容易出问题的环节，MinerU 提供高质量结构化输出，值得作为数据预处理组件。"
+    },
+    {
+      "owner": "Thysrael",
+      "repo": "Horizon",
+      "full_name": "Thysrael/Horizon",
+      "url": "https://github.com/Thysrael/Horizon",
+      "description": "📡 Your personal AI news radar. Less noise, more signal. | 用 AI 构建你专属的新闻雷达",
+      "language": "Python",
+      "stars_total": "23,051",
+      "stars_today": 1853,
+      "ai_topic": "Agent 应用 / 信息聚合",
+      "summary_zh": "用 AI 构建个人新闻雷达，自动筛选和聚合信息，减少噪音、提升信号密度，帮助用户追踪关注领域的最新动态。",
+      "value_note": "它展示了 agent 在信息筛选场景中的实用价值，适合作为个人知识管理和 AI 新闻追踪的参考实现。"
+    },
+    {
+      "owner": "yushui2022",
+      "repo": "Moltskin-Browser",
+      "full_name": "yushui2022/Moltskin-Browser",
+      "url": "https://github.com/yushui2022/Moltskin-Browser",
+      "description": "Open-source anti-detect fingerprint browser built on patched Chromium — isolated profiles, proxies & local runtime for AI agents (Claude, GPT/Codex, Antigravity & MCP).",
+      "language": "Python",
+      "stars_total": "1,901",
+      "stars_today": 532,
+      "ai_topic": "Agent 基础设施 / 浏览器环境",
+      "summary_zh": "基于修补版 Chromium 的开源反检测指纹浏览器，提供隔离配置、代理和本地运行时，面向 Claude、GPT/Codex、Antigravity 及 MCP 等 AI agent。",
+      "value_note": "它为需要浏览器环境的 agent 提供隔离且可控的运行底座，解决多账号与指纹一致性问题，属于 agent 周边基础设施。"
+    }
+  ]
+}
