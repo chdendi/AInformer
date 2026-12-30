@@ -1,15 +1,23 @@
 {
-  "updated_at": "2026-12-29T15:52:53.372968+08:00",
-  "total_days": 235,
+  "updated_at": "2026-12-30T15:26:07.252735+08:00",
+  "total_days": 236,
   "latest": {
-    "date": "2026-12-29",
-    "theme": "智能体权限收紧与降本竞赛并行",
-    "generated_at": "2026-12-29T15:52:53.248072+08:00",
-    "total_items": 14,
-    "data_url": "https://chdendi.github.io/AInformer/data/daily/20261229.json",
-    "html_url": "https://chdendi.github.io/AInformer/daily/20261229.html"
+    "date": "2026-12-30",
+    "theme": "开源模型与端侧能力加速落地，安全与评测隐忧浮现",
+    "generated_at": "2026-12-30T15:26:07.056071+08:00",
+    "total_items": 16,
+    "data_url": "https://chdendi.github.io/AInformer/data/daily/20261230.json",
+    "html_url": "https://chdendi.github.io/AInformer/daily/20261230.html"
   },
   "dates": [
+    {
+      "date": "2026-12-30",
+      "theme": "开源模型与端侧能力加速落地，安全与评测隐忧浮现",
+      "generated_at": "2026-12-30T15:26:07.056071+08:00",
+      "total_items": 16,
+      "data_url": "https://chdendi.github.io/AInformer/data/daily/20261230.json",
+      "html_url": "https://chdendi.github.io/AInformer/daily/20261230.html"
+    },
     {
       "date": "2026-12-29",
       "theme": "智能体权限收紧与降本竞赛并行",
