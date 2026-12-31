@@ -1,15 +1,23 @@
 {
-  "updated_at": "2026-12-30T15:26:07.252735+08:00",
-  "total_days": 236,
+  "updated_at": "2026-12-31T15:29:32.401501+08:00",
+  "total_days": 237,
   "latest": {
-    "date": "2026-12-30",
-    "theme": "开源模型与端侧能力加速落地，安全与评测隐忧浮现",
-    "generated_at": "2026-12-30T15:26:07.056071+08:00",
-    "total_items": 16,
-    "data_url": "https://chdendi.github.io/AInformer/data/daily/20261230.json",
-    "html_url": "https://chdendi.github.io/AInformer/daily/20261230.html"
+    "date": "2026-12-31",
+    "theme": "世界模型与代码图谱齐发，隐私争议未歇",
+    "generated_at": "2026-12-31T15:29:32.205632+08:00",
+    "total_items": 20,
+    "data_url": "https://chdendi.github.io/AInformer/data/daily/20261231.json",
+    "html_url": "https://chdendi.github.io/AInformer/daily/20261231.html"
   },
   "dates": [
+    {
+      "date": "2026-12-31",
+      "theme": "世界模型与代码图谱齐发，隐私争议未歇",
+      "generated_at": "2026-12-31T15:29:32.205632+08:00",
+      "total_items": 20,
+      "data_url": "https://chdendi.github.io/AInformer/data/daily/20261231.json",
+      "html_url": "https://chdendi.github.io/AInformer/daily/20261231.html"
+    },
     {
       "date": "2026-12-30",
       "theme": "开源模型与端侧能力加速落地，安全与评测隐忧浮现",

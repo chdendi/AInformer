@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Daily · 2026-12-31 | AInformer</title>
+<meta name="description" content="世界模型与代码图谱齐发，隐私争议未歇 · 共 20 条精选">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff;
+  --surface:#faf8fe;
+  --surface-low:#f4f3f8;
+  --surface-mid:#eeedf3;
+  --surface-high:#e9e7ed;
+  --border:#c7c6ca;
+  --border-soft:#e3e2e7;
+
+  --primary:#030304;
+  --on-surface:#1a1b1f;
+  --secondary:#5d5e60;
+  --tertiary:#77767b;
+  --muted:#9a999d;
+
+  --accent:#ba1a1a;
+  --accent-soft:#fff0ef;
+  --positive:#2e7d32;
+  --positive-soft:#e8f5e9;
+  --highlight:#a05a00;
+  --highlight-soft:#fff5e1;
+  --info:#1f4a82;
+  --info-soft:#eaf0f9;
+
+  --container:1200px;
+  --gutter:24px;
+
+  --font-sans:'Inter','Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);
+  color:var(--on-surface);
+  font-family:var(--font-sans);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  font-feature-settings:"ss01","cv11";
+}
+::selection{background:#1a1b1f;color:#fff}
+img{max-width:100%;display:block}
+
+h1,h2,h3,h4,h5{font-family:var(--font-sans);color:var(--primary);font-weight:600;letter-spacing:-0.01em}
+p{margin:0}
+
+a{color:var(--primary);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s ease,color .2s ease,opacity .2s ease}
+a:hover{opacity:.7}
+
+code{
+  background:var(--surface-mid);
+  padding:1px 6px;
+  border-radius:3px;
+  font-family:var(--font-mono);
+  font-size:.86em;
+  color:var(--primary);
+  border:1px solid var(--border-soft);
+}
+pre.code{
+  background:var(--surface-mid);
+  border:1px solid var(--border-soft);
+  border-radius:6px;
+  padding:14px 16px;
+  overflow:auto;
+  margin:10px 0;
+  font-size:.84rem;
+  line-height:1.65;
+  font-family:var(--font-mono);
+}
+pre.code code{background:transparent;padding:0;border:none}
+
+.material-symbols-outlined{
+  font-family:'Material Symbols Outlined';
+  font-weight:400;
+  font-style:normal;
+  font-size:24px;
+  line-height:1;
+  letter-spacing:normal;
+  text-transform:none;
+  display:inline-block;
+  white-space:nowrap;
+  word-wrap:normal;
+  direction:ltr;
+  vertical-align:middle;
+  font-feature-settings:'liga';
+  -webkit-font-feature-settings:'liga';
+  -webkit-font-smoothing:antialiased;
+}
+
+.container{max-width:var(--container);margin:0 auto;padding:0 24px}
+@media(min-width:1024px){.container{padding:0 64px}}
+
+/* ===== Top app bar (sticky nav) ===== */
+.sticky-nav{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(255,255,255,0.85);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);
+  backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--border-soft);
+}
+.nav-inner{
+  max-width:var(--container);
+  margin:0 auto;
+  padding:0 24px;
+  height:64px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+}
+@media(min-width:1024px){.nav-inner{padding:0 64px}}
+.nav-left{display:flex;align-items:center;gap:32px;min-width:0}
+.nav-right{display:flex;align-items:center;gap:16px}
+.nav-inner .home{
+  font-size:20px;
+  font-weight:800;
+  color:var(--primary);
+  letter-spacing:-0.02em;
+  border:none;
+  white-space:nowrap;
+}
+.nav-inner .home:hover{opacity:1;color:var(--primary)}
+.nav-inner .home .dot{color:var(--accent)}
+.nav-links{display:none;gap:24px;align-items:center}
+@media(min-width:768px){.nav-links{display:flex}}
+.nav-inner a:not(.home):not(.cta){
+  font-size:13px;
+  font-weight:500;
+  letter-spacing:.02em;
+  color:var(--secondary);
+  border:none;
+  padding:6px 0;
+  white-space:nowrap;
+}
+.nav-inner a:not(.home):not(.cta):hover{color:var(--primary);opacity:1}
+.nav-inner .cta{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:8px 14px;
+  background:var(--primary);
+  color:#fff;
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.02em;
+  border-radius:6px;
+  border:none;
+  transition:transform .15s ease,opacity .2s ease;
+}
+.nav-inner .cta:hover{opacity:.9;color:#fff}
+.nav-inner .cta:active{transform:scale(.96)}
+
+/* ===== Hero ===== */
+.hero{
+  padding:96px 24px 80px;
+  text-align:center;
+  background:var(--bg);
+}
+@media(min-width:1024px){.hero{padding:120px 64px 96px}}
+.hero .date{
+  display:inline-block;
+  font-size:13px;
+  font-weight:600;
+  font-family:var(--font-mono);
+  letter-spacing:.06em;
+  color:#fff;
+  background:var(--primary);
+  padding:6px 12px;
+  border-radius:4px;
+  margin-bottom:24px;
+}
+.hero h1{
+  font-size:clamp(40px,7vw,72px);
+  line-height:1.05;
+  letter-spacing:-0.035em;
+  font-weight:700;
+  color:var(--primary);
+  margin-bottom:18px;
+}
+.hero .theme{
+  max-width:640px;
+  margin:0 auto;
+  font-size:18px;
+  line-height:1.6;
+  color:var(--secondary);
+  font-weight:400;
+}
+.hero .meta{
+  margin-top:28px;
+  display:inline-flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+  font-size:12px;
+  font-weight:500;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--tertiary);
+}
+.hero .meta span{
+  padding:5px 10px;
+  border:1px solid var(--border);
+  border-radius:3px;
+  background:transparent;
+}
+
+/* ===== Lede ===== */
+.lede{
+  max-width:780px;
+  margin:0 auto 96px;
+  padding:0;
+  background:transparent;
+  border:none;
+  border-radius:0;
+}
+.lede::before{
+  content:"今日速读 · Editorial";
+  display:flex;
+  align-items:center;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--accent);
+  border:1px solid var(--accent);
+  padding:4px 10px;
+  border-radius:3px;
+  width:fit-content;
+  margin-bottom:28px;
+}
+.lede{
+  font-size:19px;
+  line-height:1.75;
+  color:var(--primary);
+  font-weight:400;
+}
+.lede::first-letter{
+  font-size:64px;
+  font-weight:700;
+  float:left;
+  line-height:.9;
+  margin:6px 12px 0 0;
+  color:var(--primary);
+  letter-spacing:-0.03em;
+}
+
+/* ===== Section ===== */
+.section{margin:0 0 96px}
+.section-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:40px;
+  padding-bottom:0;
+  border-bottom:none;
+}
+.section-head h2{
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--secondary);
+}
+.section-head .count{
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--tertiary);
+  font-family:var(--font-mono);
+}
+.subhead{
+  margin:32px 0 16px;
+  font-size:18px;
+  font-weight:600;
+  color:var(--secondary);
+  letter-spacing:.02em;
+  display:flex;align-items:baseline;gap:12px;
+}
+.subhead:first-child{margin-top:8px}
+.subhead .subcount{
+  font-size:11px;font-weight:600;letter-spacing:.12em;
+  color:var(--tertiary);font-family:var(--font-mono);
+}
+.quote-card.analyst::before{content:"✎"}
+.section-divider{
+  height:1px;
+  background:var(--border-soft);
+  margin:0 0 96px;
+}
+
+/* ===== Headlines ===== */
+.headlines{display:grid;gap:32px}
+@media(min-width:768px){.headlines{grid-template-columns:1fr 1fr;gap:40px}}
+.headline-card{
+  position:relative;
+  padding:4px 0 4px 24px;
+  border-left:3px solid var(--primary);
+  background:transparent;
+  border-radius:0;
+  transition:border-color .2s ease;
+}
+.headline-card:nth-child(1){border-left-color:var(--accent)}
+.headline-card:hover{border-left-color:var(--accent)}
+.headline-card::before{content:none}
+.headline-card h3{
+  font-size:24px;
+  line-height:1.25;
+  letter-spacing:-0.015em;
+  font-weight:600;
+  color:var(--primary);
+  margin-bottom:14px;
+}
+.headline-card p{
+  font-size:15px;
+  line-height:1.65;
+  color:var(--secondary);
+  margin-bottom:18px;
+}
+.headline-card .meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+  font-size:12px;
+  color:var(--tertiary);
+}
+
+/* ===== News cards ===== */
+.cards{display:grid;gap:24px}
+@media(min-width:768px){.cards{grid-template-columns:1fr 1fr}}
+@media(min-width:1280px){.cards.three-col{grid-template-columns:repeat(3,1fr)}}
+.news-card{
+  position:relative;
+  background:var(--bg);
+  border:1px solid var(--border-soft);
+  border-radius:6px;
+  padding:28px 28px 24px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  transition:border-color .2s ease,box-shadow .25s ease,transform .2s ease;
+}
+.tip-card{overflow-wrap:anywhere}
+.tip-card ol{padding-left:1.35em;font-size:14px;line-height:1.75;list-style:decimal}
+.tip-card li+li{margin-top:5px}
+.tip-example{white-space:pre-wrap;background:var(--surface-mid);padding:12px;font-size:14px;line-height:1.65;border-radius:8px}
+.news-card::before{content:none}
+.news-card:hover{
+  border-color:var(--border);
+  box-shadow:0 12px 32px rgba(15,15,20,0.05);
+  transform:translateY(-2px);
+}
+.news-card h3{
+  font-size:18px;
+  line-height:1.35;
+  font-weight:600;
+  letter-spacing:-0.005em;
+  color:var(--primary);
+}
+.news-card .summary{
+  font-size:14.5px;
+  line-height:1.65;
+  color:var(--secondary);
+  flex-grow:1;
+}
+.news-card .value{
+  font-size:13px;
+  line-height:1.6;
+  color:var(--primary);
+  background:var(--positive-soft);
+  border-left:none;
+  border-radius:4px;
+  padding:10px 12px;
+  position:relative;
+}
+.news-card .value::before{
+  content:"VALUE";
+  display:block;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.2em;
+  color:var(--positive);
+  margin-bottom:4px;
+}
+.news-card .meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+  font-size:12px;
+  color:var(--tertiary);
+  margin-top:auto;
+  padding-top:8px;
+  border-top:1px dashed var(--border-soft);
+}
+
+/* ===== Quote (opinion) ===== */
+.quote-card{
+  position:relative;
+  background:var(--surface-low);
+  border:none;
+  border-left:none;
+  border-radius:8px;
+  padding:48px 40px 36px;
+  transition:background .2s ease;
+}
+.quote-card::before{
+  content:"format_quote";
+  font-family:'Material Symbols Outlined';
+  position:absolute;
+  top:24px;
+  left:32px;
+  font-size:36px;
+  color:var(--primary);
+  opacity:.85;
+  line-height:1;
+  pointer-events:none;
+}
+.quote-card:hover{background:var(--surface-mid)}
+.quote-card .quote-en{
+  font-style:italic;
+  color:var(--tertiary);
+  line-height:1.6;
+  font-size:14px;
+  margin:64px 0 12px;
+}
+.quote-card .quote-zh{
+  font-family:var(--font-sans);
+  color:var(--primary);
+  line-height:1.4;
+  margin:0 0 18px;
+  font-size:24px;
+  font-weight:600;
+  letter-spacing:-0.015em;
+}
+.quote-card .quote-en + .quote-zh{margin-top:0}
+.quote-card:not(:has(.quote-en)) .quote-zh{margin-top:64px}
+.quote-title{
+  font-size:13px;
+  color:var(--tertiary);
+  margin-bottom:12px;
+  letter-spacing:.02em;
+}
+.quote-card .person{
+  font-family:var(--font-sans);
+  color:var(--primary);
+  font-size:14px;
+  font-weight:700;
+  text-align:left;
+  margin-top:20px;
+  letter-spacing:.02em;
+}
+.quote-card .meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+  font-size:12px;
+  color:var(--tertiary);
+  margin-top:18px;
+  padding-top:14px;
+  border-top:1px solid var(--border-soft);
+}
+
+/* ===== Tags ===== */
+.tag{
+  display:inline-flex;
+  align-items:center;
+  padding:3px 8px;
+  border-radius:3px;
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  border:1px solid transparent;
+  background:transparent;
+}
+.tag-hot{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.tag-star{color:var(--highlight);border-color:var(--highlight);background:var(--highlight-soft)}
+.tag-pin{color:var(--positive);border-color:var(--positive);background:var(--positive-soft)}
+.tag-industry{color:var(--info);border-color:var(--info);background:var(--info-soft)}
+.tag-opinion{color:var(--primary);border-color:var(--primary);background:var(--surface-mid)}
+.tag-chinese{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.tag-academic{color:var(--positive);border-color:var(--positive);background:var(--positive-soft)}
+.tag-benchmark{color:var(--highlight);border-color:var(--highlight);background:var(--highlight-soft)}
+.tag-headline{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+
+/* ===== Link button ===== */
+.link-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:5px 10px;
+  background:transparent;
+  border:1px solid var(--border);
+  border-radius:3px;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.04em;
+  color:var(--primary);
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.link-btn:hover{
+  background:var(--primary);
+  border-color:var(--primary);
+  color:#fff;
+  opacity:1;
+}
+
+/* ===== Empty state ===== */
+.empty{
+  padding:32px;
+  text-align:center;
+  color:var(--tertiary);
+  background:var(--surface-low);
+  border:1px dashed var(--border);
+  border-radius:6px;
+  font-size:14px;
+}
+
+/* ===== Footer ===== */
+.footer{
+  margin-top:96px;
+  background:var(--surface-low);
+  color:var(--secondary);
+  border-top:1px solid var(--border-soft);
+}
+.footer .footer-grid{
+  max-width:var(--container);
+  margin:0 auto;
+  padding:80px 24px 32px;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:48px;
+}
+@media(min-width:768px){
+  .footer .footer-grid{grid-template-columns:2fr 1fr 1fr 1fr;padding:96px 24px 32px}
+}
+@media(min-width:1024px){.footer .footer-grid{padding:96px 64px 32px}}
+.footer .brand{display:flex;flex-direction:column;gap:12px}
+.footer .brand .name{font-size:20px;font-weight:800;color:var(--primary);letter-spacing:-0.02em}
+.footer .brand p{font-size:14px;line-height:1.6;color:var(--secondary);max-width:320px}
+.footer h4{
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--primary);
+  margin-bottom:18px;
+}
+.footer ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.footer ul a,.footer p a{
+  color:var(--secondary);
+  font-size:13px;
+  border:none;
+  transition:color .2s ease;
+}
+.footer ul a:hover,.footer p a:hover{color:var(--primary);opacity:1}
+.footer .footer-bottom{
+  border-top:1px solid var(--border-soft);
+  max-width:var(--container);
+  margin:0 auto;
+  padding:24px;
+  font-size:12px;
+  color:var(--tertiary);
+  text-align:center;
+  line-height:1.7;
+}
+@media(min-width:1024px){.footer .footer-bottom{padding:24px 64px}}
+.footer .footer-bottom p{margin-bottom:6px}
+
+/* ===== Responsive ===== */
+@media(max-width:639px){
+  body{font-size:15px}
+  .hero{padding:64px 20px 56px}
+  .container{padding:0 20px}
+  .lede{margin-bottom:64px;font-size:17px}
+  .lede::first-letter{font-size:52px}
+  .section{margin-bottom:64px}
+  .quote-card{padding:40px 24px 28px}
+  .quote-card::before{top:20px;left:20px;font-size:30px}
+  .quote-card .quote-zh{font-size:20px}
+  .news-card{padding:24px 22px 22px}
+  .headline-card{padding-left:18px}
+  .headline-card h3{font-size:20px}
+}
+
+/* ===== Print ===== */
+@media print{
+  body{background:#fff;color:#000}
+  .sticky-nav,.footer{display:none}
+  .news-card,.headline-card,.quote-card,.lede{
+    break-inside:avoid;
+    background:#fff;
+    border:1px solid #ccc;
+    color:#000;
+    box-shadow:none;
+  }
+  .hero{background:#fff;color:#000;border-bottom:2px solid #000}
+  .hero h1,.hero .date,.hero .theme{color:#000}
+  .hero .date{background:#000;color:#fff}
+  a{color:#000;text-decoration:underline;border-bottom:none}
+}
+
+/* GitHub Trending cards */
+.trending-card{
+  background:var(--bg);
+  border:1px solid var(--border-soft);
+  border-radius:6px;
+  padding:24px 26px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  transition:border-color .2s ease,box-shadow .25s ease,transform .2s ease;
+}
+.trending-card:hover{
+  border-color:var(--border);
+  box-shadow:0 12px 32px rgba(15,15,20,0.05);
+  transform:translateY(-2px);
+}
+.trending-card .repo-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.trending-card .repo-name{
+  font-family:var(--font-mono);
+  font-size:15px;
+  font-weight:600;
+  color:var(--primary);
+  border:none;
+  letter-spacing:0;
+}
+.trending-card .repo-name:hover{color:var(--accent);opacity:1}
+.trending-card .ai-topic{
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  padding:3px 8px;
+  background:var(--positive-soft);
+  border:1px solid var(--positive);
+  color:var(--positive);
+  border-radius:3px;
+  white-space:nowrap;
+}
+.trending-card .desc{
+  color:var(--secondary);
+  font-size:14px;
+  line-height:1.65;
+}
+.trending-card .value{
+  color:var(--primary);
+  font-size:13px;
+  line-height:1.6;
+  padding:10px 12px;
+  background:var(--highlight-soft);
+  border-left:none;
+  border-radius:4px;
+  position:relative;
+}
+.trending-card .value::before{
+  content:"VALUE";
+  display:block;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.2em;
+  color:var(--highlight);
+  margin-bottom:4px;
+}
+.trending-card .meta{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+  font-size:12px;
+  color:var(--tertiary);
+  padding-top:10px;
+  border-top:1px solid var(--border-soft);
+  font-family:var(--font-mono);
+}
+.trending-card .meta .lang::before{content:"●";margin-right:6px;color:var(--info)}
+.trending-card .meta .stars-today{color:var(--highlight);font-weight:700}
+</style>
+</head>
+<body>
+<header class="sticky-nav">
+  <div class="nav-inner">
+    <div class="nav-left">
+      <a class="home" href="https://chdendi.github.io/AInformer/index.html">AInformer<span class="dot">.</span></a>
+      <nav class="nav-links">
+        <a href="#headlines">头条</a>
+<a href="#trending">GitHub</a><a href="#tips">技巧</a>        <a href="#industry">行业</a>
+        <a href="#opinion">观点</a>
+        <a href="#chinese">中文</a>
+        <a href="#academic">学术</a>
+      </nav>
+    </div>
+    <div class="nav-right">
+      <a class="cta" href="https://chdendi.github.io/AInformer/index.html">← 回到首页</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="date">2026-12-31 · 周四</div>
+  <h1>每日 AI 简报</h1>
+  <p class="theme">世界模型与代码图谱齐发，隐私争议未歇</p>
+  <div class="meta">
+    <span>精选 20 条</span>
+    <span>头条 4 则</span>
+    <span>生成于 2026-12-31 15:29</span>
+  </div>
+</section>
+
+<main class="container">
+
+  <section class="lede">字节跳动发布可编程世界模型SeedWorld，能生成可交互的4D世界并支持程序化控制场景演化，成为今日最受关注的产品发布。阿里同日双线发力：Qwen-Image-3.5可在上百轮编辑中保持图像细节，Qwen-Audio-4语音合成登顶全球第一。谷歌则开源SpannerCG代码图谱，让编程智能体通过MCP查询而非搜索文件，官方称效率最高提升50%。与此同时，Helen Toner质疑谷歌对Gemini权重遭窃事件的沉默，Anthropic收紧Claude Opus 5.6零数据保留政策，隐私与透明度争议持续发酵。</section>
+
+  <section class="section" id="headlines">
+    <div class="section-head"><h2>今日头条</h2><span class="count">5 条</span></div>
+    <div class="headlines">
+      <article class="headline-card">
+        <h3>字节发布SeedWorld可编程世界模型</h3>
+        <p>字节跳动推出SeedWorld，可生成可交互的4D世界，并支持程序化控制场景演化。该模型将世界模型从静态生成推进到可编程、可交互的4D场景，是今日最受关注的产品发布。</p>
+        <div class="meta">
+<span class="tag tag-industry">行业新闻</span><span>the-decoder</span><a class="link-btn" href="https://the-decoder.com/bytedance-launches-seedworld-a-programmable-world-model-for-creating-interactive-4d-worlds/" target="_blank" rel="noopener noreferrer">原文 ↗</a>        </div>
+      </article>
+      <article class="headline-card">
+        <h3>阿里Qwen-Audio-4语音合成登顶全球第一</h3>
+        <p>阿里发布新一代语音模型Qwen-Audio-4系列，语音合成能力登顶全球第一，覆盖多场景语音生成与理解。同日阿里还发布Qwen-Image-3.5，可在上百轮编辑中保持图像细节。</p>
+        <div class="meta">
+<span class="tag tag-chinese">中文 / 学术</span><span>量子位</span><a class="link-btn" href="https://www.qbitai.com/2026/12/520085.html" target="_blank" rel="noopener noreferrer">原文 ↗</a>        </div>
+      </article>
+      <article class="headline-card">
+        <h3>谷歌开源SpannerCG代码图谱供编程智能体查询</h3>
+        <p>Google Cloud开源SpannerCG，编程智能体通过MCP查询代码图谱而非搜索文件，官方称可提升效率最高50%。这为编码智能体提供了新的代码理解基础设施。</p>
+        <div class="meta">
+<span class="tag tag-industry">行业新闻</span><span>MarkTechPost</span><a class="link-btn" href="https://www.marktechpost.com/2026/12/30/google-cloud-spannercg-code-graph-ai-coding-agents/" target="_blank" rel="noopener noreferrer">原文 ↗</a>        </div>
+      </article>
+      <article class="headline-card">
+        <h3>Helen Toner质疑谷歌对Gemini权重遭窃的沉默</h3>
+        <p>Helen Toner在推文中质疑谷歌对Gemini模型权重遭窃事件的沉默，认为若权重未被窃取，谷歌应明确说明。该表态将模型安全与信息披露问题再次推上社区讨论焦点。</p>
+        <div class="meta">
+<span class="tag tag-opinion">观点声音</span><span>Simon Willison</span><a class="link-btn" href="https://simonwillison.net/2026/Dec/30/helen-toner/" target="_blank" rel="noopener noreferrer">原文 ↗</a>        </div>
+      </article>
+      <article class="headline-card">
+        <h3>Omni Agents' Last Exam：全模态智能体终极考试基准</h3>
+        <p>新基准评估多模态智能体在音视频联合感知与工具执行上的独立任务完成能力，覆盖长程多步场景。它为全模态智能体提供了更贴近真实任务的评测标准。</p>
+        <div class="meta">
+<span class="tag tag-academic">学术与评测</span><span>arXiv</span><a class="link-btn" href="https://arxiv.org/abs/2612.48994" target="_blank" rel="noopener noreferrer">原文 ↗</a>        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="trending">
+    <div class="section-head"><h2>GitHub Trending · 今日热门 AI 项目</h2><span class="count">4 个</span></div>
+    <div class="cards">
+      <article class="trending-card">
+        <div class="repo-line">
+          <a class="repo-name" href="https://github.com/OpenBMB/VoxCPM" target="_blank" rel="noopener noreferrer">OpenBMB/VoxCPM</a>
+<span class="ai-topic">多模态 / TTS 语音生成</span>        </div>
+<p class="desc">VoxCPM2 是一个无需 tokenizer 的多语言语音合成模型，支持创意音色设计与高保真声音克隆，可用于多语言 TTS 场景。</p><div class="value">去掉 tokenizer 依赖简化了 TTS 流水线，音色设计与克隆能力对语音应用开发者有直接参考价值。</div>        <div class="meta">
+<span class="lang">Python</span><span class="stars-today">+495 ⭐ 今日</span><span>46,947 ⭐ 总计</span>          <a class="link-btn" href="https://github.com/OpenBMB/VoxCPM" target="_blank" rel="noopener noreferrer">仓库 ↗</a>
+        </div>
+      </article>
+      <article class="trending-card">
+        <div class="repo-line">
+          <a class="repo-name" href="https://github.com/infiniflow/ragflow" target="_blank" rel="noopener noreferrer">infiniflow/ragflow</a>
+<span class="ai-topic">RAG / 上下文基础设施</span>        </div>
+<p class="desc">RAGFlow 是一个面向 agent 的 RAG 引擎，已演进为上下文基础设施，负责检索增强生成与知识上下文管理。</p><div class="value">RAG 工程化落地的主流选择之一，适合需要为 agent 搭建可靠知识检索层的团队。</div>        <div class="meta">
+<span class="lang">Go</span><span class="stars-today">+635 ⭐ 今日</span><span>97,368 ⭐ 总计</span>          <a class="link-btn" href="https://github.com/infiniflow/ragflow" target="_blank" rel="noopener noreferrer">仓库 ↗</a>
+        </div>
+      </article>
+      <article class="trending-card">
+        <div class="repo-line">
+          <a class="repo-name" href="https://github.com/firecrawl/firecrawl" target="_blank" rel="noopener noreferrer">firecrawl/firecrawl</a>
+<span class="ai-topic">Agent 工具 / 网页数据基础设施</span>        </div>
+<p class="desc">Firecrawl 为 agent 提供网页抓取与知识基础设施，把 agent 连接到互联网以及名为 Alexandria 的资料库。</p><div class="value">解决 agent 获取实时网页数据的痛点，是构建联网 agent 时常用的抓取与清洗层。</div>        <div class="meta">
+<span class="lang">TypeScript</span><span class="stars-today">+515 ⭐ 今日</span><span>226,701 ⭐ 总计</span>          <a class="link-btn" href="https://github.com/firecrawl/firecrawl" target="_blank" rel="noopener noreferrer">仓库 ↗</a>
+        </div>
+      </article>
+      <article class="trending-card">
+        <div class="repo-line">
+          <a class="repo-name" href="https://github.com/opendatalab/MinerU" target="_blank" rel="noopener noreferrer">opendatalab/MinerU</a>
+<span class="ai-topic">文档解析 / Agent 数据预处理</span>        </div>
+<p class="desc">MinerU 将 PDF、Office 等复杂文档转换为 LLM 可直接使用的 markdown 或 JSON，服务于 agentic 工作流。</p><div class="value">高质量文档解析是 RAG 与 agent 数据管线的关键瓶颈，该项目能显著降低预处理成本。</div>        <div class="meta">
+<span class="lang">Python</span><span class="stars-today">+403 ⭐ 今日</span><span>90,040 ⭐ 总计</span>          <a class="link-btn" href="https://github.com/opendatalab/MinerU" target="_blank" rel="noopener noreferrer">仓库 ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <section class="section" id="tips">
+    <div class="section-head"><h2>AI 实战技巧</h2><span class="count">4 条</span></div>
+    <div class="cards">
+      <article class="news-card tip-card">
+        <h3>用“每个合并 PR 的成本”衡量编码 Agent 的投入产出</h3>
+        <p class="summary">团队已在使用编码 Agent，需要向管理层说明花费是否值得，并决定下一步投入方向。</p>
+        <ol><li>统计一段时间内 Agent 产生的合并 PR 数量与总花费，算出每个合并 PR 的成本。</li><li>用同样方法统计已完成任务数与花费，得到每个完成任务的成本。</li><li>围绕花费向工程负责人提出五个问题，逐项核对哪些支出带来了可合并的产出。</li></ol>
+        <p class="tip-example"><strong>示例</strong> “请根据本季度编码 Agent 的账单和 PR 记录，计算每个合并 PR 的成本和每个已完成任务的成本，并列出五个需要工程负责人回答的支出问题。”</p>
+        <div class="meta">
+<span class="tag tag-star">今日精选</span>          <a class="link-btn" href="https://www.langchain.com/blog/engineering-leaders-roi" target="_blank" rel="noopener noreferrer">www.langchain.com ↗</a>
+        </div>
+      </article>
+      <article class="news-card tip-card">
+        <h3>给多个编码 Agent 分配同一仓库时先定好隔离与验收规则</h3>
+        <p class="summary">多个编码 Agent 同时在同一仓库里改代码，需要避免改动互相覆盖、无人验收和同时推送冲突。</p>
+        <ol><li>为每个 Agent 分配独立分支或工作区，确保改动彼此隔离。</li><li>明确由谁检查每个 Agent 的产出，并规定合并前的验收标准。</li><li>约定推送顺序或合并流程，避免多个 Agent 同时推送造成冲突。</li></ol>
+        <p class="tip-example"><strong>示例</strong> “请为仓库里的三个编码 Agent 各建一个独立分支，列出每个分支的验收检查项，并说明合并顺序和由谁审核。”</p>
+        <div class="meta">
+          <a class="link-btn" href="https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/" target="_blank" rel="noopener noreferrer">blog.github.com ↗</a>
+        </div>
+      </article>
+      <article class="news-card tip-card">
+        <h3>给无人值守的编码 Agent 配一个短期可撤销的机器身份</h3>
+        <p class="summary">编码 Agent 在无人值守时运行，无法完成浏览器登录，但仍需受控地访问模型。</p>
+        <ol><li>为每个 Agent 单独申请一个短期、可撤销的机器身份，避免共用凭证。</li><li>通过 OAuth 2.0 客户端凭证授权，让该身份经网关访问模型推理目标。</li><li>为身份设置有效期和撤销方式，任务结束后及时回收。</li></ol>
+        <p class="tip-example"><strong>示例</strong> “请为这个无人值守的编码 Agent 创建一个短期机器身份，用 OAuth 2.0 客户端凭证授权访问模型网关，并说明如何撤销。”</p>
+        <div class="meta">
+          <a class="link-btn" href="https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/" target="_blank" rel="noopener noreferrer">aws.amazon.com ↗</a>
+        </div>
+      </article>
+      <article class="news-card tip-card">
+        <h3>用真实流量为推理服务选出最优部署配置</h3>
+        <p class="summary">准备上线生成式 AI 推理服务，需要在多种候选配置中选出性能与成本更合适的一种。</p>
+        <ol><li>准备候选服务配置清单，并接入自己的真实流量作为测试负载。</li><li>在集群节点上运行推荐任务，对每个候选配置做基准测试。</li><li>查看返回的排序结果和对应的 Kubernetes 清单，选择排名靠前的配置部署。</li></ol>
+        <p class="tip-example"><strong>示例</strong> “请用我们的真实流量对这三套候选推理配置做基准测试，返回排序结果和每套配置对应的 Kubernetes 部署清单。”</p>
+        <div class="meta">
+          <a class="link-btn" href="https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/" target="_blank" rel="noopener noreferrer">aws.amazon.com ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="industry">
+    <div class="section-head"><h2>AI 行业新闻与产品动态</h2><span class="count">4 条</span></div>
+    <div class="cards">
+<article class="news-card">
+  <h3>字节发布SeedWorld可编程世界模型</h3>
+<p class="summary">字节跳动推出SeedWorld，可生成可交互的4D世界，支持程序化控制场景演化。</p><p class="value">世界模型赛道再添大厂玩家，4D交互生成或成新竞争点。</p>  <div class="meta">
+<span class="tag tag-hot">🔥 头条</span><span>the-decoder</span><span>· 2026-12-30</span><a class="link-btn" href="https://the-decoder.com/bytedance-launches-seedworld-a-programmable-world-model-for-creating-interactive-4d-worlds/" target="_blank" rel="noopener noreferrer">原文 ↗</a>  </div>
+</article><article class="news-card">
+  <h3>阿里Qwen-Image-3.5支持百轮图像编辑</h3>
+<p class="summary">阿里通义发布Qwen-Image-3.5，可在上百轮编辑中保持图像细节，Arena单图编辑榜得分1481。</p><p class="value">长程图像编辑一致性突破，直接对标多轮修图工作流。</p>  <div class="meta">
+<span class="tag tag-star">⭐ 重要</span><span>the-decoder</span><span>· 2026-12-30</span><a class="link-btn" href="https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits/" target="_blank" rel="noopener noreferrer">原文 ↗</a>  </div>
+</article><article class="news-card">
+  <h3>谷歌开源SpannerCG代码图谱供编程智能体查询</h3>
+<p class="summary">Google Cloud开源SpannerCG，编程智能体通过MCP查询代码图谱而非搜索文件，官方称可提升效率最高50%。</p><p class="value">代码理解基础设施开源，或改变编程智能体检索范式。</p>  <div class="meta">
+<span class="tag tag-star">⭐ 重要</span><span>MarkTechPost</span><span>· 2026-12-31</span><a class="link-btn" href="https://www.marktechpost.com/2026/12/30/google-cloud-spannercg-code-graph-ai-coding-agents/" target="_blank" rel="noopener noreferrer">原文 ↗</a>  </div>
+</article><article class="news-card">
+  <h3>Anthropic收紧Claude Opus 5.6零数据保留政策</h3>
+<p class="summary">Anthropic对使用Claude Opus 5.6的企业客户限制零数据保留（ZDR）适用范围。</p><p class="value">企业数据合规边界收紧，影响金融医疗等敏感行业采购决策。</p>  <div class="meta">
+<span class="tag tag-pin">📎 关注</span><span>the-decoder</span><span>· 2026-12-30</span><a class="link-btn" href="https://the-decoder.com/anthropic-limits-zero-data-retention-for-businesses-using-claude-opus-5-6/" target="_blank" rel="noopener noreferrer">原文 ↗</a>  </div>
+</article>    </div>
+  </section>
+
+  <section class="section" id="opinion">
+    <div class="section-head"><h2>AI 观点与社区声音</h2><span class="count">4 条</span></div>
+      <h3 class="subhead">深度分析 <span class="subcount">2 条</span></h3>
+      <div class="cards">
+        <article class="quote-card analyst">
+<p class="quote-en">If Google's model weights were not stolen, they should make that clear.</p><p class="quote-zh">如果谷歌的模型权重并未被窃取，他们应该明确说明这一点。</p><p class="quote-title">Helen Toner：谷歌若未失窃权重应公开澄清</p>          <div class="person">— Simon Willison · 分析师</div>
+          <div class="meta">
+<span class="tag tag-hot">🔥 头条</span><span>AI 安全治理视角：模型权重失窃传闻下的透明度责任。</span><a class="link-btn" href="https://simonwillison.net/2026/Dec/30/helen-toner/" target="_blank" rel="noopener noreferrer">原文 ↗</a>          </div>
+        </article>
+        <article class="quote-card analyst">
+<p class="quote-en">Four years writing every week about AI.</p><p class="quote-zh">连续四年，每周都在写关于 AI 的内容。</p><p class="quote-title">Nathan Lambert：Interconnects 2026 年度回顾</p>          <div class="person">— Nathan Lambert · 分析师</div>
+          <div class="meta">
+<span class="tag tag-star">⭐ 重要</span><span>高产分析者的年度复盘，适合把握开源 AI 全年脉络。</span><a class="link-btn" href="https://www.interconnects.ai/p/2026-interconnects-year-in-review" target="_blank" rel="noopener noreferrer">原文 ↗</a>          </div>
+        </article>
+      </div>
+      <h3 class="subhead">社区声音 <span class="subcount">2 条</span></h3>
+      <div class="cards">
+        <article class="quote-card analyst">
+<p class="quote-zh">GNU 项目明确表态：请勿将 LLM 生成的代码安装进 GNU 软件包。</p><p class="quote-title">GNU 项目：请勿将 LLM 生成代码装入 GNU 软件包</p>          <div class="person">— Lobsters · 社区</div>
+          <div class="meta">
+<span class="tag tag-star">⭐ 重要</span><span>自由软件阵营对 AI 生成代码的正式立场，值得工程团队参考。</span><a class="link-btn" href="https://www.gnu.org/philosophy/tentative-no-llm-code.html" target="_blank" rel="noopener noreferrer">原文 ↗</a>          </div>
+        </article>
+        <article class="quote-card analyst">
+<p class="quote-zh">Anthropic 在 Claude 中隐藏追踪工具，引发社区对其隐私透明度的质疑。</p><p class="quote-title">Axios：Anthropic 在 Claude 中隐藏追踪工具引争议</p>          <div class="person">— Lobsters · 社区</div>
+          <div class="meta">
+<span class="tag tag-pin">📎 关注</span><span>AI 产品隐私透明度争议，涉及用户信任与合规风险。</span><a class="link-btn" href="https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool" target="_blank" rel="noopener noreferrer">原文 ↗</a>          </div>
+        </article>
+      </div>
+  </section>
+
+  <section class="section" id="chinese">
+    <div class="section-head"><h2>中文 AI 生态与学术动态</h2><span class="count">4 条</span></div>
+    <div class="cards">
+<article class="news-card">
+  <h3>阿里发布Qwen-Audio-4，语音合成登顶全球第一</h3>
+<p class="summary">阿里发布新一代语音模型Qwen-Audio-4系列，语音合成能力登顶全球第一，覆盖多场景语音生成与理解。</p><p class="value">国产语音模型首次在合成榜登顶，补齐多模态语音短板</p>  <div class="meta">
+<span class="tag tag-hot">🔥 头条</span><span>量子位</span><span>· 2026-12-30</span><a class="link-btn" href="https://www.qbitai.com/2026/12/520085.html" target="_blank" rel="noopener noreferrer">原文 ↗</a>  </div>
+</article><article class="news-card">
+  <h3>小米发布Xiaomi-Robotics-2通用机器人基座模型</h3>
+<p class="summary">小米推出国内首个“真实场景开箱即用”的通用机器人基座模型，面向真实世界任务泛化。</p><p class="value">国内首个真实场景开箱即用机器人基座，降低具身落地门槛</p>  <div class="meta">
+<span class="tag tag-star">⭐ 重要</span><span>量子位</span><span>· 2026-12-30</span><a class="link-btn" href="https://www.qbitai.com/2026/12/520099.html" target="_blank" rel="noopener noreferrer">原文 ↗</a>  </div>
+</article><article class="news-card">
+  <h3>高德发布具身仿真平台ABot-Sim 0，真机补拣货成功率超90%</h3>
+<p class="summary">阿里巴巴旗下高德发布具身仿真平台ABot-Sim 0，打通仿真训练全链路，真机补拣货成功率超90%。</p><p class="value">仿真到真机链路打通，补拣货成功率超90%验证可用性</p>  <div class="meta">
+<span class="tag tag-star">⭐ 重要</span><span>量子位</span><span>· 2026-12-30</span><a class="link-btn" href="https://www.qbitai.com/2026/12/520106.html" target="_blank" rel="noopener noreferrer">原文 ↗</a>  </div>
+</article><article class="news-card">
+  <h3>具身模型实现200+任务零样本泛化，效率达GPT-Ada的89倍</h3>
+<p class="summary">国产具身模型在200余项任务上实现零样本泛化，效率达到GPT-Ada的89倍，展现强泛化与高性价比。</p><p class="value">零样本泛化200+任务，效率89倍于GPT-Ada</p>  <div class="meta">
+<span class="tag tag-pin">📎 关注</span><span>量子位</span><span>· 2026-12-31</span><a class="link-btn" href="https://www.qbitai.com/2026/12/520277.html" target="_blank" rel="noopener noreferrer">原文 ↗</a>  </div>
+</article>    </div>
+  </section>
+
+  <section class="section" id="academic">
+    <div class="section-head"><h2>学术与评测</h2><span class="count">4 条</span></div>
+    <div class="cards">
+<article class="news-card">
+  <h3>Omni Agents' Last Exam：全模态智能体终极考试基准</h3>
+<p class="summary">新基准评估多模态智能体在音视频联合感知与工具执行上的独立任务完成能力，覆盖长程多步场景。</p><p class="value">首个面向全模态智能体的综合能力考试，填补音视频+工具执行评测空白。</p>  <div class="meta">
+<span class="tag tag-hot">🔥 头条</span><span>arXiv</span><span>· 2026-12-30</span><a class="link-btn" href="https://arxiv.org/abs/2612.48994" target="_blank" rel="noopener noreferrer">原文 ↗</a>  </div>
+</article><article class="news-card">
+  <h3>SkyCUA：实时计算机使用智能体，跳过推理链直接行动</h3>
+<p class="summary">针对视觉语言模型每次点击前生成推理链导致延迟的问题，提出实时计算机使用智能体框架。</p><p class="value">去掉逐步推理链，显著降低屏幕到动作的延迟，推动CUA实时化。</p>  <div class="meta">
+<span class="tag tag-star">⭐ 重要</span><span>arXiv</span><span>· 2026-12-30</span><a class="link-btn" href="https://arxiv.org/abs/2612.48821" target="_blank" rel="noopener noreferrer">原文 ↗</a>  </div>
+</article><article class="news-card">
+  <h3>SQLAct：以SQL作为网页智能体的动作空间</h3>
+<p class="summary">提出用SQL查询替代UI点击与站点专用工具，作为网页智能体的统一动作空间。</p><p class="value">用SQL统一网页动作空间，减少对站点专用工具的依赖。</p>  <div class="meta">
+<span class="tag tag-star">⭐ 重要</span><span>arXiv</span><span>· 2026-12-31</span><a class="link-btn" href="https://arxiv.org/abs/2612.47759" target="_blank" rel="noopener noreferrer">原文 ↗</a>  </div>
+</article><article class="news-card">
+  <h3>Disagreement Is Enough：无标签无前沿调用的级联路由训练</h3>
+<p class="summary">提出仅利用模型间分歧信号训练级联路由器，无需标签或前沿模型调用即可分配升级预算。</p><p class="value">省去标签与前沿调用成本，用分歧信号训练级联路由。</p>  <div class="meta">
+<span class="tag tag-pin">📎 关注</span><span>arXiv</span><span>· 2026-12-31</span><a class="link-btn" href="https://arxiv.org/abs/2612.47695" target="_blank" rel="noopener noreferrer">原文 ↗</a>  </div>
+</article>    </div>
+  </section>
+
+</main>
+<footer class="footer">
+<div class="footer-grid">
+  <div class="brand">
+    <span class="name">AInformer<span style="color:var(--accent)">.</span></span>
+    <p>每日 AI 简报：中文 AI 生态的精选信息流，聚合行业、观点、学术与中文动态。</p>
+  </div>
+  <div>
+    <h4>Navigate</h4>
+    <ul>
+      <li><a href="https://chdendi.github.io/AInformer/index.html">← 回到首页</a></li>
+      <li><a href="https://chdendi.github.io/AInformer/index.html#archive">历史日报归档</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Sources</h4>
+    <ul>
+      <li>OpenAI / Anthropic / DeepMind</li>
+      <li>The Verge · TechCrunch</li>
+      <li>机器之心 · 量子位 · 36kr</li>
+      <li>arXiv · Hacker News</li>
+    </ul>
+  </div>
+  <div>
+    <h4>Data</h4>
+    <ul>
+      <li><a href="https://chdendi.github.io/AInformer/api/v1/manifest.json" target="_blank" rel="noopener">JSON API · Manifest</a></li>
+      <li><a href="https://github.com/chdendi/AInformer" target="_blank" rel="noopener">Source on GitHub</a></li>
+    </ul>
+  </div>
+</div>
+  <div class="footer-bottom">
+    <p>本日报基于公开信息自动搜索整理生成，资讯来源包括 OpenAI / Anthropic / DeepMind 等官方博客、The Verge、TechCrunch、36kr、机器之心、量子位、ArXiv、Hacker News 等公开平台。内容可能存在时效性偏差或不完整，请以原始来源为准。</p>
+    <p>Generated at 2026-12-31 15:29 · Powered by DeepSeek + public sources · <a href="https://chdendi.github.io/AInformer/index.html">AInformer</a> · <a href="https://chdendi.github.io/AInformer/api/v1/manifest.json">JSON API</a></p>
+  </div>
+</footer>
+</body>
+</html>
