@@ -3,12 +3,12 @@
   "version": "1.0.0",
   "description": "AI 资讯日报 JSON API，提供每日/每月/每年 AI 行业简报的结构化数据。",
   "site_url": "https://chdendi.github.io/AInformer",
-  "updated_at": "2026-12-31T15:29:32.404462+08:00",
+  "updated_at": "2027-01-01T15:44:25.037186+08:00",
   "stats": {
-    "total_daily_reports": 237,
+    "total_daily_reports": 238,
     "total_monthly_reports": 7,
     "total_yearly_reports": 0,
-    "latest_daily_date": "2026-12-31",
+    "latest_daily_date": "2027-01-01",
     "latest_monthly_label": "2026-11",
     "latest_yearly_label": null
   },
