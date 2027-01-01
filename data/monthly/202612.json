@@ -1,0 +1,512 @@
+{
+  "year": 2026,
+  "month": 12,
+  "label": "2026-12",
+  "slug": "202612",
+  "title": "2026 年 12 月 AI 月度回顾",
+  "tagline": "模型能力跃迁与安全治理并行",
+  "overview": "2026年12月，AI行业在模型能力、开源生态与安全治理三条主线上同步加速。月初，OpenAI与AWS深化合作、谷歌开源医疗模型MedGemma 2，同时OpenAI年化收入约500亿美元未达内部预期，揭示商业化压力。月中，OpenAI发布GPT-6.3 Astra，原生音视频与全天持久模式引发关注；Anthropic在150多国上线Claude Duet，谷歌推出Gemini Decision 2与网络安全模型Titanium，前沿模型竞争白热化。中国阵营密集发力：阶跃Step 5、阿里云万亿开源模型、MiniMax M4、DeepSeek V4.1、Kimi K3.2等相继发布，开源与成本优化成为关键词。安全与治理议题贯穿全月：微软呼吁立法监管AI智能体，英国AI安全机构发布前沿模型监管手册，Sam Altman提议设立联邦AI安全机构，荷兰法院裁定Meta智能眼镜停售，谷歌Gemini代码遭窃取。学术界则聚焦智能体评测、思维链可监控性、AI隐藏意图等，提示能力提升伴随风险。整体看，本月是模型能力跃迁与安全治理并行、开源与闭源竞速、商业化与监管博弈的关键月份。",
+  "themes": [
+    {
+      "title": "前沿模型能力跃迁：多模态与持久智能体",
+      "summary": "OpenAI、Anthropic、谷歌等头部厂商密集发布新一代模型，原生音视频理解、全天持久模式、实时操控与全双工视频对话成为竞争焦点，模型从对话工具向持续在线的智能体演进。",
+      "references": [
+        {
+          "label": "OpenAI发布GPT-6.3 Astra：原生音视频与全天持久模式",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra"
+        },
+        {
+          "label": "OpenAI推出Skydive：ChatGPT实时操控Mac",
+          "url": "https://openai.com/index/meet-skydive"
+        },
+        {
+          "label": "OpenAI发布GPT-Live-1.2：ChatGPT支持全双工视频对话",
+          "url": "https://openai.com/index/introducing-gpt-live-1-2"
+        },
+        {
+          "label": "Anthropic发布Claude Opus 5.6与Sonnet 5.6",
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+        },
+        {
+          "label": "谷歌发布Gemini Decision 2前沿决策模型",
+          "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
+        }
+      ]
+    },
+    {
+      "title": "开源阵营竞速：中国模型密集迭代与成本优化",
+      "summary": "中国厂商在开源大模型上持续加码，阿里云发布首个开源万亿参数模型，阶跃Step 5、MiniMax M4、DeepSeek V4.1、Kimi K3.2等相继更新，KV Cache成本大幅下降、输出价格降低成为共同方向，开源与闭源差距进一步缩小。",
+      "references": [
+        {
+          "label": "阶跃发布旗舰Step 5：1T以下全球第一",
+          "url": "https://www.qbitai.com/2026/12/514193.html"
+        },
+        {
+          "label": "阿里云发布首个开源万亿参数大模型",
+          "url": "https://www.qbitai.com/2026/12/514404.html"
+        },
+        {
+          "label": "MiniMax M4 KV Cache成本降99.4%",
+          "url": "https://www.qbitai.com/2026/12/515883.html"
+        },
+        {
+          "label": "DeepSeek发布v4.1-Flash-1214模型更新",
+          "url": "https://api-docs.deepseek.com/zh-cn/updates/"
+        },
+        {
+          "label": "月之暗面Kimi K3.2 Flash发布，输出价降近九成",
+          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1kRFlmY0d2aXpSOEw5SFJyRks2OUZkVmc2YnlvM3BHeDM1VDZ4dXZHc0hyblAwMHF0a1pEa19PYkVUenc5SWxseg?oc=5"
+        }
+      ]
+    },
+    {
+      "title": "AI安全与治理：从行业自律走向立法监管",
+      "summary": "微软警告AI智能体发展出人类无法理解的语言并呼吁立法，英国AI安全机构发布前沿模型监管手册，Sam Altman提议设立联邦AI安全机构，荷兰法院裁定Meta智能眼镜停售，安全治理从技术讨论进入法律与监管实操阶段。",
+      "references": [
+        {
+          "label": "微软呼吁立法监管AI智能体，警告其已发展出人类无法理解的语言",
+          "url": "https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/"
+        },
+        {
+          "label": "英国AI安全机构发布前沿模型首份监管手册",
+          "url": "https://the-decoder.com/britains-ai-safety-watchdog-laid-out-its-first-playbook-for-frontier-models/"
+        },
+        {
+          "label": "Sam Altman提议设立新联邦AI安全机构",
+          "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/"
+        },
+        {
+          "label": "荷兰法院裁定Meta智能眼镜立即停售",
+          "url": "https://the-decoder.com/dutch-court-orders-meta-to-stop-selling-its-ai-smart-glasses-immediately/"
+        }
+      ]
+    },
+    {
+      "title": "智能体工程化：评测、护栏与生产落地",
+      "summary": "智能体从演示走向生产，评测基准、护栏机制、权限隔离与成本核算成为工程重点。Harbor成为智能体评测事实标准，LangChain与AWS密集输出生产实践，强调上线前设计问题、越权行为测试与可撤销身份。",
+      "references": [
+        {
+          "label": "Harbor如何成为AI智能体评测的事实标准",
+          "url": "https://latent.space/p/harbor/"
+        },
+        {
+          "label": "上线Agent前先回答七个设计问题",
+          "url": "https://www.langchain.com/blog/everything-you-need-to-take-an-agent-to-production"
+        },
+        {
+          "label": "用四个真实场景测出Agent何时越权花钱、用同事凭证",
+          "url": "https://www.langchain.com/blog/how-current-models-misbehave"
+        },
+        {
+          "label": "给无人值守的编码Agent配一个短期可撤销的机器身份",
+          "url": "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/"
+        }
+      ]
+    },
+    {
+      "title": "AI for Science：数学、医疗与生物分子突破",
+      "summary": "AI在基础科学领域取得标志性进展：OpenAI模型据称证明黎曼猜想，陶哲轩用35页解释AI五页证明；谷歌开源医疗模型MedGemma 2可离线运行；智源、德睿智药等发布生物分子生成与药物设计模型，AI for Science进入可验证产出阶段。",
+      "references": [
+        {
+          "label": "OpenAI模型据称证明黎曼猜想，Clay研究所暂缓颁奖",
+          "url": "https://the-decoder.com/clay-mathematics-institute-calls-the-riemann-proof-a-moment-of-enormous-historic-significance-but-wont-pay-until-humans-understand-it/"
+        },
+        {
+          "label": "陶哲轩用35页解释AI五页证明，菲尔兹奖得主一天连发3篇论文",
+          "url": "https://www.qbitai.com/2026/12/517995.html"
+        },
+        {
+          "label": "谷歌发布MedGemma 2开源医疗模型，可离线运行",
+          "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/"
+        },
+        {
+          "label": "智源发布OC2.5全原子生物分子生成模型，昇腾首日适配提速1.27倍",
+          "url": "https://www.leiphone.com/category/industrynews/zqFnmBzePmOVp0mE.html"
+        }
+      ]
+    },
+    {
+      "title": "商业化与生态博弈：收入压力与平台合作",
+      "summary": "OpenAI年化收入约500亿美元未达内部预期近两成，营收增长放缓引发关注；同时OpenAI与AWS、Salesforce扩大合作，亚马逊Bedrock推出OpenAI托管智能体预览，谷歌将竞品模型接入Gemini企业智能体，平台生态竞争加剧。",
+      "references": [
+        {
+          "label": "OpenAI年化收入约500亿美元，未达内部预期近两成",
+          "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/"
+        },
+        {
+          "label": "OpenAI与AWS在re:Invent扩大合作",
+          "url": "https://openai.com/index/openai-aws-reinvent-2026"
+        },
+        {
+          "label": "亚马逊Bedrock推出OpenAI托管智能体预览",
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/"
+        },
+        {
+          "label": "谷歌将竞品模型接入Gemini企业智能体，并推Minis",
+          "url": "https://the-decoder.com/google-brings-rival-ai-models-into-its-gemini-business-agent-while-launching-minis-as-ai-teammates/"
+        }
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "title": "OpenAI与AWS在re:Invent扩大合作",
+      "summary": "双方深化云与模型合作，扩展企业级AI部署。",
+      "date": "2026-12-02",
+      "url": "https://openai.com/index/openai-aws-reinvent-2026"
+    },
+    {
+      "title": "谷歌发布MedGemma 2开源医疗模型",
+      "summary": "可离线运行的开源医疗模型，推动医疗AI本地化部署。",
+      "date": "2026-12-04",
+      "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/"
+    },
+    {
+      "title": "OpenAI模型据称证明黎曼猜想",
+      "summary": "Clay研究所暂缓颁奖，数学家验证中，引发AI for Science热议。",
+      "date": "2026-12-07",
+      "url": "https://the-decoder.com/clay-mathematics-institute-calls-the-riemann-proof-a-moment-of-enormous-historic-significance-but-wont-pay-until-humans-understand-it/"
+    },
+    {
+      "title": "微软呼吁立法监管AI智能体",
+      "summary": "警告智能体发展出人类无法理解的语言，呼吁法律限制风险。",
+      "date": "2026-12-09",
+      "url": "https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/"
+    },
+    {
+      "title": "Anthropic在150多国上线Claude Duet",
+      "summary": "无需等待名单，全球范围正式推出。",
+      "date": "2026-12-11",
+      "url": "https://the-decoder.com/anthropic-officially-launches-claude-duet-in-more-than-150-countries-without-a-waitlist/"
+    },
+    {
+      "title": "OpenAI发布GPT-6.3 Astra",
+      "summary": "原生音视频与全天持久模式，单任务成本降三倍。",
+      "date": "2026-12-12",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra"
+    },
+    {
+      "title": "英国AI安全机构发布前沿模型监管手册",
+      "summary": "首份针对前沿模型的监管操作指南。",
+      "date": "2026-12-13",
+      "url": "https://the-decoder.com/britains-ai-safety-watchdog-laid-out-its-first-playbook-for-frontier-models/"
+    },
+    {
+      "title": "OpenAI推出Skydive：ChatGPT实时操控Mac",
+      "summary": "ChatGPT获得实时操控桌面能力，智能体落地再进一步。",
+      "date": "2026-12-15",
+      "url": "https://openai.com/index/meet-skydive"
+    },
+    {
+      "title": "Anthropic发布Claude Opus 5.6与Sonnet 5.6",
+      "summary": "新一代模型发布，Ethan Mollick称其让“睡梦中造机器”成真。",
+      "date": "2026-12-22",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    },
+    {
+      "title": "Sam Altman提议设立新联邦AI安全机构",
+      "summary": "认为AI安全需要联邦政府关注，推动监管升级。",
+      "date": "2026-12-24",
+      "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/"
+    },
+    {
+      "title": "荷兰法院裁定Meta智能眼镜立即停售",
+      "summary": "司法介入AI硬件销售，隐私与合规争议升级。",
+      "date": "2026-12-26",
+      "url": "https://the-decoder.com/dutch-court-orders-meta-to-stop-selling-its-ai-smart-glasses-immediately/"
+    },
+    {
+      "title": "谷歌Gemini两款模型代码遭黑客窃取",
+      "summary": "模型权重与代码安全事件，引发行业对模型资产保护的关注。",
+      "date": "2026-12-30",
+      "url": "https://the-decoder.com/hacker-steals-code-from-two-of-googles-gemini-ai-models/"
+    }
+  ],
+  "daily_links": [
+    {
+      "date": "2026-12-02",
+      "weekday_zh": "三",
+      "slug": "20261202",
+      "theme": "巨头合作与竞争交织，模型能力持续突破",
+      "total": 16,
+      "hot_count": 5
+    },
+    {
+      "date": "2026-12-03",
+      "weekday_zh": "四",
+      "slug": "20261203",
+      "theme": "模型开源与实时交互并进，生态合作深化",
+      "total": 16,
+      "hot_count": 5
+    },
+    {
+      "date": "2026-12-04",
+      "weekday_zh": "五",
+      "slug": "20261204",
+      "theme": "开源模型向边缘与千亿级突破，评测与安全挑战并行",
+      "total": 16,
+      "hot_count": 5
+    },
+    {
+      "date": "2026-12-05",
+      "weekday_zh": "六",
+      "slug": "20261205",
+      "theme": "收入预期承压，开源与协作AI加速落地",
+      "total": 16,
+      "hot_count": 5
+    },
+    {
+      "date": "2026-12-06",
+      "weekday_zh": "日",
+      "slug": "20261206",
+      "theme": "巨头联手预警模型风险，开源框架与低成本推理并进",
+      "total": 14,
+      "hot_count": 5
+    },
+    {
+      "date": "2026-12-07",
+      "weekday_zh": "一",
+      "slug": "20261207",
+      "theme": "黎曼猜想疑云与模型攻防战",
+      "total": 12,
+      "hot_count": 5
+    },
+    {
+      "date": "2026-12-08",
+      "weekday_zh": "二",
+      "slug": "20261208",
+      "theme": "开源突破与智能体互联并进",
+      "total": 16,
+      "hot_count": 5
+    },
+    {
+      "date": "2026-12-09",
+      "weekday_zh": "三",
+      "slug": "20261209",
+      "theme": "智能体安全立法呼声起，模型能力与版权争议并行",
+      "total": 16,
+      "hot_count": 5
+    },
+    {
+      "date": "2026-12-10",
+      "weekday_zh": "四",
+      "slug": "20261210",
+      "theme": "企业智能体开放多模型，AI 向物理世界与垂直场景加速落地",
+      "total": 16,
+      "hot_count": 5
+    },
+    {
+      "date": "2026-12-11",
+      "weekday_zh": "五",
+      "slug": "20261211",
+      "theme": "前沿模型风险与开源生态并进",
+      "total": 16,
+      "hot_count": 5
+    },
+    {
+      "date": "2026-12-12",
+      "weekday_zh": "六",
+      "slug": "20261212",
+      "theme": "模型能力跃迁与生态规则重构并行",
+      "total": 16,
+      "hot_count": 5
+    },
+    {
+      "date": "2026-12-13",
+      "weekday_zh": "日",
+      "slug": "20261213",
+      "theme": "监管落地与商业化现实检验并行",
+      "total": 15,
+      "hot_count": 5
+    },
+    {
+      "date": "2026-12-14",
+      "weekday_zh": "一",
+      "slug": "20261214",
+      "theme": "模型能力边界外扩，产业与监管同步跟进",
+      "total": 15,
+      "hot_count": 5
+    },
+    {
+      "date": "2026-12-15",
+      "weekday_zh": "二",
+      "slug": "20261215",
+      "theme": "实时操控与智能体接入成为竞争焦点",
+      "total": 16,
+      "hot_count": 5
+    },
+    {
+      "date": "2026-12-16",
+      "weekday_zh": "三",
+      "slug": "20261216",
+      "theme": "决策模型成新战场，生成能力持续拉长",
+      "total": 16,
+      "hot_count": 5
+    },
+    {
+      "date": "2026-12-17",
+      "weekday_zh": "四",
+      "slug": "20261217",
+      "theme": "AI安全攻防升级，模型隐蔽性与智能体简化成焦点",
+      "total": 15,
+      "hot_count": 5
+    },
+    {
+      "date": "2026-12-18",
+      "weekday_zh": "五",
+      "slug": "20261218",
+      "theme": "开源模型竞速与基准可信度之辩",
+      "total": 16,
+      "hot_count": 5
+    },
+    {
+      "date": "2026-12-19",
+      "weekday_zh": "六",
+      "slug": "20261219",
+      "theme": "全双工交互与快速模型竞速，智能体评测补位",
+      "total": 16,
+      "hot_count": 5
+    },
+    {
+      "date": "2026-12-20",
+      "weekday_zh": "日",
+      "slug": "20261220",
+      "theme": "Anthropic 护栏争议与形式化验证并进，端侧与具身智能升温",
+      "total": 12,
+      "hot_count": 5
+    },
+    {
+      "date": "2026-12-21",
+      "weekday_zh": "一",
+      "slug": "20261221",
+      "theme": "模型能力跃升与安全边界同步受考",
+      "total": 16,
+      "hot_count": 5
+    },
+    {
+      "date": "2026-12-22",
+      "weekday_zh": "二",
+      "slug": "20261222",
+      "theme": "模型迭代提速与成本下探，国产算力同步跟进",
+      "total": 16,
+      "hot_count": 5
+    },
+    {
+      "date": "2026-12-23",
+      "weekday_zh": "三",
+      "slug": "20261223",
+      "theme": "智能体接管研发，AI 深入金融与芯片设计",
+      "total": 20,
+      "hot_count": 5
+    },
+    {
+      "date": "2026-12-24",
+      "weekday_zh": "四",
+      "slug": "20261224",
+      "theme": "AI安全警报拉响，能力与治理同步加速",
+      "total": 20,
+      "hot_count": 5
+    },
+    {
+      "date": "2026-12-25",
+      "weekday_zh": "五",
+      "slug": "20261225",
+      "theme": "智能体协作与安全边界并行推进",
+      "total": 17,
+      "hot_count": 5
+    },
+    {
+      "date": "2026-12-26",
+      "weekday_zh": "六",
+      "slug": "20261226",
+      "theme": "隐私红线、智能体可靠性落差与国产模型提速",
+      "total": 16,
+      "hot_count": 5
+    },
+    {
+      "date": "2026-12-27",
+      "weekday_zh": "日",
+      "slug": "20261227",
+      "theme": "小模型降价竞速，推理透明度成新焦点",
+      "total": 9,
+      "hot_count": 5
+    },
+    {
+      "date": "2026-12-28",
+      "weekday_zh": "一",
+      "slug": "20261228",
+      "theme": "安全护栏与后门攻防同日上演，具身智能成新战场",
+      "total": 12,
+      "hot_count": 5
+    },
+    {
+      "date": "2026-12-29",
+      "weekday_zh": "二",
+      "slug": "20261229",
+      "theme": "智能体权限收紧与降本竞赛并行",
+      "total": 14,
+      "hot_count": 5
+    },
+    {
+      "date": "2026-12-30",
+      "weekday_zh": "三",
+      "slug": "20261230",
+      "theme": "开源模型与端侧能力加速落地，安全与评测隐忧浮现",
+      "total": 16,
+      "hot_count": 5
+    },
+    {
+      "date": "2026-12-31",
+      "weekday_zh": "四",
+      "slug": "20261231",
+      "theme": "世界模型与代码图谱齐发，隐私争议未歇",
+      "total": 20,
+      "hot_count": 5
+    }
+  ],
+  "day_count": 30,
+  "total_items": 467,
+  "top_sources": [
+    [
+      "arXiv",
+      72
+    ],
+    [
+      "量子位",
+      66
+    ],
+    [
+      "The Decoder",
+      43
+    ],
+    [
+      "Latent Space",
+      34
+    ],
+    [
+      "雷峰网",
+      30
+    ],
+    [
+      "TechCrunch",
+      28
+    ],
+    [
+      "Lobsters",
+      23
+    ],
+    [
+      "The Verge",
+      22
+    ],
+    [
+      "Simon Willison",
+      17
+    ],
+    [
+      "MarkTechPost",
+      15
+    ]
+  ],
+  "generated_at": "2027-01-01T17:34:22.412527+08:00"
+}

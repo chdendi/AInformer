@@ -1,16 +1,25 @@
 {
-  "updated_at": "2027-01-01T15:44:25.037081+08:00",
-  "total_months": 7,
+  "updated_at": "2027-01-01T17:34:22.505162+08:00",
+  "total_months": 8,
   "latest": {
-    "label": "2026-11",
-    "title": "2026 年 11 月 AI 月度回顾",
-    "tagline": "资本退潮与智能体跃进：AI 在估值震荡中重构",
-    "total_items": 609,
-    "generated_at": "2026-12-02T03:00:42.222965+08:00",
-    "data_url": "https://chdendi.github.io/AInformer/data/monthly/202611.json",
-    "html_url": "https://chdendi.github.io/AInformer/monthly/202611.html"
+    "label": "2026-12",
+    "title": "2026 年 12 月 AI 月度回顾",
+    "tagline": "模型能力跃迁与安全治理并行",
+    "total_items": 467,
+    "generated_at": "2027-01-01T17:34:22.412527+08:00",
+    "data_url": "https://chdendi.github.io/AInformer/data/monthly/202612.json",
+    "html_url": "https://chdendi.github.io/AInformer/monthly/202612.html"
   },
   "months": [
+    {
+      "label": "2026-12",
+      "title": "2026 年 12 月 AI 月度回顾",
+      "tagline": "模型能力跃迁与安全治理并行",
+      "total_items": 467,
+      "generated_at": "2027-01-01T17:34:22.412527+08:00",
+      "data_url": "https://chdendi.github.io/AInformer/data/monthly/202612.json",
+      "html_url": "https://chdendi.github.io/AInformer/monthly/202612.html"
+    },
     {
       "label": "2026-11",
       "title": "2026 年 11 月 AI 月度回顾",

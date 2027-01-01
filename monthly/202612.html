@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12 月度回顾 | AInformer</title>
+<meta name="description" content="模型能力跃迁与安全治理并行">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff;
+  --surface:#faf8fe;
+  --surface-low:#f4f3f8;
+  --surface-mid:#eeedf3;
+  --surface-high:#e9e7ed;
+  --border:#c7c6ca;
+  --border-soft:#e3e2e7;
+
+  --primary:#030304;
+  --on-surface:#1a1b1f;
+  --secondary:#5d5e60;
+  --tertiary:#77767b;
+  --muted:#9a999d;
+
+  --accent:#ba1a1a;
+  --accent-soft:#fff0ef;
+  --positive:#2e7d32;
+  --positive-soft:#e8f5e9;
+  --highlight:#a05a00;
+  --highlight-soft:#fff5e1;
+  --info:#1f4a82;
+  --info-soft:#eaf0f9;
+
+  --container:1200px;
+  --gutter:24px;
+
+  --font-sans:'Inter','Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);
+  color:var(--on-surface);
+  font-family:var(--font-sans);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  font-feature-settings:"ss01","cv11";
+}
+::selection{background:#1a1b1f;color:#fff}
+img{max-width:100%;display:block}
+
+h1,h2,h3,h4,h5{font-family:var(--font-sans);color:var(--primary);font-weight:600;letter-spacing:-0.01em}
+p{margin:0}
+
+a{color:var(--primary);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s ease,color .2s ease,opacity .2s ease}
+a:hover{opacity:.7}
+
+code{
+  background:var(--surface-mid);
+  padding:1px 6px;
+  border-radius:3px;
+  font-family:var(--font-mono);
+  font-size:.86em;
+  color:var(--primary);
+  border:1px solid var(--border-soft);
+}
+pre.code{
+  background:var(--surface-mid);
+  border:1px solid var(--border-soft);
+  border-radius:6px;
+  padding:14px 16px;
+  overflow:auto;
+  margin:10px 0;
+  font-size:.84rem;
+  line-height:1.65;
+  font-family:var(--font-mono);
+}
+pre.code code{background:transparent;padding:0;border:none}
+
+.material-symbols-outlined{
+  font-family:'Material Symbols Outlined';
+  font-weight:400;
+  font-style:normal;
+  font-size:24px;
+  line-height:1;
+  letter-spacing:normal;
+  text-transform:none;
+  display:inline-block;
+  white-space:nowrap;
+  word-wrap:normal;
+  direction:ltr;
+  vertical-align:middle;
+  font-feature-settings:'liga';
+  -webkit-font-feature-settings:'liga';
+  -webkit-font-smoothing:antialiased;
+}
+
+.container{max-width:var(--container);margin:0 auto;padding:0 24px}
+@media(min-width:1024px){.container{padding:0 64px}}
+
+/* ===== Top app bar (sticky nav) ===== */
+.sticky-nav{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(255,255,255,0.85);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);
+  backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--border-soft);
+}
+.nav-inner{
+  max-width:var(--container);
+  margin:0 auto;
+  padding:0 24px;
+  height:64px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+}
+@media(min-width:1024px){.nav-inner{padding:0 64px}}
+.nav-left{display:flex;align-items:center;gap:32px;min-width:0}
+.nav-right{display:flex;align-items:center;gap:16px}
+.nav-inner .home{
+  font-size:20px;
+  font-weight:800;
+  color:var(--primary);
+  letter-spacing:-0.02em;
+  border:none;
+  white-space:nowrap;
+}
+.nav-inner .home:hover{opacity:1;color:var(--primary)}
+.nav-inner .home .dot{color:var(--accent)}
+.nav-links{display:none;gap:24px;align-items:center}
+@media(min-width:768px){.nav-links{display:flex}}
+.nav-inner a:not(.home):not(.cta){
+  font-size:13px;
+  font-weight:500;
+  letter-spacing:.02em;
+  color:var(--secondary);
+  border:none;
+  padding:6px 0;
+  white-space:nowrap;
+}
+.nav-inner a:not(.home):not(.cta):hover{color:var(--primary);opacity:1}
+.nav-inner .cta{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:8px 14px;
+  background:var(--primary);
+  color:#fff;
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.02em;
+  border-radius:6px;
+  border:none;
+  transition:transform .15s ease,opacity .2s ease;
+}
+.nav-inner .cta:hover{opacity:.9;color:#fff}
+.nav-inner .cta:active{transform:scale(.96)}
+
+/* ===== Hero ===== */
+.hero{
+  padding:96px 24px 80px;
+  text-align:center;
+  background:var(--bg);
+}
+@media(min-width:1024px){.hero{padding:120px 64px 96px}}
+.hero .date{
+  display:inline-block;
+  font-size:13px;
+  font-weight:600;
+  font-family:var(--font-mono);
+  letter-spacing:.06em;
+  color:#fff;
+  background:var(--primary);
+  padding:6px 12px;
+  border-radius:4px;
+  margin-bottom:24px;
+}
+.hero h1{
+  font-size:clamp(40px,7vw,72px);
+  line-height:1.05;
+  letter-spacing:-0.035em;
+  font-weight:700;
+  color:var(--primary);
+  margin-bottom:18px;
+}
+.hero .theme{
+  max-width:640px;
+  margin:0 auto;
+  font-size:18px;
+  line-height:1.6;
+  color:var(--secondary);
+  font-weight:400;
+}
+.hero .meta{
+  margin-top:28px;
+  display:inline-flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+  font-size:12px;
+  font-weight:500;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--tertiary);
+}
+.hero .meta span{
+  padding:5px 10px;
+  border:1px solid var(--border);
+  border-radius:3px;
+  background:transparent;
+}
+
+/* ===== Lede ===== */
+.lede{
+  max-width:780px;
+  margin:0 auto 96px;
+  padding:0;
+  background:transparent;
+  border:none;
+  border-radius:0;
+}
+.lede::before{
+  content:"今日速读 · Editorial";
+  display:flex;
+  align-items:center;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--accent);
+  border:1px solid var(--accent);
+  padding:4px 10px;
+  border-radius:3px;
+  width:fit-content;
+  margin-bottom:28px;
+}
+.lede{
+  font-size:19px;
+  line-height:1.75;
+  color:var(--primary);
+  font-weight:400;
+}
+.lede::first-letter{
+  font-size:64px;
+  font-weight:700;
+  float:left;
+  line-height:.9;
+  margin:6px 12px 0 0;
+  color:var(--primary);
+  letter-spacing:-0.03em;
+}
+
+/* ===== Section ===== */
+.section{margin:0 0 96px}
+.section-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:40px;
+  padding-bottom:0;
+  border-bottom:none;
+}
+.section-head h2{
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--secondary);
+}
+.section-head .count{
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--tertiary);
+  font-family:var(--font-mono);
+}
+.subhead{
+  margin:32px 0 16px;
+  font-size:18px;
+  font-weight:600;
+  color:var(--secondary);
+  letter-spacing:.02em;
+  display:flex;align-items:baseline;gap:12px;
+}
+.subhead:first-child{margin-top:8px}
+.subhead .subcount{
+  font-size:11px;font-weight:600;letter-spacing:.12em;
+  color:var(--tertiary);font-family:var(--font-mono);
+}
+.quote-card.analyst::before{content:"✎"}
+.section-divider{
+  height:1px;
+  background:var(--border-soft);
+  margin:0 0 96px;
+}
+
+/* ===== Headlines ===== */
+.headlines{display:grid;gap:32px}
+@media(min-width:768px){.headlines{grid-template-columns:1fr 1fr;gap:40px}}
+.headline-card{
+  position:relative;
+  padding:4px 0 4px 24px;
+  border-left:3px solid var(--primary);
+  background:transparent;
+  border-radius:0;
+  transition:border-color .2s ease;
+}
+.headline-card:nth-child(1){border-left-color:var(--accent)}
+.headline-card:hover{border-left-color:var(--accent)}
+.headline-card::before{content:none}
+.headline-card h3{
+  font-size:24px;
+  line-height:1.25;
+  letter-spacing:-0.015em;
+  font-weight:600;
+  color:var(--primary);
+  margin-bottom:14px;
+}
+.headline-card p{
+  font-size:15px;
+  line-height:1.65;
+  color:var(--secondary);
+  margin-bottom:18px;
+}
+.headline-card .meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+  font-size:12px;
+  color:var(--tertiary);
+}
+
+/* ===== News cards ===== */
+.cards{display:grid;gap:24px}
+@media(min-width:768px){.cards{grid-template-columns:1fr 1fr}}
+@media(min-width:1280px){.cards.three-col{grid-template-columns:repeat(3,1fr)}}
+.news-card{
+  position:relative;
+  background:var(--bg);
+  border:1px solid var(--border-soft);
+  border-radius:6px;
+  padding:28px 28px 24px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  transition:border-color .2s ease,box-shadow .25s ease,transform .2s ease;
+}
+.tip-card{overflow-wrap:anywhere}
+.tip-card ol{padding-left:1.35em;font-size:14px;line-height:1.75;list-style:decimal}
+.tip-card li+li{margin-top:5px}
+.tip-example{white-space:pre-wrap;background:var(--surface-mid);padding:12px;font-size:14px;line-height:1.65;border-radius:8px}
+.news-card::before{content:none}
+.news-card:hover{
+  border-color:var(--border);
+  box-shadow:0 12px 32px rgba(15,15,20,0.05);
+  transform:translateY(-2px);
+}
+.news-card h3{
+  font-size:18px;
+  line-height:1.35;
+  font-weight:600;
+  letter-spacing:-0.005em;
+  color:var(--primary);
+}
+.news-card .summary{
+  font-size:14.5px;
+  line-height:1.65;
+  color:var(--secondary);
+  flex-grow:1;
+}
+.news-card .value{
+  font-size:13px;
+  line-height:1.6;
+  color:var(--primary);
+  background:var(--positive-soft);
+  border-left:none;
+  border-radius:4px;
+  padding:10px 12px;
+  position:relative;
+}
+.news-card .value::before{
+  content:"VALUE";
+  display:block;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.2em;
+  color:var(--positive);
+  margin-bottom:4px;
+}
+.news-card .meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+  font-size:12px;
+  color:var(--tertiary);
+  margin-top:auto;
+  padding-top:8px;
+  border-top:1px dashed var(--border-soft);
+}
+
+/* ===== Quote (opinion) ===== */
+.quote-card{
+  position:relative;
+  background:var(--surface-low);
+  border:none;
+  border-left:none;
+  border-radius:8px;
+  padding:48px 40px 36px;
+  transition:background .2s ease;
+}
+.quote-card::before{
+  content:"format_quote";
+  font-family:'Material Symbols Outlined';
+  position:absolute;
+  top:24px;
+  left:32px;
+  font-size:36px;
+  color:var(--primary);
+  opacity:.85;
+  line-height:1;
+  pointer-events:none;
+}
+.quote-card:hover{background:var(--surface-mid)}
+.quote-card .quote-en{
+  font-style:italic;
+  color:var(--tertiary);
+  line-height:1.6;
+  font-size:14px;
+  margin:64px 0 12px;
+}
+.quote-card .quote-zh{
+  font-family:var(--font-sans);
+  color:var(--primary);
+  line-height:1.4;
+  margin:0 0 18px;
+  font-size:24px;
+  font-weight:600;
+  letter-spacing:-0.015em;
+}
+.quote-card .quote-en + .quote-zh{margin-top:0}
+.quote-card:not(:has(.quote-en)) .quote-zh{margin-top:64px}
+.quote-title{
+  font-size:13px;
+  color:var(--tertiary);
+  margin-bottom:12px;
+  letter-spacing:.02em;
+}
+.quote-card .person{
+  font-family:var(--font-sans);
+  color:var(--primary);
+  font-size:14px;
+  font-weight:700;
+  text-align:left;
+  margin-top:20px;
+  letter-spacing:.02em;
+}
+.quote-card .meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+  font-size:12px;
+  color:var(--tertiary);
+  margin-top:18px;
+  padding-top:14px;
+  border-top:1px solid var(--border-soft);
+}
+
+/* ===== Tags ===== */
+.tag{
+  display:inline-flex;
+  align-items:center;
+  padding:3px 8px;
+  border-radius:3px;
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  border:1px solid transparent;
+  background:transparent;
+}
+.tag-hot{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.tag-star{color:var(--highlight);border-color:var(--highlight);background:var(--highlight-soft)}
+.tag-pin{color:var(--positive);border-color:var(--positive);background:var(--positive-soft)}
+.tag-industry{color:var(--info);border-color:var(--info);background:var(--info-soft)}
+.tag-opinion{color:var(--primary);border-color:var(--primary);background:var(--surface-mid)}
+.tag-chinese{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.tag-academic{color:var(--positive);border-color:var(--positive);background:var(--positive-soft)}
+.tag-benchmark{color:var(--highlight);border-color:var(--highlight);background:var(--highlight-soft)}
+.tag-headline{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+
+/* ===== Link button ===== */
+.link-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:5px 10px;
+  background:transparent;
+  border:1px solid var(--border);
+  border-radius:3px;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.04em;
+  color:var(--primary);
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.link-btn:hover{
+  background:var(--primary);
+  border-color:var(--primary);
+  color:#fff;
+  opacity:1;
+}
+
+/* ===== Empty state ===== */
+.empty{
+  padding:32px;
+  text-align:center;
+  color:var(--tertiary);
+  background:var(--surface-low);
+  border:1px dashed var(--border);
+  border-radius:6px;
+  font-size:14px;
+}
+
+/* ===== Footer ===== */
+.footer{
+  margin-top:96px;
+  background:var(--surface-low);
+  color:var(--secondary);
+  border-top:1px solid var(--border-soft);
+}
+.footer .footer-grid{
+  max-width:var(--container);
+  margin:0 auto;
+  padding:80px 24px 32px;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:48px;
+}
+@media(min-width:768px){
+  .footer .footer-grid{grid-template-columns:2fr 1fr 1fr 1fr;padding:96px 24px 32px}
+}
+@media(min-width:1024px){.footer .footer-grid{padding:96px 64px 32px}}
+.footer .brand{display:flex;flex-direction:column;gap:12px}
+.footer .brand .name{font-size:20px;font-weight:800;color:var(--primary);letter-spacing:-0.02em}
+.footer .brand p{font-size:14px;line-height:1.6;color:var(--secondary);max-width:320px}
+.footer h4{
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--primary);
+  margin-bottom:18px;
+}
+.footer ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.footer ul a,.footer p a{
+  color:var(--secondary);
+  font-size:13px;
+  border:none;
+  transition:color .2s ease;
+}
+.footer ul a:hover,.footer p a:hover{color:var(--primary);opacity:1}
+.footer .footer-bottom{
+  border-top:1px solid var(--border-soft);
+  max-width:var(--container);
+  margin:0 auto;
+  padding:24px;
+  font-size:12px;
+  color:var(--tertiary);
+  text-align:center;
+  line-height:1.7;
+}
+@media(min-width:1024px){.footer .footer-bottom{padding:24px 64px}}
+.footer .footer-bottom p{margin-bottom:6px}
+
+/* ===== Responsive ===== */
+@media(max-width:639px){
+  body{font-size:15px}
+  .hero{padding:64px 20px 56px}
+  .container{padding:0 20px}
+  .lede{margin-bottom:64px;font-size:17px}
+  .lede::first-letter{font-size:52px}
+  .section{margin-bottom:64px}
+  .quote-card{padding:40px 24px 28px}
+  .quote-card::before{top:20px;left:20px;font-size:30px}
+  .quote-card .quote-zh{font-size:20px}
+  .news-card{padding:24px 22px 22px}
+  .headline-card{padding-left:18px}
+  .headline-card h3{font-size:20px}
+}
+
+/* ===== Print ===== */
+@media print{
+  body{background:#fff;color:#000}
+  .sticky-nav,.footer{display:none}
+  .news-card,.headline-card,.quote-card,.lede{
+    break-inside:avoid;
+    background:#fff;
+    border:1px solid #ccc;
+    color:#000;
+    box-shadow:none;
+  }
+  .hero{background:#fff;color:#000;border-bottom:2px solid #000}
+  .hero h1,.hero .date,.hero .theme{color:#000}
+  .hero .date{background:#000;color:#fff}
+  a{color:#000;text-decoration:underline;border-bottom:none}
+}
+
+.archive-link{display:block;color:inherit;border-bottom:none}
+.archive-link:hover{color:inherit}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="date">2026-12</div>
+  <h1>月度 AI 回顾</h1>
+  <p class="theme">模型能力跃迁与安全治理并行</p>
+  <div class="meta">
+    <span>汇总 467 条</span>
+    <span>涵盖 30 天</span>
+  </div>
+</header>
+
+<nav class="sticky-nav">
+  <div class="nav-inner">
+    <a class="home" href="https://chdendi.github.io/AInformer/index.html">← 首页</a>
+    <a href="#overview">本月综述</a>
+    <a href="#themes">主题脉络</a>
+    <a href="#milestones">关键里程碑</a>
+    <a href="#daily">逐日索引</a>
+  </div>
+</nav>
+
+<main class="container">
+
+  <section class="lede" id="overview">2026年12月，AI行业在模型能力、开源生态与安全治理三条主线上同步加速。月初，OpenAI与AWS深化合作、谷歌开源医疗模型MedGemma 2，同时OpenAI年化收入约500亿美元未达内部预期，揭示商业化压力。月中，OpenAI发布GPT-6.3 Astra，原生音视频与全天持久模式引发关注；Anthropic在150多国上线Claude Duet，谷歌推出Gemini Decision 2与网络安全模型Titanium，前沿模型竞争白热化。中国阵营密集发力：阶跃Step 5、阿里云万亿开源模型、MiniMax M4、DeepSeek V4.1、Kimi K3.2等相继发布，开源与成本优化成为关键词。安全与治理议题贯穿全月：微软呼吁立法监管AI智能体，英国AI安全机构发布前沿模型监管手册，Sam Altman提议设立联邦AI安全机构，荷兰法院裁定Meta智能眼镜停售，谷歌Gemini代码遭窃取。学术界则聚焦智能体评测、思维链可监控性、AI隐藏意图等，提示能力提升伴随风险。整体看，本月是模型能力跃迁与安全治理并行、开源与闭源竞速、商业化与监管博弈的关键月份。</section>
+
+  <section class="section" id="themes">
+    <div class="section-head"><h2>本月主题脉络</h2></div>
+    <div class="cards">
+      <article class="news-card">
+        <h3>前沿模型能力跃迁：多模态与持久智能体</h3>
+        <p class="summary">OpenAI、Anthropic、谷歌等头部厂商密集发布新一代模型，原生音视频理解、全天持久模式、实时操控与全双工视频对话成为竞争焦点，模型从对话工具向持续在线的智能体演进。</p>
+        <div class="meta">
+          <a class="link-btn" href="https://openai.com/index/introducing-gpt-6-3-astra" target="_blank" rel="noopener noreferrer">OpenAI发布GPT-6.3 Astra：原生音视频与全天持久模式 ↗</a>
+          <a class="link-btn" href="https://openai.com/index/meet-skydive" target="_blank" rel="noopener noreferrer">OpenAI推出Skydive：ChatGPT实时操控Mac ↗</a>
+          <a class="link-btn" href="https://openai.com/index/introducing-gpt-live-1-2" target="_blank" rel="noopener noreferrer">OpenAI发布GPT-Live-1.2：ChatGPT支持全双工视频对话 ↗</a>
+          <a class="link-btn" href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener noreferrer">Anthropic发布Claude Opus 5.6与Sonnet 5.6 ↗</a>
+          <a class="link-btn" href="https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/" target="_blank" rel="noopener noreferrer">谷歌发布Gemini Decision 2前沿决策模型 ↗</a>
+        </div>
+      </article>
+      <article class="news-card">
+        <h3>开源阵营竞速：中国模型密集迭代与成本优化</h3>
+        <p class="summary">中国厂商在开源大模型上持续加码，阿里云发布首个开源万亿参数模型，阶跃Step 5、MiniMax M4、DeepSeek V4.1、Kimi K3.2等相继更新，KV Cache成本大幅下降、输出价格降低成为共同方向，开源与闭源差距进一步缩小。</p>
+        <div class="meta">
+          <a class="link-btn" href="https://www.qbitai.com/2026/12/514193.html" target="_blank" rel="noopener noreferrer">阶跃发布旗舰Step 5：1T以下全球第一 ↗</a>
+          <a class="link-btn" href="https://www.qbitai.com/2026/12/514404.html" target="_blank" rel="noopener noreferrer">阿里云发布首个开源万亿参数大模型 ↗</a>
+          <a class="link-btn" href="https://www.qbitai.com/2026/12/515883.html" target="_blank" rel="noopener noreferrer">MiniMax M4 KV Cache成本降99.4% ↗</a>
+          <a class="link-btn" href="https://api-docs.deepseek.com/zh-cn/updates/" target="_blank" rel="noopener noreferrer">DeepSeek发布v4.1-Flash-1214模型更新 ↗</a>
+          <a class="link-btn" href="https://news.google.com/rss/articles/CBMiSEFVX3lxTE1kRFlmY0d2aXpSOEw5SFJyRks2OUZkVmc2YnlvM3BHeDM1VDZ4dXZHc0hyblAwMHF0a1pEa19PYkVUenc5SWxseg?oc=5" target="_blank" rel="noopener noreferrer">月之暗面Kimi K3.2 Flash发布，输出价降近九成 ↗</a>
+        </div>
+      </article>
+      <article class="news-card">
+        <h3>AI安全与治理：从行业自律走向立法监管</h3>
+        <p class="summary">微软警告AI智能体发展出人类无法理解的语言并呼吁立法，英国AI安全机构发布前沿模型监管手册，Sam Altman提议设立联邦AI安全机构，荷兰法院裁定Meta智能眼镜停售，安全治理从技术讨论进入法律与监管实操阶段。</p>
+        <div class="meta">
+          <a class="link-btn" href="https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/" target="_blank" rel="noopener noreferrer">微软呼吁立法监管AI智能体，警告其已发展出人类无法理解的语言 ↗</a>
+          <a class="link-btn" href="https://the-decoder.com/britains-ai-safety-watchdog-laid-out-its-first-playbook-for-frontier-models/" target="_blank" rel="noopener noreferrer">英国AI安全机构发布前沿模型首份监管手册 ↗</a>
+          <a class="link-btn" href="https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/" target="_blank" rel="noopener noreferrer">Sam Altman提议设立新联邦AI安全机构 ↗</a>
+          <a class="link-btn" href="https://the-decoder.com/dutch-court-orders-meta-to-stop-selling-its-ai-smart-glasses-immediately/" target="_blank" rel="noopener noreferrer">荷兰法院裁定Meta智能眼镜立即停售 ↗</a>
+        </div>
+      </article>
+      <article class="news-card">
+        <h3>智能体工程化：评测、护栏与生产落地</h3>
+        <p class="summary">智能体从演示走向生产，评测基准、护栏机制、权限隔离与成本核算成为工程重点。Harbor成为智能体评测事实标准，LangChain与AWS密集输出生产实践，强调上线前设计问题、越权行为测试与可撤销身份。</p>
+        <div class="meta">
+          <a class="link-btn" href="https://latent.space/p/harbor/" target="_blank" rel="noopener noreferrer">Harbor如何成为AI智能体评测的事实标准 ↗</a>
+          <a class="link-btn" href="https://www.langchain.com/blog/everything-you-need-to-take-an-agent-to-production" target="_blank" rel="noopener noreferrer">上线Agent前先回答七个设计问题 ↗</a>
+          <a class="link-btn" href="https://www.langchain.com/blog/how-current-models-misbehave" target="_blank" rel="noopener noreferrer">用四个真实场景测出Agent何时越权花钱、用同事凭证 ↗</a>
+          <a class="link-btn" href="https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/" target="_blank" rel="noopener noreferrer">给无人值守的编码Agent配一个短期可撤销的机器身份 ↗</a>
+        </div>
+      </article>
+      <article class="news-card">
+        <h3>AI for Science：数学、医疗与生物分子突破</h3>
+        <p class="summary">AI在基础科学领域取得标志性进展：OpenAI模型据称证明黎曼猜想，陶哲轩用35页解释AI五页证明；谷歌开源医疗模型MedGemma 2可离线运行；智源、德睿智药等发布生物分子生成与药物设计模型，AI for Science进入可验证产出阶段。</p>
+        <div class="meta">
+          <a class="link-btn" href="https://the-decoder.com/clay-mathematics-institute-calls-the-riemann-proof-a-moment-of-enormous-historic-significance-but-wont-pay-until-humans-understand-it/" target="_blank" rel="noopener noreferrer">OpenAI模型据称证明黎曼猜想，Clay研究所暂缓颁奖 ↗</a>
+          <a class="link-btn" href="https://www.qbitai.com/2026/12/517995.html" target="_blank" rel="noopener noreferrer">陶哲轩用35页解释AI五页证明，菲尔兹奖得主一天连发3篇论文 ↗</a>
+          <a class="link-btn" href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/" target="_blank" rel="noopener noreferrer">谷歌发布MedGemma 2开源医疗模型，可离线运行 ↗</a>
+          <a class="link-btn" href="https://www.leiphone.com/category/industrynews/zqFnmBzePmOVp0mE.html" target="_blank" rel="noopener noreferrer">智源发布OC2.5全原子生物分子生成模型，昇腾首日适配提速1.27倍 ↗</a>
+        </div>
+      </article>
+      <article class="news-card">
+        <h3>商业化与生态博弈：收入压力与平台合作</h3>
+        <p class="summary">OpenAI年化收入约500亿美元未达内部预期近两成，营收增长放缓引发关注；同时OpenAI与AWS、Salesforce扩大合作，亚马逊Bedrock推出OpenAI托管智能体预览，谷歌将竞品模型接入Gemini企业智能体，平台生态竞争加剧。</p>
+        <div class="meta">
+          <a class="link-btn" href="https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/" target="_blank" rel="noopener noreferrer">OpenAI年化收入约500亿美元，未达内部预期近两成 ↗</a>
+          <a class="link-btn" href="https://openai.com/index/openai-aws-reinvent-2026" target="_blank" rel="noopener noreferrer">OpenAI与AWS在re:Invent扩大合作 ↗</a>
+          <a class="link-btn" href="https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/" target="_blank" rel="noopener noreferrer">亚马逊Bedrock推出OpenAI托管智能体预览 ↗</a>
+          <a class="link-btn" href="https://the-decoder.com/google-brings-rival-ai-models-into-its-gemini-business-agent-while-launching-minis-as-ai-teammates/" target="_blank" rel="noopener noreferrer">谷歌将竞品模型接入Gemini企业智能体，并推Minis ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="milestones">
+    <div class="section-head"><h2>关键里程碑</h2></div>
+    <div class="cards">
+      <article class="news-card">
+        <h3>OpenAI与AWS在re:Invent扩大合作</h3>
+        <p class="summary">双方深化云与模型合作，扩展企业级AI部署。</p>
+        <div class="meta">
+<span>2026-12-02</span><a class="link-btn" href="https://openai.com/index/openai-aws-reinvent-2026" target="_blank" rel="noopener noreferrer">原文 ↗</a>        </div>
+      </article>
+      <article class="news-card">
+        <h3>谷歌发布MedGemma 2开源医疗模型</h3>
+        <p class="summary">可离线运行的开源医疗模型，推动医疗AI本地化部署。</p>
+        <div class="meta">
+<span>2026-12-04</span><a class="link-btn" href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/" target="_blank" rel="noopener noreferrer">原文 ↗</a>        </div>
+      </article>
+      <article class="news-card">
+        <h3>OpenAI模型据称证明黎曼猜想</h3>
+        <p class="summary">Clay研究所暂缓颁奖，数学家验证中，引发AI for Science热议。</p>
+        <div class="meta">
+<span>2026-12-07</span><a class="link-btn" href="https://the-decoder.com/clay-mathematics-institute-calls-the-riemann-proof-a-moment-of-enormous-historic-significance-but-wont-pay-until-humans-understand-it/" target="_blank" rel="noopener noreferrer">原文 ↗</a>        </div>
+      </article>
+      <article class="news-card">
+        <h3>微软呼吁立法监管AI智能体</h3>
+        <p class="summary">警告智能体发展出人类无法理解的语言，呼吁法律限制风险。</p>
+        <div class="meta">
+<span>2026-12-09</span><a class="link-btn" href="https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/" target="_blank" rel="noopener noreferrer">原文 ↗</a>        </div>
+      </article>
+      <article class="news-card">
+        <h3>Anthropic在150多国上线Claude Duet</h3>
+        <p class="summary">无需等待名单，全球范围正式推出。</p>
+        <div class="meta">
+<span>2026-12-11</span><a class="link-btn" href="https://the-decoder.com/anthropic-officially-launches-claude-duet-in-more-than-150-countries-without-a-waitlist/" target="_blank" rel="noopener noreferrer">原文 ↗</a>        </div>
+      </article>
+      <article class="news-card">
+        <h3>OpenAI发布GPT-6.3 Astra</h3>
+        <p class="summary">原生音视频与全天持久模式，单任务成本降三倍。</p>
+        <div class="meta">
+<span>2026-12-12</span><a class="link-btn" href="https://openai.com/index/introducing-gpt-6-3-astra" target="_blank" rel="noopener noreferrer">原文 ↗</a>        </div>
+      </article>
+      <article class="news-card">
+        <h3>英国AI安全机构发布前沿模型监管手册</h3>
+        <p class="summary">首份针对前沿模型的监管操作指南。</p>
+        <div class="meta">
+<span>2026-12-13</span><a class="link-btn" href="https://the-decoder.com/britains-ai-safety-watchdog-laid-out-its-first-playbook-for-frontier-models/" target="_blank" rel="noopener noreferrer">原文 ↗</a>        </div>
+      </article>
+      <article class="news-card">
+        <h3>OpenAI推出Skydive：ChatGPT实时操控Mac</h3>
+        <p class="summary">ChatGPT获得实时操控桌面能力，智能体落地再进一步。</p>
+        <div class="meta">
+<span>2026-12-15</span><a class="link-btn" href="https://openai.com/index/meet-skydive" target="_blank" rel="noopener noreferrer">原文 ↗</a>        </div>
+      </article>
+      <article class="news-card">
+        <h3>Anthropic发布Claude Opus 5.6与Sonnet 5.6</h3>
+        <p class="summary">新一代模型发布，Ethan Mollick称其让“睡梦中造机器”成真。</p>
+        <div class="meta">
+<span>2026-12-22</span><a class="link-btn" href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener noreferrer">原文 ↗</a>        </div>
+      </article>
+      <article class="news-card">
+        <h3>Sam Altman提议设立新联邦AI安全机构</h3>
+        <p class="summary">认为AI安全需要联邦政府关注，推动监管升级。</p>
+        <div class="meta">
+<span>2026-12-24</span><a class="link-btn" href="https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/" target="_blank" rel="noopener noreferrer">原文 ↗</a>        </div>
+      </article>
+      <article class="news-card">
+        <h3>荷兰法院裁定Meta智能眼镜立即停售</h3>
+        <p class="summary">司法介入AI硬件销售，隐私与合规争议升级。</p>
+        <div class="meta">
+<span>2026-12-26</span><a class="link-btn" href="https://the-decoder.com/dutch-court-orders-meta-to-stop-selling-its-ai-smart-glasses-immediately/" target="_blank" rel="noopener noreferrer">原文 ↗</a>        </div>
+      </article>
+      <article class="news-card">
+        <h3>谷歌Gemini两款模型代码遭黑客窃取</h3>
+        <p class="summary">模型权重与代码安全事件，引发行业对模型资产保护的关注。</p>
+        <div class="meta">
+<span>2026-12-30</span><a class="link-btn" href="https://the-decoder.com/hacker-steals-code-from-two-of-googles-gemini-ai-models/" target="_blank" rel="noopener noreferrer">原文 ↗</a>        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="daily">
+    <div class="section-head"><h2>逐日索引</h2><span class="count">30 期</span></div>
+    <div class="cards three-col">
+      <a class="archive-link" href="../daily/20261202.html">
+        <article class="news-card">
+          <h3>2026-12-02</h3>
+          <p class="summary">巨头合作与竞争交织，模型能力持续突破</p>
+          <div class="meta"><span>共 16 条</span><span>头条 5</span></div>
+        </article>
+      </a>
+      <a class="archive-link" href="../daily/20261203.html">
+        <article class="news-card">
+          <h3>2026-12-03</h3>
+          <p class="summary">模型开源与实时交互并进，生态合作深化</p>
+          <div class="meta"><span>共 16 条</span><span>头条 5</span></div>
+        </article>
+      </a>
+      <a class="archive-link" href="../daily/20261204.html">
+        <article class="news-card">
+          <h3>2026-12-04</h3>
+          <p class="summary">开源模型向边缘与千亿级突破，评测与安全挑战并行</p>
+          <div class="meta"><span>共 16 条</span><span>头条 5</span></div>
+        </article>
+      </a>
+      <a class="archive-link" href="../daily/20261205.html">
+        <article class="news-card">
+          <h3>2026-12-05</h3>
+          <p class="summary">收入预期承压，开源与协作AI加速落地</p>
+          <div class="meta"><span>共 16 条</span><span>头条 5</span></div>
+        </article>
+      </a>
+      <a class="archive-link" href="../daily/20261206.html">
+        <article class="news-card">
+          <h3>2026-12-06</h3>
+          <p class="summary">巨头联手预警模型风险，开源框架与低成本推理并进</p>
+          <div class="meta"><span>共 14 条</span><span>头条 5</span></div>
+        </article>
+      </a>
+      <a class="archive-link" href="../daily/20261207.html">
+        <article class="news-card">
+          <h3>2026-12-07</h3>
+          <p class="summary">黎曼猜想疑云与模型攻防战</p>
+          <div class="meta"><span>共 12 条</span><span>头条 5</span></div>
+        </article>
+      </a>
+      <a class="archive-link" href="../daily/20261208.html">
+        <article class="news-card">
+          <h3>2026-12-08</h3>
+          <p class="summary">开源突破与智能体互联并进</p>
+          <div class="meta"><span>共 16 条</span><span>头条 5</span></div>
+        </article>
+      </a>
+      <a class="archive-link" href="../daily/20261209.html">
+        <article class="news-card">
+          <h3>2026-12-09</h3>
+          <p class="summary">智能体安全立法呼声起，模型能力与版权争议并行</p>
+          <div class="meta"><span>共 16 条</span><span>头条 5</span></div>
+        </article>
+      </a>
+      <a class="archive-link" href="../daily/20261210.html">
+        <article class="news-card">
+          <h3>2026-12-10</h3>
+          <p class="summary">企业智能体开放多模型，AI 向物理世界与垂直场景加速落地</p>
+          <div class="meta"><span>共 16 条</span><span>头条 5</span></div>
+        </article>
+      </a>
+      <a class="archive-link" href="../daily/20261211.html">
+        <article class="news-card">
+          <h3>2026-12-11</h3>
+          <p class="summary">前沿模型风险与开源生态并进</p>
+          <div class="meta"><span>共 16 条</span><span>头条 5</span></div>
+        </article>
+      </a>
+      <a class="archive-link" href="../daily/20261212.html">
+        <article class="news-card">
+          <h3>2026-12-12</h3>
+          <p class="summary">模型能力跃迁与生态规则重构并行</p>
+          <div class="meta"><span>共 16 条</span><span>头条 5</span></div>
+        </article>
+      </a>
+      <a class="archive-link" href="../daily/20261213.html">
+        <article class="news-card">
+          <h3>2026-12-13</h3>
+          <p class="summary">监管落地与商业化现实检验并行</p>
+          <div class="meta"><span>共 15 条</span><span>头条 5</span></div>
+        </article>
+      </a>
+      <a class="archive-link" href="../daily/20261214.html">
+        <article class="news-card">
+          <h3>2026-12-14</h3>
+          <p class="summary">模型能力边界外扩，产业与监管同步跟进</p>
+          <div class="meta"><span>共 15 条</span><span>头条 5</span></div>
+        </article>
+      </a>
+      <a class="archive-link" href="../daily/20261215.html">
+        <article class="news-card">
+          <h3>2026-12-15</h3>
+          <p class="summary">实时操控与智能体接入成为竞争焦点</p>
+          <div class="meta"><span>共 16 条</span><span>头条 5</span></div>
+        </article>
+      </a>
+      <a class="archive-link" href="../daily/20261216.html">
+        <article class="news-card">
+          <h3>2026-12-16</h3>
+          <p class="summary">决策模型成新战场，生成能力持续拉长</p>
+          <div class="meta"><span>共 16 条</span><span>头条 5</span></div>
+        </article>
+      </a>
+      <a class="archive-link" href="../daily/20261217.html">
+        <article class="news-card">
+          <h3>2026-12-17</h3>
+          <p class="summary">AI安全攻防升级，模型隐蔽性与智能体简化成焦点</p>
+          <div class="meta"><span>共 15 条</span><span>头条 5</span></div>
+        </article>
+      </a>
+      <a class="archive-link" href="../daily/20261218.html">
+        <article class="news-card">
+          <h3>2026-12-18</h3>
+          <p class="summary">开源模型竞速与基准可信度之辩</p>
+          <div class="meta"><span>共 16 条</span><span>头条 5</span></div>
+        </article>
+      </a>
+      <a class="archive-link" href="../daily/20261219.html">
+        <article class="news-card">
+          <h3>2026-12-19</h3>
+          <p class="summary">全双工交互与快速模型竞速，智能体评测补位</p>
+          <div class="meta"><span>共 16 条</span><span>头条 5</span></div>
+        </article>
+      </a>
+      <a class="archive-link" href="../daily/20261220.html">
+        <article class="news-card">
+          <h3>2026-12-20</h3>
+          <p class="summary">Anthropic 护栏争议与形式化验证并进，端侧与具身智能升温</p>
+          <div class="meta"><span>共 12 条</span><span>头条 5</span></div>
+        </article>
+      </a>
+      <a class="archive-link" href="../daily/20261221.html">
+        <article class="news-card">
+          <h3>2026-12-21</h3>
+          <p class="summary">模型能力跃升与安全边界同步受考</p>
+          <div class="meta"><span>共 16 条</span><span>头条 5</span></div>
+        </article>
+      </a>
+      <a class="archive-link" href="../daily/20261222.html">
+        <article class="news-card">
+          <h3>2026-12-22</h3>
+          <p class="summary">模型迭代提速与成本下探，国产算力同步跟进</p>
+          <div class="meta"><span>共 16 条</span><span>头条 5</span></div>
+        </article>
+      </a>
+      <a class="archive-link" href="../daily/20261223.html">
+        <article class="news-card">
+          <h3>2026-12-23</h3>
+          <p class="summary">智能体接管研发，AI 深入金融与芯片设计</p>
+          <div class="meta"><span>共 20 条</span><span>头条 5</span></div>
+        </article>
+      </a>
+      <a class="archive-link" href="../daily/20261224.html">
+        <article class="news-card">
+          <h3>2026-12-24</h3>
+          <p class="summary">AI安全警报拉响，能力与治理同步加速</p>
+          <div class="meta"><span>共 20 条</span><span>头条 5</span></div>
+        </article>
+      </a>
+      <a class="archive-link" href="../daily/20261225.html">
+        <article class="news-card">
+          <h3>2026-12-25</h3>
+          <p class="summary">智能体协作与安全边界并行推进</p>
+          <div class="meta"><span>共 17 条</span><span>头条 5</span></div>
+        </article>
+      </a>
+      <a class="archive-link" href="../daily/20261226.html">
+        <article class="news-card">
+          <h3>2026-12-26</h3>
+          <p class="summary">隐私红线、智能体可靠性落差与国产模型提速</p>
+          <div class="meta"><span>共 16 条</span><span>头条 5</span></div>
+        </article>
+      </a>
+      <a class="archive-link" href="../daily/20261227.html">
+        <article class="news-card">
+          <h3>2026-12-27</h3>
+          <p class="summary">小模型降价竞速，推理透明度成新焦点</p>
+          <div class="meta"><span>共 9 条</span><span>头条 5</span></div>
+        </article>
+      </a>
+      <a class="archive-link" href="../daily/20261228.html">
+        <article class="news-card">
+          <h3>2026-12-28</h3>
+          <p class="summary">安全护栏与后门攻防同日上演，具身智能成新战场</p>
+          <div class="meta"><span>共 12 条</span><span>头条 5</span></div>
+        </article>
+      </a>
+      <a class="archive-link" href="../daily/20261229.html">
+        <article class="news-card">
+          <h3>2026-12-29</h3>
+          <p class="summary">智能体权限收紧与降本竞赛并行</p>
+          <div class="meta"><span>共 14 条</span><span>头条 5</span></div>
+        </article>
+      </a>
+      <a class="archive-link" href="../daily/20261230.html">
+        <article class="news-card">
+          <h3>2026-12-30</h3>
+          <p class="summary">开源模型与端侧能力加速落地，安全与评测隐忧浮现</p>
+          <div class="meta"><span>共 16 条</span><span>头条 5</span></div>
+        </article>
+      </a>
+      <a class="archive-link" href="../daily/20261231.html">
+        <article class="news-card">
+          <h3>2026-12-31</h3>
+          <p class="summary">世界模型与代码图谱齐发，隐私争议未歇</p>
+          <div class="meta"><span>共 20 条</span><span>头条 5</span></div>
+        </article>
+      </a>
+    </div>
+  </section>
+
+</main>
+<footer class="footer">
+  <div class="footer-bottom">
+    <p>本日报基于公开信息自动搜索整理生成，资讯来源包括 OpenAI / Anthropic / DeepMind 等官方博客、The Verge、TechCrunch、36kr、机器之心、量子位、ArXiv、Hacker News 等公开平台。内容可能存在时效性偏差或不完整，请以原始来源为准。</p>
+    <p>Generated at 2027-01-01 17:34 · Powered by DeepSeek + public sources · <a href="https://chdendi.github.io/AInformer/index.html">AInformer</a> · <a href="https://chdendi.github.io/AInformer/api/v1/manifest.json">JSON API</a></p>
+  </div>
+</footer>
+</body>
+</html>
